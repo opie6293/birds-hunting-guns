@@ -1,0 +1,28 @@
+# Joins the pieces of the zip and puts it under Releases
+name: Publish the download
+on:
+  push:
+    branches: [download]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and check
+        run: |
+          cat part.* > Birds-Hunting-Guns.zip
+          sha256sum -c checksum.txt
+          unzip -tq Birds-Hunting-Guns.zip
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          v="v$(cat version.txt)"
+          if gh release view "$v" > /dev/null 2>&1; then
+            gh release upload "$v" Birds-Hunting-Guns.zip --clobber
+          else
+            gh release create "$v" Birds-Hunting-Guns.zip --target main --title "Birds Hunting Guns ${v#v}" --notes-file notes.md
+          fi
