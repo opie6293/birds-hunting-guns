@@ -1,0 +1,224 @@
+{
+ "gun": "m1911",
+ "file": "m1911.gun",
+ "credit": "\"Colt M1911A1\" (https://sketchfab.com/3d-models/colt-m1911a1-cca5663136694ff9ac24e6f8f01911e7) by Edouard Hamon (edou_hlb), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: scaled, hammer cocked, recoloured versions; threaded barrel, suppressors, base pad and longer magazine added.",
+ "always": [
+  "Body",
+  "Bolt",
+  "Hammer",
+  "Trigger"
+ ],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "service",
+   "name": "Worn service grey",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "blued",
+   "name": "Polished blue",
+   "parts": [
+    "Body_blued",
+    "Bolt_blued",
+    "Hammer_blued",
+    "Trigger_blued"
+   ],
+   "isDefault": false,
+   "hides": [
+    "Body",
+    "Bolt",
+    "Hammer",
+    "Trigger"
+   ]
+  },
+  {
+   "slot": "Finish",
+   "id": "stainless",
+   "name": "Stainless steel",
+   "parts": [
+    "Body_stainless",
+    "Bolt_stainless",
+    "Hammer_stainless",
+    "Trigger_stainless"
+   ],
+   "isDefault": false,
+   "hides": [
+    "Body",
+    "Bolt",
+    "Hammer",
+    "Trigger"
+   ]
+  },
+  {
+   "slot": "Finish",
+   "id": "twoTone",
+   "name": "Two-tone, blue slide",
+   "parts": [
+    "Body_stainless",
+    "Bolt_blued",
+    "Hammer_blued",
+    "Trigger_blued"
+   ],
+   "isDefault": false,
+   "hides": [
+    "Body",
+    "Bolt",
+    "Hammer",
+    "Trigger"
+   ]
+  },
+  {
+   "slot": "Grip",
+   "id": "brown",
+   "name": "Brown plastic grips",
+   "parts": [
+    "Grip_brown"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Grip",
+   "id": "walnut",
+   "name": "Walnut grips",
+   "parts": [
+    "Grip_walnut"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "maple",
+   "name": "Light wood grips",
+   "parts": [
+    "Grip_maple"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "black",
+   "name": "Black grips",
+   "parts": [
+    "Grip_black"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "ivory",
+   "name": "Ivory grips",
+   "parts": [
+    "Grip_ivory"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "standard",
+   "name": "Standard magazine",
+   "parts": [
+    "Magazine_standard"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Magazine",
+   "id": "padded",
+   "name": "Magazine with base pad",
+   "parts": [
+    "Magazine_standard",
+    "Magazine_pad"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "extended",
+   "name": "Extended 10-round magazine",
+   "parts": [
+    "Magazine_extended"
+   ],
+   "isDefault": false,
+   "capacity": 10
+  },
+  {
+   "slot": "Barrel",
+   "id": "standard",
+   "name": "Standard barrel",
+   "parts": [
+    "Barrel_standard"
+   ],
+   "isDefault": true,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1297
+   ],
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.129
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "threaded",
+   "name": "Threaded barrel",
+   "parts": [
+    "Barrel_threaded"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1442
+   ],
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.1312
+   ]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": true,
+   "length": 0.0007
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressorShort",
+   "name": "Compact suppressor",
+   "parts": [
+    "Muzzle_suppressorShort"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.224
+   ],
+   "length": 0.095
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressor",
+   "name": "Long suppressor",
+   "parts": [
+    "Muzzle_suppressor"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.279
+   ],
+   "length": 0.15
+  }
+ ]
+}

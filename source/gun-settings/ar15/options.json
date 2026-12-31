@@ -1,0 +1,292 @@
+{
+ "gun": "ar15",
+ "file": "ar15.gun",
+ "credit": "\"AR-15 (game ready)\" (https://sketchfab.com/3d-models/ar-15-game-ready-4620d29f61ab4723844d6162d29c9f4c) and \"AR-15\" (https://sketchfab.com/3d-models/ar-15-8f566f036a87474b804c493397d0e3f3) by IVA (https://sketchfab.com/dxmhl), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: parts combined, scaled, recoloured; flash hider, iron sights and longer barrel added.",
+ "always": [
+  "Body",
+  "Bolt",
+  "Trigger",
+  "ChargingHandle",
+  "DustCover"
+ ],
+ "options": [
+  {
+   "slot": "Stock",
+   "id": "minimal",
+   "name": "Minimalist stock",
+   "parts": [
+    "Stock_minimal",
+    "Stock_tube"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Stock",
+   "id": "precision",
+   "name": "Precision stock",
+   "parts": [
+    "Stock_precision"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Stock",
+   "id": "precisionTan",
+   "name": "Tan precision stock",
+   "parts": [
+    "Stock_precisionTan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Stock",
+   "id": "tube",
+   "name": "Bare buffer tube",
+   "parts": [
+    "Stock_tube"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Barrel",
+   "id": "short",
+   "name": "Short barrel",
+   "parts": [
+    "Barrel_short"
+   ],
+   "isDefault": true,
+   "muzzleMount": [0.0,0.004,0.3614]
+  },
+  {
+   "slot": "Barrel",
+   "id": "carbine",
+   "name": "Carbine barrel",
+   "parts": [
+    "Barrel_carbine"
+   ],
+   "isDefault": false,
+   "muzzleMount": [0.0,0.004,0.4669]
+  },
+  {
+   "slot": "Handguard",
+   "id": "slim",
+   "name": "Slim handguard",
+   "parts": [
+    "Handguard_slim"
+   ],
+   "isDefault": true,
+   "foreEndGrip": [0.0,-0.0205,0.23]
+  },
+  {
+   "slot": "Handguard",
+   "id": "slimRails",
+   "name": "Slim handguard, side rails",
+   "parts": [
+    "Handguard_slim",
+    "Handguard_sideRails"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0205,0.23]
+  },
+  {
+   "slot": "Handguard",
+   "id": "worn",
+   "name": "Worn handguard",
+   "parts": [
+    "Handguard_worn"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0205,0.23]
+  },
+  {
+   "slot": "Handguard",
+   "id": "wornRails",
+   "name": "Worn handguard, side rails",
+   "parts": [
+    "Handguard_worn",
+    "Handguard_sideRails"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0205,0.23]
+  },
+  {
+   "slot": "Grip",
+   "id": "standard",
+   "name": "Standard grip",
+   "parts": [
+    "Grip_standard"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Grip",
+   "id": "tan",
+   "name": "Tan grip",
+   "parts": [
+    "Grip_tan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "standard",
+   "name": "Black magazine",
+   "parts": [
+    "Magazine_standard"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Magazine",
+   "id": "tan",
+   "name": "Tan magazine",
+   "parts": [
+    "Magazine_tan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Muzzle",
+   "id": "flashHider",
+   "name": "Flash hider",
+   "parts": [
+    "Muzzle_flashHider"
+   ],
+   "isDefault": true,
+   "muzzle": [0.0,0.004,0.4059],
+   "length": 0.0445
+  },
+  {
+   "slot": "Muzzle",
+   "id": "none",
+   "name": "Bare thread",
+   "parts": [],
+   "isDefault": false,
+   "muzzle": [0.0,0.004,0.3767],
+   "length": 0.0153
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressor",
+   "name": "Compact suppressor",
+   "parts": [
+    "Muzzle_suppressor"
+   ],
+   "isDefault": false,
+   "muzzle": [0.0,0.004,0.5319],
+   "length": 0.1705
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressorLong",
+   "name": "Long suppressor",
+   "parts": [
+    "Muzzle_suppressorLong"
+   ],
+   "isDefault": false,
+   "muzzle": [0.0,0.004,0.6155],
+   "length": 0.2541
+  },
+  {
+   "slot": "Sight",
+   "id": "holo",
+   "name": "Holographic sight",
+   "parts": [
+    "Sight_holo"
+   ],
+   "isDefault": true,
+   "rearSight": [0.0,0.0645,0.03],
+   "frontSight": [0.0,0.0645,0.068],
+   "reticle": [0.0,0.0645,0.068]
+  },
+  {
+   "slot": "Sight",
+   "id": "holoMagnifier",
+   "name": "Holographic sight and magnifier",
+   "parts": [
+    "Sight_holo",
+    "Sight_magnifier"
+   ],
+   "isDefault": false,
+   "rearSight": [0.0,0.0652,-0.076],
+   "frontSight": [0.0,0.0652,0.068],
+   "reticle": [0.0,0.0652,0.068]
+  },
+  {
+   "slot": "Sight",
+   "id": "magnifier",
+   "name": "Tube sight",
+   "parts": [
+    "Sight_magnifier"
+   ],
+   "isDefault": false,
+   "rearSight": [0.0,0.0652,-0.076],
+   "frontSight": [0.0,0.0652,0.0135],
+   "reticle": [0.0,0.0652,0.0135]
+  },
+  {
+   "slot": "Sight",
+   "id": "irons",
+   "name": "Iron sights",
+   "parts": [
+    "Sight_irons"
+   ],
+   "isDefault": false,
+   "rearSight": [0.0,0.066,-0.04],
+   "frontSight": [0.0,0.066,0.34]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Foregrip",
+   "id": "rail",
+   "name": "Bottom rail",
+   "parts": [
+    "Foregrip_rail"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0275,0.23]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "angled",
+   "name": "Angled grip",
+   "parts": [
+    "Foregrip_rail",
+    "Foregrip_angled"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0541,0.25]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "angledTan",
+   "name": "Tan angled grip",
+   "parts": [
+    "Foregrip_rail",
+    "Foregrip_angledTan"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0541,0.25]
+  }
+ ],
+ "variants": [
+  {
+   "slot": "Muzzle",
+   "id": "suppressorLong",
+   "parts": [
+    "Muzzle_suppressorLong_on_wafla"
+   ],
+   "muzzle": [0.0,0.004,0.6155],
+   "length": 0.2541,
+   "whenSlot": "Handguard",
+   "whenId": "wafla_mlok",
+   "file": "ar_fit.gun"
+  }
+ ]
+}

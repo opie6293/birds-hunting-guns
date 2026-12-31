@@ -1,0 +1,233 @@
+{
+ "gun": "ar15",
+ "file": "wafla.gun",
+ "credit": "\"AR-15\" (https://sketchfab.com/3d-models/ar-15-33e225811b404192b89dcd4096603fbe) by wafla (https://sketchfab.com/wafla), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: split into parts, rescaled and moved to fit another AR-15.",
+ "always": [],
+ "options": [
+  {
+   "slot": "Stock",
+   "id": "wafla_cqb",
+   "name": "CQB stock",
+   "parts": [
+    "Stock_wafla_cqb"
+   ],
+   "isDefault": false,
+   "hides": [
+    "Buffer_tube_low",
+    "castle_nut_low"
+   ]
+  },
+  {
+   "slot": "Handguard",
+   "id": "wafla_mlok",
+   "name": "Long handguard",
+   "parts": [
+    "Handguard_wafla_mlok"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0,-0.0148,0.23],
+   "foregripShift": [0,0.0057,0]
+  },
+  {
+   "slot": "Barrel",
+   "id": "wafla_long",
+   "name": "Medium barrel",
+   "parts": [
+    "Barrel_wafla_long"
+   ],
+   "isDefault": false,
+   "muzzleMount": [0,0.004,0.3808],
+   "muzzle": [0,0.004,0.3937]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "wafla_abyss",
+   "name": "Slim suppressor",
+   "parts": [
+    "Muzzle_wafla_abyss"
+   ],
+   "isDefault": false,
+   "muzzle": [0,0.004,0.4876],
+   "length": 0.1262
+  },
+  {
+   "slot": "Muzzle",
+   "id": "wafla_brake",
+   "name": "Muzzle brake",
+   "parts": [
+    "Muzzle_wafla_brake"
+   ],
+   "isDefault": false,
+   "muzzle": [0,0.004,0.4045],
+   "length": 0.0431
+  },
+  {
+   "slot": "Grip",
+   "id": "wafla_skeleton",
+   "name": "Skeleton grip",
+   "parts": [
+    "Grip_wafla_skeleton"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "wafla_pmag",
+   "name": "Ribbed magazine",
+   "parts": [
+    "Magazine_wafla_pmag"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Sight",
+   "id": "wafla_eotech",
+   "name": "Tall holographic sight",
+   "parts": [
+    "Sight_wafla_eotech"
+   ],
+   "isDefault": false,
+   "rearSight": [0,0.0801,0.0482],
+   "frontSight": [0,0.0801,0.0776],
+   "reticle": [0,0.0801,0.0611]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_vfg",
+   "name": "Vertical grip",
+   "parts": [
+    "Foregrip_wafla_vfg"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [-0.0194,-0.0631,0.151],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.053,-0.198,0.979],
+   "leftHandPalm": [0.944,0.33,0.016],
+   "leftIndex": [58.6,8.3,88.9,-0.4],
+   "leftFingers": [97.7,2.4,103.5,-0.7],
+   "leftThumb": [54.9,-26.5,24.6,-0.3]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_light",
+   "name": "Flashlight",
+   "parts": [
+    "Foregrip_wafla_light"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_vfgLight",
+   "name": "Vertical grip and flashlight",
+   "parts": [
+    "Foregrip_wafla_vfg",
+    "Foregrip_wafla_light"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [-0.0194,-0.0631,0.151],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.053,-0.198,0.979],
+   "leftHandPalm": [0.944,0.33,0.016],
+   "leftIndex": [58.6,8.3,88.9,-0.4],
+   "leftFingers": [97.7,2.4,103.5,-0.7],
+   "leftThumb": [54.9,-26.5,24.6,-0.3]
+  }
+ ],
+ "variants": [
+  {
+   "slot": "Foregrip",
+   "id": "wafla_vfg",
+   "whenSlot": "Handguard",
+   "whenId": "wafla_mlok",
+   "parts": [
+    "Foregrip_wafla_vfg_on_wafla"
+   ],
+   "foreEndGrip": [-0.0194,-0.0574,0.14],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.053,-0.198,0.979],
+   "leftHandPalm": [0.944,0.33,0.016],
+   "leftIndex": [58.6,8.3,88.9,-0.4],
+   "leftFingers": [97.7,2.4,103.5,-0.7],
+   "leftThumb": [54.9,-26.5,24.6,-0.3]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_light",
+   "whenSlot": "Handguard",
+   "whenId": "wafla_mlok",
+   "parts": [
+    "Foregrip_wafla_light_on_wafla"
+   ]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_vfgLight",
+   "whenSlot": "Handguard",
+   "whenId": "wafla_mlok",
+   "parts": [
+    "Foregrip_wafla_vfg_on_wafla",
+    "Foregrip_wafla_light_on_wafla"
+   ],
+   "foreEndGrip": [-0.0194,-0.0574,0.14],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.053,-0.198,0.979],
+   "leftHandPalm": [0.944,0.33,0.016],
+   "leftIndex": [58.6,8.3,88.9,-0.4],
+   "leftFingers": [97.7,2.4,103.5,-0.7],
+   "leftThumb": [54.9,-26.5,24.6,-0.3]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_light",
+   "whenSlot": "Handguard",
+   "whenId": "slimRails",
+   "parts": [
+    "Foregrip_wafla_light_on_sideRails"
+   ]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_vfgLight",
+   "whenSlot": "Handguard",
+   "whenId": "slimRails",
+   "parts": [
+    "Foregrip_wafla_vfg",
+    "Foregrip_wafla_light_on_sideRails"
+   ],
+   "foreEndGrip": [-0.0194,-0.0631,0.151],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.053,-0.198,0.979],
+   "leftHandPalm": [0.944,0.33,0.016],
+   "leftIndex": [58.6,8.3,88.9,-0.4],
+   "leftFingers": [97.7,2.4,103.5,-0.7],
+   "leftThumb": [54.9,-26.5,24.6,-0.3]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_light",
+   "whenSlot": "Handguard",
+   "whenId": "wornRails",
+   "parts": [
+    "Foregrip_wafla_light_on_sideRails"
+   ]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "wafla_vfgLight",
+   "whenSlot": "Handguard",
+   "whenId": "wornRails",
+   "parts": [
+    "Foregrip_wafla_vfg",
+    "Foregrip_wafla_light_on_sideRails"
+   ],
+   "foreEndGrip": [-0.0194,-0.0631,0.151],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.053,-0.198,0.979],
+   "leftHandPalm": [0.944,0.33,0.016],
+   "leftIndex": [58.6,8.3,88.9,-0.4],
+   "leftFingers": [97.7,2.4,103.5,-0.7],
+   "leftThumb": [54.9,-26.5,24.6,-0.3]
+  }
+ ]
+}

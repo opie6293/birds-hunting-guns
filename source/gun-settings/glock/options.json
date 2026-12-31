@@ -1,0 +1,234 @@
+{
+ "gun": "glock",
+ "file": "glock.gun",
+ "credit": "\"G17 9mm Pistol\" (https://sketchfab.com/3d-models/g17-9mm-pistol-b4136758508c486cadcd96c74d7882b8) by 3dvachevsky (https://sketchfab.com/3dvachevsky), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: put together from the exploded view, springs left out, recoloured variants; longer magazines, barrel thread, compensator and suppressor added.",
+ "always": [
+  "Body",
+  "Bolt",
+  "Trigger"
+ ],
+ "options": [
+  {
+   "slot": "Slide",
+   "id": "irons",
+   "name": "Black slide",
+   "parts": [],
+   "isDefault": true,
+   "rearSight": [
+    0.0,
+    0.019,
+    -0.0717
+   ],
+   "frontSight": [
+    0.0,
+    0.019,
+    0.0925
+   ]
+  },
+  {
+   "slot": "Slide",
+   "id": "steel",
+   "name": "Steel slide",
+   "parts": [
+    "Sight_steel"
+   ],
+   "isDefault": false,
+   "rearSight": [
+    0.0,
+    0.019,
+    -0.0717
+   ],
+   "frontSight": [
+    0.0,
+    0.019,
+    0.0925
+   ],
+   "hides": [
+    "Bolt"
+   ],
+   "movesWith": "Bolt"
+  },
+  {
+   "slot": "Slide",
+   "id": "tan",
+   "name": "Tan slide",
+   "parts": [
+    "Sight_tan"
+   ],
+   "isDefault": false,
+   "rearSight": [
+    0.0,
+    0.019,
+    -0.0717
+   ],
+   "frontSight": [
+    0.0,
+    0.019,
+    0.0925
+   ],
+   "hides": [
+    "Bolt"
+   ],
+   "movesWith": "Bolt"
+  },
+  {
+   "slot": "Grip",
+   "id": "black",
+   "name": "Black frame",
+   "parts": [
+    "Grip_black"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Grip",
+   "id": "tan",
+   "name": "Tan frame",
+   "parts": [
+    "Grip_tan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "olive",
+   "name": "Olive frame",
+   "parts": [
+    "Grip_olive"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "standard",
+   "name": "Standard magazine",
+   "parts": [
+    "Magazine_standard"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Magazine",
+   "id": "tan",
+   "name": "Tan base plate",
+   "parts": [
+    "Magazine_tan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "extended",
+   "name": "Extended magazine",
+   "parts": [
+    "Magazine_extended"
+   ],
+   "isDefault": false,
+   "capacity": 24
+  },
+  {
+   "slot": "Magazine",
+   "id": "long",
+   "name": "Extra-long magazine",
+   "parts": [
+    "Magazine_long"
+   ],
+   "isDefault": false,
+   "capacity": 33
+  },
+  {
+   "slot": "Barrel",
+   "id": "standard",
+   "name": "Standard barrel",
+   "parts": [
+    "Barrel_standard"
+   ],
+   "isDefault": true,
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.1027
+   ],
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1032
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "threaded",
+   "name": "Threaded barrel",
+   "parts": [
+    "Barrel_threaded"
+   ],
+   "isDefault": false,
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.1033
+   ],
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1162
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "gold",
+   "name": "Gold barrel",
+   "parts": [
+    "Barrel_gold"
+   ],
+   "isDefault": false,
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.1027
+   ],
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1032
+   ]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Muzzle",
+   "id": "compensator",
+   "name": "Compensator",
+   "parts": [
+    "Muzzle_compensator"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1292
+   ],
+   "length": 0.0265
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressor",
+   "name": "Suppressor",
+   "parts": [
+    "Muzzle_suppressor"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.2435
+   ],
+   "length": 0.142
+  }
+ ]
+}

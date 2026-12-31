@@ -1,0 +1,222 @@
+{
+ "gun": "ak",
+ "file": "akmn.gun",
+ "credit": "\"AKMN\" and \"AKMN ZENITCO\" by suspensy, CC BY 4.0 (changed: split into parts, thinned), https://sketchfab.com/3d-models/akmn-8a32337fe2eb4d528f82021d44e13bc8 and https://sketchfab.com/3d-models/akmn-zenitco-da587952abc9430fb2a2ae731c28daac",
+ "always": [
+  "Body",
+  "Bolt",
+  "Trigger",
+  "DustCover"
+ ],
+ "options": [
+  {
+   "slot": "Stock",
+   "id": "wood",
+   "name": "Wood stock",
+   "file": "akmn.gun",
+   "parts": [
+    "Stock"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Stock",
+   "id": "pt1",
+   "name": "Folding stock",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Stock_pt1"
+   ]
+  },
+  {
+   "slot": "Handguard",
+   "id": "wood",
+   "name": "Wood handguard",
+   "file": "akmn.gun",
+   "parts": [
+    "Handguard",
+    "HandguardRetainer",
+    "CleaningRod"
+   ],
+   "isDefault": true,
+   "foreEndGrip": [0,-0.0235,0.198]
+  },
+  {
+   "slot": "Handguard",
+   "id": "lider",
+   "name": "Railed handguard",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Handguard_lider",
+    "Handguard_lider_panels"
+   ],
+   "foreEndGrip": [0,-0.0148,0.23]
+  },
+  {
+   "slot": "Handguard",
+   "id": "lider_bare",
+   "name": "Slotted handguard",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Handguard_lider"
+   ],
+   "foreEndGrip": [0,-0.0148,0.23]
+  },
+  {
+   "slot": "Grip",
+   "id": "standard",
+   "name": "Standard grip",
+   "file": "akmn.gun",
+   "parts": [
+    "Grip"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Grip",
+   "id": "rk3",
+   "name": "Ergonomic grip",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Grip_rk3"
+   ]
+  },
+  {
+   "slot": "Magazine",
+   "id": "steel",
+   "name": "Steel magazine",
+   "file": "akmn.gun",
+   "parts": [
+    "Magazine"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Magazine",
+   "id": "uspalm",
+   "name": "Polymer magazine",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Magazine_uspalm"
+   ]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "slant",
+   "name": "Slant brake",
+   "file": "akmn.gun",
+   "parts": [
+    "Muzzle"
+   ],
+   "isDefault": true,
+   "muzzle": [0,0.0037,0.558]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "none",
+   "name": "None",
+   "file": "akmn.gun",
+   "parts": [],
+   "muzzle": [0,0.0037,0.542]
+  },
+  {
+   "slot": "Sight",
+   "id": "iron",
+   "name": "Iron sights",
+   "file": "akmn.gun",
+   "parts": [],
+   "isDefault": true,
+   "rearSight": [0,0.0556,0.132],
+   "frontSight": [0,0.0543,0.517]
+  },
+  {
+   "slot": "Sight",
+   "id": "b13",
+   "name": "Side scope rail",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Sight_b13"
+   ],
+   "rearSight": [0,0.0622,0.132],
+   "frontSight": [0,0.0543,0.517],
+   "opticMount": [-0.0052,0.0612,0.011]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "none",
+   "name": "None",
+   "file": "akmn.gun",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Foregrip",
+   "id": "rk1",
+   "name": "Hand stop",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Foregrip_rk1"
+   ],
+   "foreEndGrip": [0,-0.0268,0.188],
+   "needs": [
+    "lider",
+    "lider_bare"
+   ]
+  },
+  {
+   "slot": "Handle",
+   "id": "standard",
+   "name": "Standard handle",
+   "file": "akmn.gun",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Handle",
+   "id": "rp5",
+   "name": "Large charging handle",
+   "file": "ak_parts.gun",
+   "parts": [
+    "Bolt_rp5"
+   ],
+   "moveWith": "Bolt"
+  }
+ ],
+ "variants": [
+  {
+   "slot": "Foregrip",
+   "id": "rk1",
+   "whenSlot": "Handguard",
+   "whenId": "wood",
+   "parts": []
+  },
+  {
+   "slot": "Foregrip",
+   "id": "rk1",
+   "whenSlot": "Handguard",
+   "whenId": "walnut",
+   "parts": []
+  },
+  {
+   "slot": "Foregrip",
+   "id": "rk1",
+   "whenSlot": "Handguard",
+   "whenId": "birch",
+   "parts": []
+  },
+  {
+   "slot": "Foregrip",
+   "id": "rk1",
+   "whenSlot": "Handguard",
+   "whenId": "black",
+   "parts": []
+  },
+  {
+   "slot": "Foregrip",
+   "id": "rk1",
+   "whenSlot": "Handguard",
+   "whenId": "plum",
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "gun": "saiga",
+ "file": "saiga.gun",
+ "credit": "\"KOMRAD 12 SAIGA 12\" by Danya (dsamuta), CC BY 4.0, https://sketchfab.com/3d-models/komrad-12-saiga-12-2bd3f94f5ba34188a7dfb02fe45445c1 ; wooden stock from \"AKMN\" by suspensy, CC BY 4.0, https://sketchfab.com/3d-models/akmn-8a32337fe2eb4d528f82021d44e13bc8 (http://creativecommons.org/licenses/by/4.0/). Changed: scaled, split into parts, recoloured; bolt carrier, inside of the receiver, folding hinge, flip-up sights, muzzle devices, drum, longer barrel and other magazine lengths added.",
+ "always": [
+  "Body",
+  "Bolt",
+  "Trigger"
+ ],
+ "options": [
+  {
+   "slot": "Sight",
+   "id": "dot",
+   "name": "Red dot on rail",
+   "parts": [
+    "Sight_mount",
+    "Sight_dot"
+   ],
+   "isDefault": true,
+   "rearSight": [0.0011,0.0628,0.0032],
+   "frontSight": [0.0011,0.0628,0.0306],
+   "reticle": [0.0011,0.0628,0.0306],
+   "reticleSize": [0.0075,0.0042]
+  },
+  {
+   "slot": "Sight",
+   "id": "flip",
+   "name": "Flip-up sights on rail",
+   "parts": [
+    "Sight_mount",
+    "Sight_flip"
+   ],
+   "isDefault": false,
+   "rearSight": [0.0006,0.067,-0.0348],
+   "frontSight": [0.0006,0.067,0.0632]
+  },
+  {
+   "slot": "Sight",
+   "id": "rail",
+   "name": "Iron sights under a rail",
+   "parts": [
+    "Sight_mount"
+   ],
+   "isDefault": false,
+   "rearSight": [0.0002,0.0473,0.1492],
+   "frontSight": [0.0002,0.0438,0.335]
+  },
+  {
+   "slot": "Sight",
+   "id": "irons",
+   "name": "Iron sights",
+   "parts": [],
+   "isDefault": false,
+   "rearSight": [0.0,0.0438,0.1492],
+   "frontSight": [0.0,0.0438,0.335]
+  },
+  {
+   "slot": "Stock",
+   "id": "brace",
+   "name": "Arm brace",
+   "parts": [
+    "Stock_brace"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Stock",
+   "id": "braceTan",
+   "name": "Tan arm brace",
+   "parts": [
+    "Stock_braceTan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Stock",
+   "id": "braceOlive",
+   "name": "Olive arm brace",
+   "parts": [
+    "Stock_braceOlive"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Stock",
+   "id": "folded",
+   "name": "Folded arm brace",
+   "parts": [
+    "Stock_folded"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Stock",
+   "id": "wood",
+   "name": "Walnut stock",
+   "parts": [
+    "Stock_wood"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Stock",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "black",
+   "name": "Black grip",
+   "parts": [
+    "Grip_black"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Grip",
+   "id": "tan",
+   "name": "Tan grip",
+   "parts": [
+    "Grip_tan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "olive",
+   "name": "Olive grip",
+   "parts": [
+    "Grip_olive"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "wood",
+   "name": "Walnut grip",
+   "parts": [
+    "Grip_wood"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Handguard",
+   "id": "black",
+   "name": "Black handguard",
+   "parts": [
+    "Handguard_black",
+    "Handguard_rails"
+   ],
+   "isDefault": true,
+   "foreEndGrip": [0.0,-0.0295,0.24]
+  },
+  {
+   "slot": "Handguard",
+   "id": "tan",
+   "name": "Tan handguard",
+   "parts": [
+    "Handguard_tan",
+    "Handguard_rails"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0295,0.24]
+  },
+  {
+   "slot": "Handguard",
+   "id": "olive",
+   "name": "Olive handguard",
+   "parts": [
+    "Handguard_olive",
+    "Handguard_rails"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0295,0.24]
+  },
+  {
+   "slot": "Handguard",
+   "id": "wood",
+   "name": "Walnut handguard",
+   "parts": [
+    "Handguard_wood",
+    "Handguard_rails"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0295,0.24]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "vertical",
+   "name": "Vertical grip",
+   "parts": [
+    "Foregrip_vertical"
+   ],
+   "isDefault": true,
+   "foreEndGrip": [-0.0289,-0.0743,0.2068],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.02,-0.126,0.992],
+   "leftHandPalm": [0.996,0.092,-0.008],
+   "leftIndex": [39.7,-3.8,100.3,-0.7],
+   "leftFingers": [87.0,-0.4,80.7,-2.2],
+   "leftThumb": [70.2,-3.0,24.9,-4.2]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "verticalTan",
+   "name": "Tan vertical grip",
+   "parts": [
+    "Foregrip_verticalTan"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [-0.0289,-0.0743,0.2068],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.02,-0.126,0.992],
+   "leftHandPalm": [0.996,0.092,-0.008],
+   "leftIndex": [39.7,-3.8,100.3,-0.7],
+   "leftFingers": [87.0,-0.4,80.7,-2.2],
+   "leftThumb": [70.2,-3.0,24.9,-4.2]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "verticalOlive",
+   "name": "Olive vertical grip",
+   "parts": [
+    "Foregrip_verticalOlive"
+   ],
+   "isDefault": false,
+   "foreEndGrip": [-0.0289,-0.0743,0.2068],
+   "leftHandOff": [0.0,0.0,0.0],
+   "leftHandForward": [0.02,-0.126,0.992],
+   "leftHandPalm": [0.996,0.092,-0.008],
+   "leftIndex": [39.7,-3.8,100.3,-0.7],
+   "leftFingers": [87.0,-0.4,80.7,-2.2],
+   "leftThumb": [70.2,-3.0,24.9,-4.2]
+  },
+  {
+   "slot": "Foregrip",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": false,
+   "foreEndGrip": [0.0,-0.0295,0.24]
+  },
+  {
+   "slot": "Light",
+   "id": "lamp",
+   "name": "Weapon light",
+   "parts": [
+    "Light_lamp"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Light",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "standard",
+   "name": "5-round magazine",
+   "parts": [
+    "Magazine_standard"
+   ],
+   "isDefault": true,
+   "capacity": 5
+  },
+  {
+   "slot": "Magazine",
+   "id": "short",
+   "name": "3-round magazine",
+   "parts": [
+    "Magazine_short"
+   ],
+   "isDefault": false,
+   "capacity": 3
+  },
+  {
+   "slot": "Magazine",
+   "id": "long",
+   "name": "8-round magazine",
+   "parts": [
+    "Magazine_long"
+   ],
+   "isDefault": false,
+   "capacity": 8
+  },
+  {
+   "slot": "Magazine",
+   "id": "drum",
+   "name": "20-round drum",
+   "parts": [
+    "Magazine_drum"
+   ],
+   "isDefault": false,
+   "capacity": 20
+  },
+  {
+   "slot": "Barrel",
+   "id": "short",
+   "name": "Short barrel",
+   "parts": [
+    "Barrel_short"
+   ],
+   "isDefault": true,
+   "muzzleMount": [0.0,0.004,0.4032]
+  },
+  {
+   "slot": "Barrel",
+   "id": "long",
+   "name": "Long barrel",
+   "parts": [
+    "Barrel_long"
+   ],
+   "isDefault": false,
+   "muzzleMount": [0.0,0.004,0.5682]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "cap",
+   "name": "Thread cap",
+   "parts": [
+    "Muzzle_cap"
+   ],
+   "isDefault": true,
+   "muzzle": [0.0,0.004,0.4276],
+   "length": 0.0244
+  },
+  {
+   "slot": "Muzzle",
+   "id": "brake",
+   "name": "Muzzle brake",
+   "parts": [
+    "Muzzle_brake"
+   ],
+   "isDefault": false,
+   "muzzle": [0.0,0.004,0.4712],
+   "length": 0.068
+  },
+  {
+   "slot": "Muzzle",
+   "id": "breacher",
+   "name": "Door breacher",
+   "parts": [
+    "Muzzle_breacher"
+   ],
+   "isDefault": false,
+   "muzzle": [0.0,0.004,0.4632],
+   "length": 0.06
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressor",
+   "name": "Suppressor",
+   "parts": [
+    "Muzzle_suppressor"
+   ],
+   "isDefault": false,
+   "muzzle": [0.0,0.004,0.6108],
+   "length": 0.2076
+  }
+ ],
+ "variants": []
+}

@@ -1,0 +1,235 @@
+{
+ "gun": "deagle",
+ "file": "deagle.gun",
+ "credit": "\"Desert Eagle\" (https://sketchfab.com/3d-models/desert-eagle-334462df58b942759122567fa0b81113) by Minte Elseviers (https://sketchfab.com/Minte_Elseviers), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: straightened and scaled, split into parts, recoloured finishes and grips, longer barrel, longer magazine foot and red dot sights added.",
+ "always": [],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "gunmetal",
+   "name": "Gunmetal",
+   "parts": [
+    "Body_gunmetal",
+    "Bolt_gunmetal",
+    "Trigger_gunmetal",
+    "Hammer_gunmetal",
+    "Barrel6_gunmetal",
+    "Barrel10_gunmetal"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "black",
+   "name": "Matte black",
+   "parts": [
+    "Body_black",
+    "Bolt_black",
+    "Trigger_black",
+    "Hammer_black",
+    "Barrel6_black",
+    "Barrel10_black"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "chrome",
+   "name": "Brushed chrome",
+   "parts": [
+    "Body_chrome",
+    "Bolt_chrome",
+    "Trigger_chrome",
+    "Hammer_chrome",
+    "Barrel6_chrome",
+    "Barrel10_chrome"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "gold",
+   "name": "Titanium gold",
+   "parts": [
+    "Body_gold",
+    "Bolt_gold",
+    "Trigger_gold",
+    "Hammer_gold",
+    "Barrel6_gold",
+    "Barrel10_gold"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "tiger",
+   "name": "Gold tiger stripes",
+   "parts": [
+    "Body_tiger",
+    "Bolt_tiger",
+    "Trigger_tiger",
+    "Hammer_tiger",
+    "Barrel6_tiger",
+    "Barrel10_tiger"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Barrel",
+   "id": "six",
+   "name": "6 inch barrel",
+   "parts": [],
+   "isDefault": true,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.1633
+   ],
+   "hides": [
+    "Barrel10_gunmetal",
+    "Barrel10_black",
+    "Barrel10_chrome",
+    "Barrel10_gold",
+    "Barrel10_tiger"
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "ten",
+   "name": "10 inch barrel",
+   "parts": [],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.2649
+   ],
+   "hides": [
+    "Barrel6_gunmetal",
+    "Barrel6_black",
+    "Barrel6_chrome",
+    "Barrel6_gold",
+    "Barrel6_tiger"
+   ]
+  },
+  {
+   "slot": "Grip",
+   "id": "rubber",
+   "name": "Rubber grip",
+   "parts": [
+    "Grip_rubber"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Grip",
+   "id": "walnut",
+   "name": "Walnut grip",
+   "parts": [
+    "Grip_walnut"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Grip",
+   "id": "ivory",
+   "name": "Ivory grip",
+   "parts": [
+    "Grip_ivory"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "standard",
+   "name": "Standard magazine",
+   "parts": [
+    "Magazine_standard"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Magazine",
+   "id": "extended",
+   "name": "Long-foot magazine",
+   "parts": [
+    "Magazine_extended"
+   ],
+   "isDefault": false,
+   "capacity": 9
+  },
+  {
+   "slot": "Sight",
+   "id": "irons",
+   "name": "Iron sights",
+   "parts": [],
+   "isDefault": true,
+   "rearSight": [
+    0.0,
+    0.0246,
+    -0.0585
+   ],
+   "frontSight": [
+    0.0,
+    0.0248,
+    0.1545
+   ]
+  },
+  {
+   "slot": "Sight",
+   "id": "redDot",
+   "name": "Red dot sight",
+   "parts": [
+    "Sight_redDot"
+   ],
+   "isDefault": false,
+   "rearSight": [
+    0.0,
+    0.0371,
+    0.0595
+   ],
+   "frontSight": [
+    0.0,
+    0.0371,
+    0.0895
+   ],
+   "reticle": [
+    0.0,
+    0.0371,
+    0.0895
+   ],
+   "reticleSize": [
+    0.01,
+    0.0096
+   ]
+  },
+  {
+   "slot": "Sight",
+   "id": "tube",
+   "name": "Tube red dot",
+   "parts": [
+    "Sight_tube"
+   ],
+   "isDefault": false,
+   "rearSight": [
+    0.0,
+    0.0368,
+    0.048
+   ],
+   "frontSight": [
+    0.0,
+    0.0368,
+    0.112
+   ],
+   "reticle": [
+    0.0,
+    0.0368,
+    0.108
+   ],
+   "reticleSize": [
+    0.0083,
+    0.0083
+   ]
+  }
+ ]
+}

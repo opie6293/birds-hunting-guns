@@ -1,0 +1,435 @@
+{
+ "gun": "ar15",
+ "file": "ar_extra.gun",
+ "credit": "Finishes are recoloured pictures of the two AR-15 models credited in ar15 and wafla (CC BY 4.0); all other parts are self-made.",
+ "always": [],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "black",
+   "name": "Black",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "arx_earth",
+   "name": "Flat dark earth",
+   "parts": [],
+   "isDefault": false,
+   "swaps": [
+    {
+     "material": "arBase1",
+     "color": "arxFde_arBase1",
+     "mask": "arxPaint_arBase1"
+    },
+    {
+     "material": "arBase2",
+     "color": "arxFde_arBase2",
+     "mask": "arxPaint_arBase2"
+    },
+    {
+     "material": "arKit1Black",
+     "color": "arxFde_arKit1Black",
+     "mask": "arxPaint_arKit1Black"
+    },
+    {
+     "material": "arKit2",
+     "color": "arxFde_arKit2",
+     "mask": "arxPaint_arKit2"
+    },
+    {
+     "material": "wafla_buttstock",
+     "color": "arxFde_wafla_buttstock",
+     "mask": "arxPaint_wafla_buttstock"
+    },
+    {
+     "material": "wafla_handguard",
+     "color": "arxFde_wafla_handguard",
+     "mask": "arxPaint_wafla_handguard"
+    },
+    {
+     "material": "wafla_grip",
+     "color": "arxFde_wafla_grip",
+     "mask": "arxPaint_wafla_grip"
+    },
+    {
+     "material": "wafla_foregrip",
+     "color": "arxFde_wafla_foregrip",
+     "mask": "arxPaint_wafla_foregrip"
+    }
+   ]
+  },
+  {
+   "slot": "Finish",
+   "id": "arx_olive",
+   "name": "Olive green",
+   "parts": [],
+   "isDefault": false,
+   "swaps": [
+    {
+     "material": "arBase1",
+     "color": "arxOlive_arBase1",
+     "mask": "arxPaint_arBase1"
+    },
+    {
+     "material": "arBase2",
+     "color": "arxOlive_arBase2",
+     "mask": "arxPaint_arBase2"
+    },
+    {
+     "material": "arKit1Black",
+     "color": "arxOlive_arKit1Black",
+     "mask": "arxPaint_arKit1Black"
+    },
+    {
+     "material": "arKit2",
+     "color": "arxOlive_arKit2",
+     "mask": "arxPaint_arKit2"
+    },
+    {
+     "material": "wafla_buttstock",
+     "color": "arxOlive_wafla_buttstock",
+     "mask": "arxPaint_wafla_buttstock"
+    },
+    {
+     "material": "wafla_handguard",
+     "color": "arxOlive_wafla_handguard",
+     "mask": "arxPaint_wafla_handguard"
+    },
+    {
+     "material": "wafla_grip",
+     "color": "arxOlive_wafla_grip",
+     "mask": "arxPaint_wafla_grip"
+    },
+    {
+     "material": "wafla_foregrip",
+     "color": "arxOlive_wafla_foregrip",
+     "mask": "arxPaint_wafla_foregrip"
+    }
+   ]
+  },
+  {
+   "slot": "Finish",
+   "id": "arx_grey",
+   "name": "Wolf grey",
+   "parts": [],
+   "isDefault": false,
+   "swaps": [
+    {
+     "material": "arBase1",
+     "color": "arxGrey_arBase1",
+     "mask": "arxPaint_arBase1"
+    },
+    {
+     "material": "arBase2",
+     "color": "arxGrey_arBase2",
+     "mask": "arxPaint_arBase2"
+    },
+    {
+     "material": "arKit1Black",
+     "color": "arxGrey_arKit1Black",
+     "mask": "arxPaint_arKit1Black"
+    },
+    {
+     "material": "arKit2",
+     "color": "arxGrey_arKit2",
+     "mask": "arxPaint_arKit2"
+    },
+    {
+     "material": "wafla_buttstock",
+     "color": "arxGrey_wafla_buttstock",
+     "mask": "arxPaint_wafla_buttstock"
+    },
+    {
+     "material": "wafla_handguard",
+     "color": "arxGrey_wafla_handguard",
+     "mask": "arxPaint_wafla_handguard"
+    },
+    {
+     "material": "wafla_grip",
+     "color": "arxGrey_wafla_grip",
+     "mask": "arxPaint_wafla_grip"
+    },
+    {
+     "material": "wafla_foregrip",
+     "color": "arxGrey_wafla_foregrip",
+     "mask": "arxPaint_wafla_foregrip"
+    }
+   ]
+  },
+  {
+   "slot": "Finish",
+   "id": "arx_white",
+   "name": "Winter white",
+   "parts": [],
+   "isDefault": false,
+   "swaps": [
+    {
+     "material": "arBase1",
+     "color": "arxWhite_arBase1",
+     "mask": "arxWhite_arBase1"
+    },
+    {
+     "material": "arBase2",
+     "color": "arxWhite_arBase2",
+     "mask": "arxWhite_arBase2"
+    },
+    {
+     "material": "arKit1Black",
+     "color": "arxWhite_arKit1Black",
+     "mask": "arxWhite_arKit1Black"
+    },
+    {
+     "material": "arKit2",
+     "color": "arxWhite_arKit2",
+     "mask": "arxWhite_arKit2"
+    },
+    {
+     "material": "wafla_buttstock",
+     "color": "arxWhite_wafla_buttstock",
+     "mask": "arxWhite_wafla_buttstock"
+    },
+    {
+     "material": "wafla_handguard",
+     "color": "arxWhite_wafla_handguard",
+     "mask": "arxWhite_wafla_handguard"
+    },
+    {
+     "material": "wafla_grip",
+     "color": "arxWhite_wafla_grip",
+     "mask": "arxWhite_wafla_grip"
+    },
+    {
+     "material": "wafla_foregrip",
+     "color": "arxWhite_wafla_foregrip",
+     "mask": "arxWhite_wafla_foregrip"
+    }
+   ]
+  },
+  {
+   "slot": "Finish",
+   "id": "arx_mallard",
+   "name": "Mallard",
+   "parts": [],
+   "isDefault": false,
+   "swaps": [
+    {
+     "material": "arBase1",
+     "color": "arxMallard_arBase1",
+     "mask": "arxMallard_arBase1"
+    },
+    {
+     "material": "arBase2",
+     "color": "arxMallard_arBase2",
+     "mask": "arxMallard_arBase2"
+    },
+    {
+     "material": "arKit1Black",
+     "color": "arxMallard_arKit1Black",
+     "mask": "arxMallard_arKit1Black"
+    },
+    {
+     "material": "arKit2",
+     "color": "arxMallard_arKit2",
+     "mask": "arxMallard_arKit2"
+    },
+    {
+     "material": "wafla_buttstock",
+     "color": "arxMallard_wafla_buttstock",
+     "mask": "arxMallard_wafla_buttstock"
+    },
+    {
+     "material": "wafla_handguard",
+     "color": "arxMallard_wafla_handguard",
+     "mask": "arxMallard_wafla_handguard"
+    },
+    {
+     "material": "wafla_grip",
+     "color": "arxMallard_wafla_grip",
+     "mask": "arxMallard_wafla_grip"
+    },
+    {
+     "material": "wafla_foregrip",
+     "color": "arxMallard_wafla_foregrip",
+     "mask": "arxMallard_wafla_foregrip"
+    }
+   ]
+  },
+  {
+   "slot": "Magazine",
+   "id": "arx_short10",
+   "name": "Short 10-round magazine",
+   "parts": [
+    "Magazine_short10"
+   ],
+   "isDefault": false,
+   "capacity": 10,
+   "magazineHand": [
+    -0.0236,
+    -0.1369,
+    0.0027
+   ],
+   "magazineHandForward": [
+    0.017,
+    0.209,
+    0.978
+   ],
+   "magazineHandPalm": [
+    0.886,
+    0.45,
+    -0.112
+   ]
+  },
+  {
+   "slot": "Magazine",
+   "id": "arx_alu20",
+   "name": "Aluminium 20-round magazine",
+   "parts": [
+    "Magazine_alu20"
+   ],
+   "isDefault": false,
+   "capacity": 20,
+   "magazineHand": [
+    -0.0231,
+    -0.1444,
+    -0.0051
+   ],
+   "magazineHandForward": [
+    0.031,
+    0.03,
+    0.999
+   ],
+   "magazineHandPalm": [
+    0.899,
+    0.435,
+    -0.041
+   ]
+  },
+  {
+   "slot": "Magazine",
+   "id": "arx_long40",
+   "name": "Long 40-round magazine",
+   "parts": [
+    "Magazine_long40"
+   ],
+   "isDefault": false,
+   "capacity": 40,
+   "magazineHand": [
+    -0.0304,
+    -0.1808,
+    0.0113
+   ],
+   "magazineHandForward": [
+    0.027,
+    0.25,
+    0.968
+   ],
+   "magazineHandPalm": [
+    0.961,
+    0.259,
+    -0.094
+   ]
+  },
+  {
+   "slot": "Magazine",
+   "id": "arx_drum60",
+   "name": "60-round drum",
+   "parts": [
+    "Magazine_drum60"
+   ],
+   "isDefault": false,
+   "capacity": 60,
+   "magazineHand": [
+    -0.0601,
+    -0.1793,
+    -0.0042
+   ],
+   "magazineHandForward": [
+    0.076,
+    -0.1,
+    0.992
+   ],
+   "magazineHandPalm": [
+    0.801,
+    0.599,
+    -0.001
+   ]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "arx_compensator",
+   "name": "Ported flash hider",
+   "parts": [
+    "Muzzle_compensator"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0,
+    0.004,
+    0.4216
+   ],
+   "length": 0.0602
+  },
+  {
+   "slot": "Muzzle",
+   "id": "arx_suppressorShort",
+   "name": "Short fat suppressor",
+   "parts": [
+    "Muzzle_suppressorShort"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0,
+    0.004,
+    0.4599
+   ],
+   "length": 0.0985
+  },
+  {
+   "slot": "Sight",
+   "id": "arx_tubeDot",
+   "name": "Tube red dot",
+   "parts": [
+    "Sight_tubeDot"
+   ],
+   "isDefault": false,
+   "rearSight": [
+    0,
+    0.0652,
+    0.015
+   ],
+   "frontSight": [
+    0,
+    0.0652,
+    0.079
+   ],
+   "reticle": [
+    0,
+    0.0652,
+    0.079
+   ],
+   "reticleSize": [
+    0.01,
+    0.01
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "slot": "Muzzle",
+   "id": "arx_suppressorShort",
+   "whenSlot": "Handguard",
+   "whenId": "wafla_mlok",
+   "parts": [
+    "Muzzle_suppressorShort_ext"
+   ],
+   "muzzle": [
+    0,
+    0.004,
+    0.4883
+   ],
+   "length": 0.1269
+  }
+ ]
+}

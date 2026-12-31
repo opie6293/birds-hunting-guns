@@ -1,0 +1,16 @@
+All models are licensed Creative Commons Attribution (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Keep these credits if you share the mod.
+They were changed for the game: split into parts, scaled, simplified, repainted and combined with new parts.
+
+akmn.glb             "AKMN" by suspensy                                  https://sketchfab.com/3d-models/akmn-8a32337fe2eb4d528f82021d44e13bc8
+akmn_zenitco.glb     "AKMN ZENITCO" by suspensy                          https://sketchfab.com/3d-models/akmn-zenitco-da587952abc9430fb2a2ae731c28daac
+ar15_base_iva.glb    "AR-15 (game ready)" by IVA                         https://sketchfab.com/3d-models/ar-15-game-ready-4620d29f61ab4723844d6162d29c9f4c
+ar15_parts_iva.glb   "AR-15" by IVA                                      https://sketchfab.com/3d-models/ar-15-8f566f036a87474b804c493397d0e3f3
+ar15_parts_wafla.glb "AR-15" by wafla                                    https://sketchfab.com/3d-models/ar-15-33e225811b404192b89dcd4096603fbe
+glock.glb            "G17 9mm Pistol" by 3dvachevsky                     https://sketchfab.com/3d-models/g17-9mm-pistol-b4136758508c486cadcd96c74d7882b8
+deagle.glb           "Desert Eagle" by Minte Elseviers                   https://sketchfab.com/3d-models/desert-eagle-334462df58b942759122567fa0b81113
+m1911.glb            "Colt M1911A1" by Edouard Hamon (@edou_hlb)         https://sketchfab.com/3d-models/colt-m1911a1-cca5663136694ff9ac24e6f8f01911e7
+r870.glb             "Remington 870 Tactical Shotgun" by Johan Pindeville https://sketchfab.com/3d-models/remington-870-tactical-shotgun-7c8a8f89d3464573bea6bf06082677a1
+saiga.glb            "KOMRAD 12 SAIGA 12" by Danya (@dsamuta)            https://sketchfab.com/3d-models/komrad-12-saiga-12-2bd3f94f5ba34188a7dfb02fe45445c1
+
+The Saiga's walnut stock and the AK's finishes and woods are made from "AKMN"; the AR-15's finishes are repaints of the three AR-15 models.
+The other extra parts, the pictures of the rounds and the sounds were made for this mod.

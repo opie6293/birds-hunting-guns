@@ -1,0 +1,248 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace HuntGuns
+{
+    // options.json: which parts a gun has and what the player can swap. Written by the converters, read by Json.
+    [Serializable]
+    public class PartsFile
+    {
+        public string gun, file, credit;
+        public string[] always;
+        public PartData[] options, variants;
+    }
+
+    [Serializable]
+    public class PartData
+    {
+        public string slot, id, name, file, whenSlot, whenId, movesWith, moveWith; // movesWith "Bolt": goes back and forth with the bolt or slide
+        public string[] parts, hides;
+        public bool isDefault;
+        public float[] muzzle, muzzleMount, rearSight, frontSight, reticle, reticleSize, foreEndGrip, foregripShift, rightHand, rightHandTurn, leftHandOff, leftHandForward, leftHandPalm;
+        public float[] rightIndex, rightIndexPulled, rightFingers, rightThumb, leftIndex, leftFingers, leftThumb;    // see Hands
+        public float length, eyeRelief;
+        public int capacity;
+        public float[] hipShift;                 // "Sight": carries the gun lower or further out, so that a big scope does not hide the view
+        public float[] magazineHand, magazineHandForward, magazineHandPalm;    // "Magazine": where the left hand takes this one
+        public SwapData[] swaps;                 // "Finish": other pictures for parts that are on the gun anyway
+        [NonSerialized] public string path;      // full path of the .gun file
+    }
+
+    // Pictures (names without _color, _mask, _normal, in the option's own folder) that take the place of a material's; what is left out stays.
+    [Serializable]
+    public class SwapData { public string material, color, mask, normal; }
+
+    // gun.json: how one gun sits in the hands and plays. Positions in rig space (+X right, +Y up, +Z muzzle, bore at y 0.004, trigger at z 0), metres.
+    [Serializable]
+    public class GunInfo
+    {
+        public string id, name, about, sounds;       // sounds: "rifle", "pistol" or "shotgun"; without it decided by the cartridge
+        public string ammo;                      // "rifle", "pistol": takes these rounds instead of shells
+        public bool fullAuto;                    // keeps firing while the trigger is held
+        public int gunId = -1;                   // 8 or more: kind + 8 * copy, where kind is the game's gun it is built on
+        public string[] folders;                 // sister folders with more parts
+        public int price = -1, capacity = -1, choke = -1;
+        public float cycleTime = -1f, velocityScale = -1f, spreadScale = -1f, powerScale = -1f, kick = 1f;
+        public float[] muzzle, muzzleMount, rearSight, frontSight, reticle, ejectionPort, loadingPort, portMouth, actionTravel, bead, beadSize;
+        public float[] rightHand, rightHandTurn, foreEndGrip, leftHandOff, leftHandForward, leftHandPalm, boltRelease, boltReleaseForward, boltReleasePalm;
+        public float[] rightIndex, rightIndexPulled, rightFingers, rightThumb, leftIndex, leftFingers, leftThumb;    // how the fingers close, see Hands
+        public float[] hip, hipTurn, reload, reloadTurn, sprint, sprintTurn, low, lowTurn;
+        public float shotPitch, shotTail;        // gunshot: speed of the game's sound (0 = as it is) and length of its tail
+        public float eyeRelief = -1f, triggerPull = -100f, triggerSlide;
+        // whole-magazine reload; without "magazine" the game loads shell by shell
+        public bool magazine, boltStaysOpen;
+        public float[] hinge, magazineOut, magazineHand, magazineHandForward, magazineHandPalm, chargeHand, chargeHandForward, chargeHandPalm;
+        public float tipDegrees;
+        // brass: rim radius, where the shoulder starts, where the neck starts, neck radius, case length, length with bullet (mm). None = shotgun hulls.
+        public float[] cartridge;
+        public float[] brassThrow;               // which way it flies: right, up, forward, m/s
+    }
+
+    // One gun with everything that can be put on it.
+    public class PackGun
+    {
+        public struct Piece { public GunModel Model; public GunPart Part; public Vector3 Shift; public string Key, Slot; public bool WithBolt; }
+
+        public GunInfo Info;
+        public string Folder;
+        public Texture2D Icon;
+        public readonly List<string> SlotNames = new List<string>();
+        public readonly Dictionary<string, List<PartData>> Slots = new Dictionary<string, List<PartData>>();
+        public readonly Dictionary<string, string> Chosen = new Dictionary<string, string>();     // slot -> option id
+        readonly List<string[]> always = new List<string[]>();                                    // path, part
+        readonly List<PartData> variants = new List<PartData>();
+        readonly Dictionary<string, GunModel> models = new Dictionary<string, GunModel>();        // by full path
+        static readonly string[] order = { "Finish", "Slide", "Sight", "Stock", "Grip", "Handle", "Handguard", "Foregrip", "Light", "Magazine", "Shells", "Barrel", "Muzzle" };
+
+        public int Kind { get { return Info.gunId % 8; } }
+
+        public static PackGun Load(string folder)
+        {
+            PackGun g = new PackGun();
+            g.Folder = folder;
+            g.Info = Json.Read<GunInfo>(Path.Combine(folder, "gun.json"));
+            if (g.Info == null || string.IsNullOrEmpty(g.Info.id)) throw new InvalidDataException("gun.json has no id");
+            if (g.Info.gunId < 8 || g.Info.gunId > 31 || g.Info.gunId % 8 > 5) throw new InvalidDataException("gunId must be a copy of one of the game's six guns");
+            g.Add(folder);
+            if (g.Info.folders != null) foreach (string more in g.Info.folders)
+            {
+                string f = Path.Combine(Path.GetDirectoryName(folder), more);
+                try { if (File.Exists(Path.Combine(f, "options.json"))) g.Add(f); }
+                catch (Exception e) { Plugin.Log.LogError("Extra parts in " + more + " left out: " + e.Message); }
+            }
+            foreach (string slot in order) if (g.Slots.ContainsKey(slot)) g.SlotNames.Add(slot);
+            foreach (string slot in g.Slots.Keys) if (!g.SlotNames.Contains(slot)) g.SlotNames.Add(slot);
+            foreach (string slot in g.SlotNames) g.Chosen[slot] = g.DefaultOf(slot);
+            g.Icon = GunModel.Icon(Path.Combine(folder, "icon.png"));
+            return g;
+        }
+
+        public string DefaultOf(string slot)
+        {
+            PartData d = Slots[slot].Find(delegate(PartData p) { return p.isDefault; });
+            return (d ?? Slots[slot][0]).id;
+        }
+
+        // A folder's parts come in whole or not at all.
+        void Add(string folder)
+        {
+            PartsFile f = Json.Read<PartsFile>(Path.Combine(folder, "options.json"));
+            List<string[]> fixedParts = new List<string[]>();
+            if (f.always != null) foreach (string part in f.always) { string p = FullPath(folder, f.file); Need(p, part); fixedParts.Add(new string[] { p, part }); }
+            foreach (PartData[] list in new PartData[][] { f.options, f.variants })
+            {
+                if (list == null) continue;
+                foreach (PartData o in list)
+                {
+                    o.path = FullPath(folder, string.IsNullOrEmpty(o.file) ? f.file : o.file);
+                    if (o.parts == null) o.parts = new string[0];
+                    foreach (string part in o.parts) Need(o.path, part);
+                }
+            }
+            always.AddRange(fixedParts);
+            if (f.variants != null) variants.AddRange(f.variants);
+            if (f.options == null) return;
+            foreach (PartData o in f.options)
+            {
+                List<PartData> list;
+                if (!Slots.TryGetValue(o.slot, out list)) Slots[o.slot] = list = new List<PartData>();
+                string id = o.id;
+                if (!list.Exists(delegate(PartData p) { return p.id == id; })) list.Add(o);
+            }
+        }
+
+        void Need(string path, string part)
+        {
+            if (Model(path).Find(part) == null) throw new InvalidDataException("no part " + part + " in " + Path.GetFileName(path));
+        }
+
+        static string FullPath(string folder, string file)
+        {
+            string here = Path.Combine(folder, file);
+            if (File.Exists(here)) return here;
+            // parts of a sister folder: "akmn.gun" lives in ../akmn
+            return Path.Combine(Path.Combine(Path.GetDirectoryName(folder), Path.GetFileNameWithoutExtension(file)), file);
+        }
+
+        GunModel Model(string path)
+        {
+            GunModel m;
+            if (!models.TryGetValue(path, out m)) models[path] = m = GunModel.Load(Path.GetDirectoryName(path), Path.GetFileName(path), Info.id);
+            return m;
+        }
+
+        // The option in a slot now, or the version of it that goes with another chosen part.
+        public PartData Part(string slot)
+        {
+            string id;
+            if (!Slots.ContainsKey(slot) || !Chosen.TryGetValue(slot, out id)) return null;
+            foreach (PartData v in variants)
+            {
+                string other;
+                if (v.slot == slot && v.id == id && v.whenSlot != null && Chosen.TryGetValue(v.whenSlot, out other) && other == v.whenId) return v;
+            }
+            return Slots[slot].Find(delegate(PartData p) { return p.id == id; });
+        }
+
+        SwapData SwapOf(string material)
+        {
+            PartData f = Part("Finish");
+            return f == null || f.swaps == null ? null : Array.Find(f.swaps, delegate(SwapData s) { return s.material == material; });
+        }
+
+        // What a piece wears with the finish chosen now.
+        public Material[] MaterialsOf(Piece p, Material original)
+        {
+            Material[] own = new Material[p.Part.MaterialIds.Length];
+            for (int i = 0; i < own.Length; i++)
+            {
+                int id = p.Part.MaterialIds[i];
+                SwapData s = SwapOf(p.Model.MaterialName(id));
+                own[i] = s == null ? p.Model.MaterialFor(id, original) : p.Model.Swapped(id, original, s, Model(Part("Finish").path));
+            }
+            return own;
+        }
+
+        // How far the muzzle has moved from where the parts were made for, because of a longer or shorter barrel.
+        public Vector3 BarrelShift
+        {
+            get
+            {
+                PartData now = Part("Barrel");
+                if (now == null || !Has(now.muzzleMount)) return Vector3.zero;
+                string first = DefaultOf("Barrel");
+                PartData usual = Slots["Barrel"].Find(delegate(PartData p) { return p.id == first; });
+                Vector3 mount = Has(Info.muzzleMount) ? V(Info.muzzleMount) : V(usual.muzzleMount, V(now.muzzleMount));
+                return V(now.muzzleMount) - mount;
+            }
+        }
+
+        public List<Piece> Shown()
+        {
+            List<Piece> shown = new List<Piece>();
+            List<string> hidden = new List<string>();
+            foreach (string[] a in always) shown.Add(Make(a[0], a[1], "", Vector3.zero));
+            PartData hand = Part("Handguard");
+            foreach (string slot in SlotNames)
+            {
+                PartData o = Part(slot);
+                if (o == null) continue;
+                Vector3 shift = Vector3.zero;
+                if (slot == "Muzzle") shift = BarrelShift;
+                if (slot == "Foregrip" && hand != null && Has(hand.foregripShift) && hand.path != o.path) shift = V(hand.foregripShift);
+                foreach (string part in o.parts)
+                {
+                    Piece p = Make(o.path, part, slot, shift);
+                    p.WithBolt = o.movesWith == "Bolt" || o.moveWith == "Bolt";
+                    shown.Add(p);
+                }
+                if (o.hides != null) hidden.AddRange(o.hides);
+            }
+            shown.RemoveAll(delegate(Piece p) { return hidden.Contains(p.Part.Name); });
+            return shown;
+        }
+
+        // The parts of a slot as the gun comes from the shop.
+        public List<Piece> Usual(string slot)
+        {
+            List<Piece> pieces = new List<Piece>();
+            string id = DefaultOf(slot);
+            PartData o = Slots[slot].Find(delegate(PartData p) { return p.id == id; });
+            foreach (string part in o.parts) pieces.Add(Make(o.path, part, slot, Vector3.zero));
+            return pieces;
+        }
+
+        Piece Make(string path, string part, string slot, Vector3 shift)
+        {
+            Piece p = new Piece();
+            p.Model = Model(path); p.Part = p.Model.Find(part); p.Shift = shift; p.Key = path + "|" + part; p.Slot = slot;
+            return p;
+        }
+
+        public static bool Has(float[] a) { return a != null && a.Length == 3; }
+        public static Vector3 V(float[] a) { return new Vector3(a[0], a[1], a[2]); }
+        public static Vector3 V(float[] a, Vector3 otherwise) { return Has(a) ? V(a) : otherwise; }
+    }
+}

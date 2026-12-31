@@ -1,0 +1,367 @@
+{
+ "gun": "r870",
+ "file": "r870.gun",
+ "credit": "\"Remington 870 Tactical Shotgun\" by Johan Pindeville (https://sketchfab.com/3d-models/remington-870-tactical-shotgun-7c8a8f89d3464573bea6bf06082677a1), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: straightened, scaled, split into parts, recoloured; bolt body, inside of the receiver, longer and shorter barrel, hunting stock, red dot, breacher and suppressor added.",
+ "always": [
+  "Body",
+  "Bolt",
+  "Trigger",
+  "Pump"
+ ],
+ "options": [
+  {
+   "slot": "Stock",
+   "id": "tactical",
+   "name": "Tactical stock",
+   "parts": [
+    "Stock_hardware"
+   ],
+   "isDefault": true,
+   "gripCentre": [
+    0.0,
+    -0.083,
+    -0.056
+   ],
+   "hides": [
+    "Stock_hunting_black",
+    "Stock_hunting_tan",
+    "Stock_hunting_olive",
+    "Stock_hunting_walnut"
+   ]
+  },
+  {
+   "slot": "Stock",
+   "id": "tacticalSlim",
+   "name": "Tactical stock, no cheek rest",
+   "parts": [
+    "Stock_hardware"
+   ],
+   "isDefault": false,
+   "gripCentre": [
+    0.0,
+    -0.083,
+    -0.056
+   ],
+   "hides": [
+    "Stock_hunting_black",
+    "Stock_hunting_tan",
+    "Stock_hunting_olive",
+    "Stock_hunting_walnut",
+    "Stock_cheek_black",
+    "Stock_cheek_tan",
+    "Stock_cheek_olive",
+    "Stock_cheek_walnut"
+   ]
+  },
+  {
+   "slot": "Stock",
+   "id": "pistolGrip",
+   "name": "Pistol grip only",
+   "parts": [
+    "Stock_endCap"
+   ],
+   "isDefault": false,
+   "gripCentre": [
+    0.0,
+    -0.083,
+    -0.056
+   ],
+   "hides": [
+    "Stock_hunting_black",
+    "Stock_hunting_tan",
+    "Stock_hunting_olive",
+    "Stock_hunting_walnut",
+    "Stock_cheek_black",
+    "Stock_cheek_tan",
+    "Stock_cheek_olive",
+    "Stock_cheek_walnut",
+    "Stock_tactical_black",
+    "Stock_tactical_tan",
+    "Stock_tactical_olive",
+    "Stock_tactical_walnut"
+   ]
+  },
+  {
+   "slot": "Stock",
+   "id": "hunting",
+   "name": "Hunting stock",
+   "parts": [
+    "Stock_pad"
+   ],
+   "isDefault": false,
+   "gripCentre": [
+    0.0,
+    -0.043,
+    -0.085
+   ],
+   "hides": [
+    "Stock_cheek_black",
+    "Stock_cheek_tan",
+    "Stock_cheek_olive",
+    "Stock_cheek_walnut",
+    "Stock_tactical_black",
+    "Stock_tactical_tan",
+    "Stock_tactical_olive",
+    "Stock_tactical_walnut",
+    "Grip_black",
+    "Grip_tan",
+    "Grip_olive",
+    "Grip_walnut"
+   ],
+   "rightHand": [
+    0.034,
+    -0.05,
+    -0.112
+   ],
+   "rightHandTurn": [
+    25,
+    0,
+    90
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "standard",
+   "name": "18.5 in barrel",
+   "parts": [
+    "Barrel_standard",
+    "Barrel_tubeLong"
+   ],
+   "isDefault": true,
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.6099
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "long",
+   "name": "28 in hunting barrel",
+   "parts": [
+    "Barrel_long",
+    "Barrel_tubeShort"
+   ],
+   "isDefault": false,
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.851
+   ]
+  },
+  {
+   "slot": "Barrel",
+   "id": "short",
+   "name": "Short barrel",
+   "parts": [
+    "Barrel_short",
+    "Barrel_tubeShort"
+   ],
+   "isDefault": false,
+   "muzzleMount": [
+    0.0,
+    0.004,
+    0.522
+   ]
+  },
+  {
+   "slot": "Muzzle",
+   "id": "choke",
+   "name": "Extended choke",
+   "parts": [
+    "Muzzle_choke"
+   ],
+   "isDefault": true,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.6567
+   ],
+   "length": 0.0468
+  },
+  {
+   "slot": "Muzzle",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.6099
+   ],
+   "length": 0.0
+  },
+  {
+   "slot": "Muzzle",
+   "id": "breacher",
+   "name": "Breacher",
+   "parts": [
+    "Muzzle_breacher"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.6659
+   ],
+   "length": 0.056
+  },
+  {
+   "slot": "Muzzle",
+   "id": "suppressor",
+   "name": "Suppressor",
+   "parts": [
+    "Muzzle_suppressor"
+   ],
+   "isDefault": false,
+   "muzzle": [
+    0.0,
+    0.004,
+    0.8539
+   ],
+   "length": 0.244
+  },
+  {
+   "slot": "Sight",
+   "id": "ring",
+   "name": "Rail and ghost ring",
+   "parts": [
+    "Sight_rail",
+    "Sight_ring"
+   ],
+   "isDefault": true,
+   "rearSight": [
+    0.0,
+    0.0335,
+    0.0549
+   ],
+   "frontSight": [
+    0.0,
+    0.0255,
+    0.5908
+   ]
+  },
+  {
+   "slot": "Sight",
+   "id": "dot",
+   "name": "Rail and red dot",
+   "parts": [
+    "Sight_rail",
+    "Sight_dot"
+   ],
+   "isDefault": false,
+   "rearSight": [
+    0.0,
+    0.0559,
+    0.102
+   ],
+   "frontSight": [
+    0.0,
+    0.0559,
+    0.124
+   ],
+   "reticle": [
+    0.0,
+    0.0559,
+    0.124
+   ]
+  },
+  {
+   "slot": "Sight",
+   "id": "bead",
+   "name": "Bead only",
+   "parts": [],
+   "isDefault": false,
+   "rearSight": [
+    0.0,
+    0.0335,
+    0.0549
+   ],
+   "frontSight": [
+    0.0,
+    0.0255,
+    0.5908
+   ]
+  },
+  {
+   "slot": "Shells",
+   "id": "red",
+   "name": "Red side shells",
+   "parts": [
+    "Shells_holder",
+    "Shells_red"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Shells",
+   "id": "green",
+   "name": "Green side shells",
+   "parts": [
+    "Shells_holder",
+    "Shells_green"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Shells",
+   "id": "none",
+   "name": "None",
+   "parts": [],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "black",
+   "name": "Black",
+   "parts": [
+    "Pump_black",
+    "Grip_black",
+    "Stock_tactical_black",
+    "Stock_cheek_black",
+    "Stock_hunting_black"
+   ],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "tan",
+   "name": "Tan",
+   "parts": [
+    "Pump_tan",
+    "Grip_tan",
+    "Stock_tactical_tan",
+    "Stock_cheek_tan",
+    "Stock_hunting_tan"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "olive",
+   "name": "Olive",
+   "parts": [
+    "Pump_olive",
+    "Grip_olive",
+    "Stock_tactical_olive",
+    "Stock_cheek_olive",
+    "Stock_hunting_olive"
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "walnut",
+   "name": "Walnut",
+   "parts": [
+    "Pump_walnut",
+    "Grip_walnut",
+    "Stock_tactical_walnut",
+    "Stock_cheek_walnut",
+    "Stock_hunting_walnut"
+   ],
+   "isDefault": false
+  }
+ ]
+}

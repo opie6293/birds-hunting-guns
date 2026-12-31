@@ -1,0 +1,73 @@
+{
+ "gun": "ak",
+ "file": "ak_optics.gun",
+ "credit": "Optics made for this pack. Side rail: \"AKMN ZENITCO\" by suspensy, CC BY 4.0 (changed: split into parts, thinned), https://sketchfab.com/3d-models/akmn-zenitco-da587952abc9430fb2a2ae731c28daac",
+ "always": [],
+ "options": [
+  {
+   "slot": "Sight",
+   "id": "dot",
+   "name": "Small red dot",
+   "file": "ak_optics.gun",
+   "parts": [
+    "Rail_b13",
+    "Optic_dot"
+   ],
+   "isDefault": false,
+   "rearSight": [-0.0052,0.0887,-0.004],
+   "frontSight": [-0.0052,0.0887,0.0335],
+   "eyeRelief": 0.201,
+   "reticle": [-0.0052,0.0887,0.0335],
+   "reticleSize": [0.0104,0.0084]
+  },
+  {
+   "slot": "Sight",
+   "id": "tube",
+   "name": "Tube red dot",
+   "file": "ak_optics.gun",
+   "parts": [
+    "Rail_b13",
+    "Optic_tube"
+   ],
+   "isDefault": false,
+   "rearSight": [-0.0052,0.0952,-0.036],
+   "frontSight": [-0.0052,0.0952,0.045],
+   "eyeRelief": 0.169,
+   "reticle": [-0.0052,0.0952,0.045],
+   "reticleSize": [0.0088,0.0088]
+  },
+  {
+   "slot": "Sight",
+   "id": "cobra",
+   "name": "Open reflex sight",
+   "file": "ak_optics.gun",
+   "parts": [
+    "Rail_b13",
+    "Optic_cobra"
+   ],
+   "isDefault": false,
+   "rearSight": [-0.0052,0.0972,-0.04],
+   "frontSight": [-0.0052,0.0972,0.037],
+   "eyeRelief": 0.165,
+   "reticle": [-0.0052,0.0972,0.037],
+   "reticleSize": [0.0142,0.0108]
+  },
+  {
+   "slot": "Sight",
+   "id": "pso",
+   "name": "Scope with dot",
+   "file": "ak_optics.gun",
+   "parts": [
+    "Rail_b13",
+    "Optic_pso"
+   ],
+   "isDefault": false,
+   "rearSight": [-0.0052,0.1012,-0.078],
+   "frontSight": [-0.0052,0.1012,0.061],
+   "eyeRelief": 0.127,
+   "reticle": [-0.0052,0.1012,0.061],
+   "reticleSize": [0.0078,0.0078],
+   "hipShift": [0.015,-0.05,0.07]
+  }
+ ]
+}

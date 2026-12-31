@@ -1,0 +1,27 @@
+BIRDS HUNTING GUNS
+==================
+
+INSTALL
+  1. Close the game.
+  2. Double-click "Install".
+     Blue box "Windows protected your PC"? Click "More info", then "Run anyway".
+  3. Wait for DONE!, then start the game from Steam like always.
+
+  The new guns are in the gun shop. Pistol and rifle rounds hang next to the
+  shells at every ammo board. Press C in the gun shop to change parts.
+
+REMOVE
+  Double-click "Uninstall". Your saved hunts stay.
+
+IF "INSTALL" DOES NOT WORK
+  You can copy the files by hand:
+  1. In Steam, right-click BIRDS HUNTING > Manage > Browse local files.
+  2. Open the folder "mod files" next to this text.
+  3. Copy these from "mod files" into the game folder:
+       BepInEx   winhttp.dll   doorstop_config.ini   .doorstop_version
+
+NEW VERSIONS AND HELP
+  https://github.com/opie6293/birds-hunting-guns
+
+The 3D models were made by the artists in CREDITS.txt. Please keep that file if
+you pass the mod on. Fan-made: not connected to the makers of the game.
