@@ -6,15 +6,17 @@ Eighteen guns, grenades, a flying saucer and more for BIRDS HUNTING.
 
 Already have an older version? Do the same. Your saved hunts, settings and gun parts stay.
 
-**New in 0.5**
+**New since 0.5.0**
 
-- **Eleven guns:** Henry lever-action, Kar98k, PPSh-41, Barrett M82 with a scope that zooms, M134 minigun, .357 Python, crossbow, sawed-off, blunderbuss, M79 and RPG-7 (pick the bazooka under Customize).
-- **Grenades:** frag, stick and smoke. Hold **F** to aim, let go to throw, **H** takes another kind. They are sold with the rockets at the stall with the dynamite crates. Your own explosions hurt you too.
-- **New things to find:** seagulls, a parrot, a flying saucer, a watchtower to climb, garden gnomes, a hot air balloon, a biplane, a trophy shelf and hunters in cowboy hats.
+- **Your shots hit.** In 0.5.0 the rifles, the minigun and the rockets went past clays and flying birds. Near misses now count, bullets go where you look in full auto, and rockets go off beside clays. Still aim a little in front of anything that flies.
+- **Your friends see your real gun,** with the parts and finish you chose.
+- **The new guns work online as when you play alone:** same numbers, same ammunition, same prices, with rockets and grenades.
 
-**Good to know**
+**Playing together**
 
-- Explosives and the new things to find only work when you play alone. Online, each new gun works like the game's own gun it is built on.
-- Rifle and pistol rounds are now on the top shelf of the ammo board. Crossbow bolts and .50 rounds are below.
-- If a saved hunt has a second copy of one of the game's own shotguns, the mod may take it back and give you the money, because the new guns need its place.
-- This version was tested on one PC and not yet online. If something is wrong, 0.4.0 is still under Releases.
+- **Everybody should install 0.7.0.** Friends without it can still join, but they see one of the game's own shotguns in your hands and no rockets or explosions. If the host doesn't have it, nobody sees the others' new guns.
+- If the host has friendly fire on, rockets and grenades hurt friends too.
+- Hunting with strangers? `SameAsAlone = false` in `BepInEx\config\local.birdshunting.rifles.cfg` makes the new guns work like the game's own guns online.
+- The saucer, gulls, gnomes and the other things that are not weapons are only there when you play alone.
+
+This version was tested with up to three copies of the game on one PC, not yet over the internet. If something is wrong, older versions are still under Releases.
