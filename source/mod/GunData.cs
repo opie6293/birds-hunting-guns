@@ -105,6 +105,7 @@ namespace HuntGuns
         public float weight = 1f;                // walking and running speed with the gun in the hands
         public int smoke;                        // extra puffs at the muzzle: black powder
         public bool silent;                      // no bang, no flash, no smoke, and birds take no notice
+        public CarriedInfo carried;              // in the hands of another hunter, see Carried
         // whole-magazine reload, continued
         public float magazineTime = 1f;          // how much longer than a rifle's it takes
         public bool noCharging;                  // nothing to pull or release afterwards
@@ -120,7 +121,7 @@ namespace HuntGuns
         public Texture2D Icon;
         public readonly List<string> SlotNames = new List<string>();
         public readonly Dictionary<string, List<PartData>> Slots = new Dictionary<string, List<PartData>>();
-        public readonly Dictionary<string, string> Chosen = new Dictionary<string, string>();     // slot -> option id
+        public Dictionary<string, string> Chosen { get; private set; }                            // slot -> option id
         readonly List<string[]> always = new List<string[]>();                                    // path, part
         readonly List<PartData> variants = new List<PartData>();
         readonly Dictionary<string, GunModel> models = new Dictionary<string, GunModel>();        // by full path
@@ -131,6 +132,7 @@ namespace HuntGuns
         public static PackGun Load(string folder)
         {
             PackGun g = new PackGun();
+            g.Chosen = new Dictionary<string, string>();
             g.Folder = folder;
             g.Info = Json.Read<GunInfo>(Path.Combine(folder, "gun.json"));
             if (g.Info == null || string.IsNullOrEmpty(g.Info.id)) throw new InvalidDataException("gun.json has no id");
@@ -146,6 +148,20 @@ namespace HuntGuns
             foreach (string slot in g.Slots.Keys) if (!g.SlotNames.Contains(slot)) g.SlotNames.Add(slot);
             foreach (string slot in g.SlotNames) g.Chosen[slot] = g.DefaultOf(slot);
             g.Icon = GunModel.Icon(Path.Combine(folder, "icon.png"));
+            return g;
+        }
+
+        // The same gun with other parts on it, as somebody else has it. Parts we do not know stay as they come from the shop.
+        public PackGun With(Dictionary<string, string> chosen)
+        {
+            PackGun g = (PackGun)MemberwiseClone();
+            g.Chosen = new Dictionary<string, string>();
+            foreach (string slot in SlotNames)
+            {
+                string id;
+                if (!chosen.TryGetValue(slot, out id) || !Slots[slot].Exists(delegate(PartData p) { return p.id == id; })) id = DefaultOf(slot);
+                g.Chosen[slot] = id;
+            }
             return g;
         }
 
@@ -258,6 +274,19 @@ namespace HuntGuns
                 if (s != null && Has(s.tint)) own[i] = Tinted(own[i], s.tint);
             }
             return own;
+        }
+
+        // The pictures this gun needs and that are not there yet.
+        public List<GunModel.Want> Wanted()
+        {
+            List<GunModel.Want> all = new List<GunModel.Want>();
+            foreach (Piece p in Shown())
+                foreach (int id in p.Part.MaterialIds)
+                {
+                    SwapData s = SwapOf(p.Model.MaterialName(id));
+                    p.Model.Need(id, s, s == null || s.color == null && s.mask == null && s.normal == null ? null : Model(Part("Finish").path), all);
+                }
+            return all;
         }
 
         // How far the muzzle has moved from where the parts were made for, because of a longer or shorter barrel.

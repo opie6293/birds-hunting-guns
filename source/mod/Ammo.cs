@@ -14,7 +14,7 @@ namespace HuntGuns
 
     // Rifle and pistol ammunition: a fifth and a sixth kind next to the game's four shells, kept in the same pouch and the same save file, each sold
     // on a shelf of its own beside every shell board. These guns take nothing else and shotguns never take it. And full auto while the trigger is held.
-    // Only when playing alone: online such a gun is the game's own gun with another look and takes its shells.
+    // Not with plain guns online (see Online): such a gun is the game's own gun with another look and takes its shells.
     // The new kinds exist in the pouch, in the magazine and on the screen. The shot itself is a normal one, so nothing else in the game meets them.
     public static class Ammo
     {
@@ -34,7 +34,7 @@ namespace HuntGuns
             public ConfigEntry<int> Price;
             public readonly bool[] Guns = new bool[32];
             public Texture2D Texture;
-            public bool On { get { return !off && Wanted.Value && !NetSession.IsMultiplayer; } }
+            public bool On { get { return !off && Wanted.Value && !Online.Plain; } }
         }
 
         static readonly AmmoKind[] kinds =
@@ -131,18 +131,18 @@ namespace HuntGuns
 
         public static void Install(Harmony h, ConfigFile config, string root)
         {
-            kinds[0].Wanted = config.Bind("Rifles", "RifleAmmo", true, "The AK, the AR-15, the Kar98k and the M134 minigun take rifle rounds, sold beside every shell board. Off: they take shotgun shells like the other guns. Online always off.");
-            automatic = config.Bind("Rifles", "FullAuto", true, "The AK, the AR-15 and the PPSh-41 keep firing while the trigger is held. The M134 minigun always does. Online always off.");
+            kinds[0].Wanted = config.Bind("Rifles", "RifleAmmo", true, "The AK, the AR-15, the Kar98k and the M134 minigun take rifle rounds, sold beside every shell board. Off: they take shotgun shells like the other guns.");
+            automatic = config.Bind("Rifles", "FullAuto", true, "The AK, the AR-15 and the PPSh-41 keep firing while the trigger is held. The M134 minigun always does.");
             kinds[0].Price = config.Bind("Rifles", "MagazinePrice", 30, new ConfigDescription("What 30 rifle rounds cost.", new AcceptableValueRange<int>(1, 1000)));
-            kinds[1].Wanted = config.Bind("Handguns", "PistolAmmo", true, "The handguns, the .357 Python, the Henry and the PPSh-41 take pistol rounds, sold beside every shell board. Off: they take shotgun shells like the other guns. Online always off.");
+            kinds[1].Wanted = config.Bind("Handguns", "PistolAmmo", true, "The handguns, the .357 Python, the Henry and the PPSh-41 take pistol rounds, sold beside every shell board. Off: they take shotgun shells like the other guns.");
             kinds[1].Price = config.Bind("Handguns", "BoxPrice", 30, new ConfigDescription("What 50 pistol rounds cost.", new AcceptableValueRange<int>(1, 1000)));
-            kinds[2].Wanted = config.Bind("Rifles", "HeavyAmmo", true, "The Barrett M82 takes .50 rounds, sold beside every shell board. Off: it takes shotgun shells. Online always off.");
+            kinds[2].Wanted = config.Bind("Rifles", "HeavyAmmo", true, "The Barrett M82 takes .50 rounds, sold beside every shell board. Off: it takes shotgun shells.");
             kinds[2].Price = config.Bind("Rifles", "HeavyPrice", 60, new ConfigDescription("What 10 rounds of .50 cost.", new AcceptableValueRange<int>(1, 1000)));
-            kinds[3].Wanted = config.Bind("Crossbow", "Bolts", true, "The crossbow takes bolts, sold beside every shell board. Off: it takes shotgun shells. Online always off.");
+            kinds[3].Wanted = config.Bind("Crossbow", "Bolts", true, "The crossbow takes bolts, sold beside every shell board. Off: it takes shotgun shells.");
             kinds[3].Price = config.Bind("Crossbow", "BoltPrice", 25, new ConfigDescription("What 10 bolts cost.", new AcceptableValueRange<int>(1, 1000)));
-            kinds[4].Wanted = config.Bind("Explosives", "Rockets", true, "The RPG-7 and the bazooka take rockets, sold at the dynamite crate. Off: they take shotgun shells. Online always off.");
+            kinds[4].Wanted = config.Bind("Explosives", "Rockets", true, "The RPG-7 and the bazooka take rockets, sold at the dynamite crate. Off: they take shotgun shells.");
             kinds[4].Price = config.Bind("Explosives", "RocketPrice", 50, new ConfigDescription("What one rocket costs.", new AcceptableValueRange<int>(1, 1000)));
-            kinds[5].Wanted = config.Bind("Explosives", "Grenades40", true, "The M79 takes 40 mm grenades, sold at the dynamite crate. Off: it takes shotgun shells. Online always off.");
+            kinds[5].Wanted = config.Bind("Explosives", "Grenades40", true, "The M79 takes 40 mm grenades, sold at the dynamite crate. Off: it takes shotgun shells.");
             kinds[5].Price = config.Bind("Explosives", "Grenade40Price", 60, new ConfigDescription("What three 40 mm grenades cost.", new AcceptableValueRange<int>(1, 1000)));
             folder = root;
             foreach (PackGun p in GunCatalog.Packs) foreach (AmmoKind k in kinds) k.Guns[p.Info.gunId] = p.Info.ammo == k.Tag;
@@ -263,7 +263,7 @@ namespace HuntGuns
                     AmmoKind was = Of((ShellType)c.shells[i]);
                     if (was == null) continue;
                     if (was == takes) now[i] = was.Type;
-                    else { now.RemoveAt(i); __instance.AddToPouch(was.Type, 1); }       // online or switched off: kept for later
+                    else { now.RemoveAt(i); __instance.AddToPouch(was.Type, 1); }       // plain guns or switched off: kept for later
                 }
                 if (takes != null) loaded.Add(c.gun);
             }
@@ -333,7 +333,7 @@ namespace HuntGuns
 
         static void Select(SemiAutoShotgun gun, ShellType type) { setSelected.Invoke(gun, new object[] { type }); }
 
-        // shells that were loaded before the gun had rounds of its own, or online, go back to the pouch
+        // shells that were loaded before the gun had rounds of its own, or with plain guns, go back to the pouch
         static void Unload(HunterProfile p, int gun, ShellType takes)
         {
             List<ShellType> inside = (List<ShellType>)p.ShellsIn(gun);
@@ -368,7 +368,7 @@ namespace HuntGuns
             if (Time.frameCount != seen + 1) burst = false;          // dead or away meanwhile
             seen = Time.frameCount;
             Mouse m = Mouse.current;
-            if (off || !automatic.Value && !Spins(__instance.EquippedSlot) || m == null || !m.leftButton.isPressed || NetSession.IsMultiplayer) { burst = false; return; }
+            if (off || !automatic.Value && !Spins(__instance.EquippedSlot) || m == null || !m.leftButton.isPressed || Online.Plain) { burst = false; return; }
             if (m.leftButton.wasPressedThisFrame) 
             {
                 burst = ___look.InputActive && ___look.LockFrame != Time.frameCount && !EaglePieces.Carrying;     // the click that returns to the game is no shot

@@ -50,7 +50,7 @@ namespace HuntGuns
                 Type gun = typeof(SemiAutoShotgun);
                 gunSource = Need(AccessTools.Field(gun, "audioSource"), "SemiAutoShotgun.audioSource");
                 shaping = Need(AccessTools.Field(typeof(Feel), "firing"), "Feel.firing");
-                isQuiet = (Func<GunVisual, bool>)Delegate.CreateDelegate(typeof(Func<GunVisual, bool>), Need(AccessTools.Method(typeof(Feel), "Quiet"), "Feel.Quiet"));
+                isQuiet = (Func<GunVisual, bool>)Delegate.CreateDelegate(typeof(Func<GunVisual, bool>), Need(AccessTools.Method(typeof(Feel), "Quiet", new Type[] { typeof(GunVisual) }), "Feel.Quiet"));
                 shape = (Func<AudioClip, float, float, bool, AudioClip>)Delegate.CreateDelegate(typeof(Func<AudioClip, float, float, bool, AudioClip>), Need(AccessTools.Method(typeof(Feel), "Shape"), "Feel.Shape"));
                 MethodInfo fire = Need(AccessTools.Method(gun, "Fire"), "SemiAutoShotgun.Fire"), update = Need(AccessTools.Method(gun, "Update"), "SemiAutoShotgun.Update");
                 MethodInfo pick = Need(AccessTools.Method(typeof(HuntAudio), "GunshotOf"), "HuntAudio.GunshotOf"), own = Need(AccessTools.Method(typeof(HuntAudio), "OwnShot"), "HuntAudio.OwnShot");
@@ -72,7 +72,7 @@ namespace HuntGuns
 
         static GunVisual Held(SemiAutoShotgun gun)
         {
-            if (!on.Value || NetSession.IsMultiplayer) return null;
+            if (!on.Value || Online.Plain) return null;
             GunVisual v = Cards.Of(gun.EquippedSlot);
             return v != null && v.Gun.Info.fullAuto ? v : null;
         }

@@ -10,6 +10,7 @@ namespace HuntGuns
     static class Feel
     {
         static GunVisual firing;                 // only while one of our guns fires
+        internal static PackGun Others;          // only while another hunter fires one
         static FieldInfo lowOffset, lowEuler, muzzleLight;
         static Vector3 usualLow, usualTurn;
         static bool known;
@@ -32,16 +33,19 @@ namespace HuntGuns
 
         static HarmonyMethod Mine(string name) { return new HarmonyMethod(typeof(Feel).GetMethod(name)); }
 
-        static float Kick { get { return firing != null && !NetSession.IsMultiplayer ? firing.Gun.Info.kick : 1f; } }
+        static float Kick { get { return firing != null && !Online.Plain ? firing.Gun.Info.kick : 1f; } }
 
-        static bool Quiet(GunVisual g)
+        static PackGun Sounding { get { return firing != null ? firing.Gun : Others; } }
+
+        static bool Quiet(GunVisual g) { return Quiet(g.Gun); }
+        static bool Quiet(PackGun g)
         {
-            PartData m = g.Gun.Part("Muzzle");
+            PartData m = g.Part("Muzzle");
             return m != null && m.name != null && m.name.IndexOf("suppressor", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         // a crossbow makes no flash and no light either
-        static bool Hushed { get { return firing != null && (Quiet(firing) || firing.Gun.Info.silent && !NetSession.IsMultiplayer); } }
+        static bool Hushed { get { PackGun g = Sounding; return g != null && (Quiet(g) || g.Info.silent && !Online.Plain); } }
 
         public static void BeforeFire(SemiAutoShotgun __instance) { firing = Cards.Of(__instance.EquippedSlot); }
 
@@ -56,7 +60,7 @@ namespace HuntGuns
         }
 
         // the gun's own jump: a big gun may hit the shoulder hard without coming through the eye
-        public static void BeforeKick(ref float strength) { strength *= firing != null && firing.Gun.Info.kickBack > 0f && !NetSession.IsMultiplayer ? firing.Gun.Info.kickBack : Kick; }
+        public static void BeforeKick(ref float strength) { strength *= firing != null && firing.Gun.Info.kickBack > 0f && !Online.Plain ? firing.Gun.Info.kickBack : Kick; }
         public static void BeforeRecoil(ref float pitchKick, ref float yawKick) { float k = Kick; pitchKick *= k; yawKick *= k; }
         public static void BeforeJolt(ref float strength) { strength *= Kick; }
         public static bool BeforeFlash() { return !Hushed; }
@@ -82,9 +86,10 @@ namespace HuntGuns
 
         public static void AfterGunshot(ref AudioClip __result)
         {
-            if (firing == null || __result == null) return;
-            GunInfo i = firing.Gun.Info;
-            bool quiet = Quiet(firing);
+            PackGun g = Sounding;
+            if (g == null || __result == null) return;
+            GunInfo i = g.Info;
+            bool quiet = Quiet(g);
             if (!quiet && i.shotPitch <= 0f) return;
             string key = i.id + "/" + quiet + "/" + UnityEngine.Random.Range(0, 3) + "/" + __result.GetInstanceID();
             AudioClip ours;
@@ -124,7 +129,7 @@ namespace HuntGuns
                     peak = Mathf.Max(peak, Mathf.Abs(v));
                 }
             }
-            peak = Sounds.Layer(firing.Gun.Info, quiet, b, channels, rate, peak);
+            peak = Sounds.Layer(Sounding.Info, quiet, b, channels, rate, peak);
             float gain = peak > 0f ? loud * (quiet ? 0.30f : 1f) / peak : 1f;
             for (int i = 0; i < b.Length; i++) b[i] *= gain;
             AudioClip clip = AudioClip.Create(from.name + (quiet ? " quiet" : " shaped"), n, channels, rate, false);

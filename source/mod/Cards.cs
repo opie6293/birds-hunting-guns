@@ -96,7 +96,7 @@ namespace HuntGuns
             }
             rigsField.SetValue(gun, all.ToArray());
             foreach (GunVisual v in guns.Values) { Ammo.BuildShelves(v.Material); break; }
-            Plugin.Log.LogInfo(gun.gameObject.scene.name + ": " + guns.Count + " new guns ready" + (NetSession.IsMultiplayer ? " (online: the game's own numbers)" : ""));
+            Plugin.Log.LogInfo(gun.gameObject.scene.name + ": " + guns.Count + " new guns ready" + (Online.Plain ? " (online: the game's own numbers)" : ""));
         }
 
         public static GunVisual Of(int gun)

@@ -101,7 +101,7 @@ namespace HuntGuns
             Here = false;
             if (!ready) return;
             Warm();
-            if (!Explosives.Solo || MapRules.DoubleAndRedOnly) return;
+            if (!Explosives.On || MapRules.DoubleAndRedOnly) return;
             List<Ware> wares = Wares();
             if (wares.Count == 0) return;
             List<Interactable> shops = new List<Interactable>(), boards = new List<Interactable>();

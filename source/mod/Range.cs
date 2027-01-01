@@ -51,7 +51,7 @@ namespace HuntGuns
             Plugin.Once("training range", e);
         }
 
-        static bool Here { get { return !off && !NetSession.IsMultiplayer && TrainingRange.Active; } }
+        static bool Here { get { return !off && !Online.Plain && TrainingRange.Active; } }
 
         // After the game lent its six, so that those keep the four numbers.
         public static void AfterArmed(SemiAutoShotgun ___shotgun)

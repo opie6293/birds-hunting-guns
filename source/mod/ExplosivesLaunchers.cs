@@ -21,6 +21,7 @@ namespace HuntGuns
         public float radius = 6f, power = 1f;    // of the blast
         public float arming;                     // metres: closer than that it does not go off
         public float near = 1.2f;                // metres: goes off when it passes a bird this close
+        public float fuse;                       // the same for what flies, once it is far enough from the shooter: birds in the air and clays
         public float zero = 50f;                 // the sights are right at this distance
         public float seconds = 6f;               // then it goes off by itself
         // how it sits in the hands, where the base gun's numbers do not fit
@@ -39,6 +40,8 @@ namespace HuntGuns
         public Vector3 At, Speed;
         public float Flown, Age;
         public GameObject Body;
+        public bool Shown;                       // another hunter's, for the eye only: his PC decides what it hits
+        public ulong From;
         AudioSource voice;
         float puff, turn;
         static readonly List<Duck.NearBird> birds = new List<Duck.NearBird>();
@@ -75,6 +78,15 @@ namespace HuntGuns
             Speed = BoomLaunchers.Faster(Info, Speed, Age, t);
             Vector3 from = At, to = At + Speed * t;
             Age += t;
+            if (Shown)
+            {
+                RaycastHit wall;
+                if (Physics.Linecast(from, to, out wall, Explosives.Ground, QueryTriggerInteraction.Ignore)) { At = wall.point; return false; }
+                Flown += (to - from).magnitude;
+                At = to;
+                Trail(w, from, to);
+                return Age < Info.seconds + 1f && Flown < 1500f;
+            }
             bool armed = Flown >= Info.arming;
 
             float first = 2f, length = (to - from).magnitude;
@@ -95,26 +107,30 @@ namespace HuntGuns
             for (int i = 0; i < n; i++)
             {
                 HunterHealth v = hunters[i].collider.GetComponentInParent<HunterHealth>();
-                if (v == null || v == HunterHealth.Player || v.IsDead || hunters[i].distance / length >= first) continue;
+                NetHunter friend = v == null ? hunters[i].collider.GetComponentInParent<NetHunter>() : null;       // online
+                if (v != null ? v == HunterHealth.Player || v.IsDead : friend == null || friend.IsOwner || friend.IsDead) continue;
+                if (hunters[i].distance / length >= first) continue;
                 first = hunters[i].distance / length; where = hunters[i].point; normal = -way; what = 2;
             }
 
-            float wide = Info.near + 2f;
+            float fuse = Flown > Info.radius + 4f ? Mathf.Max(Info.near, Info.fuse * Mathf.Min(1.5f, Bullets.Help)) : Info.near;      // never so close that it hurts the shooter
+            float wide = fuse + 2f;
             Duck.BirdsNear(Vector3.Min(from, to) - Vector3.one * wide, Vector3.Max(from, to) + Vector3.one * wide, birds);
             Vector3 point;
             float at;
             if (birds.Count > 0 && Duck.TryHit(from, to, birds, out struck, out point, out at, out z) && at < first) { first = at; where = point; what = 3; bird = struck; zone = z; }
             if (armed)
+            {
+                // it goes off where it passes the nearest of them
+                float miss = float.MaxValue, when = 2f;
                 for (int i = 0; i < birds.Count; i++)
                 {
                     if (birds[i].duck == null || birds[i].duck.CurrentState == Duck.State.Dead) continue;
-                    Vector3 a = from + birds[i].delta, d = to - a;
-                    float k = Vector3.Dot(birds[i].position - a, d) / Mathf.Max(1e-6f, d.sqrMagnitude);
-                    if (k >= 1f || k <= 0f && Flown < 3f) continue;              // still coming closer; or it stood next to the gun
-                    k = Mathf.Clamp01(k);
-                    if (k >= first || (a + d * k - birds[i].position).sqrMagnitude > Info.near * Info.near) continue;
-                    first = k; where = Vector3.Lerp(from, to, k); what = 4; bird = birds[i].duck;
+                    Passing(from, to, birds[i].position - birds[i].delta, birds[i].position, Flies(birds[i].duck) ? fuse : Info.near, ref miss, ref when);
                 }
+                foreach (RangeClays.Disc c in RangeClays.Flying()) Passing(from, to, c.Was, c.At, fuse, ref miss, ref when);
+                if (when < first && !Nearer(to, miss)) { first = when; where = Vector3.Lerp(from, to, when); what = 4; }
+            }
             bool wing;
             if (EagleBoss.Instance != null && EagleBoss.TryHit(from, to, out point, out at, out wing) && at < first) { first = at; where = point; what = 5; }
             if (Fox.Instance != null && Fox.TryHit(from, to, out point, out at) && at < first) { first = at; where = point; what = 5; }
@@ -134,6 +150,7 @@ namespace HuntGuns
             if (armed) { Burst(what == 1 ? where + normal * 0.12f : where); return false; }
 
             // Too close to go off: it only hits. What is left of it drops to the ground.
+            Online.Over(Id);
             Explosives.CountFrom(Id, Time.time);
             HunterProfile me = Explosives.Me;
             if (what == 3 && me != null) bird.RegisterPelletHit(where, way * 300f, zone, 80f, me, Id, 4);
@@ -141,6 +158,36 @@ namespace HuntGuns
             BoomGrenades.Dud(Body, where + normal * 0.05f, wet ? Speed * 0.3f : Vector3.Reflect(Speed, normal) * 0.12f + normal * 1.2f);
             Body = null;
             return false;
+        }
+
+        static bool Flies(Duck d) { return d.CurrentState == Duck.State.Flying || d.CurrentState == Duck.State.Landing; }
+
+        void Passing(Vector3 from, Vector3 to, Vector3 was, Vector3 at, float reach, ref float miss, ref float when)
+        {
+            Vector3 a = from - was, go = to - at - a;
+            float k = -Vector3.Dot(a, go) / Mathf.Max(1e-6f, go.sqrMagnitude);
+            if (k >= 1f || k <= 0f && Flown < 3f) return;                        // still coming closer; or it stood next to the gun
+            k = Mathf.Clamp01(k);
+            float far = (a + go * k).magnitude;
+            if (far > reach || far >= miss) return;
+            miss = far; when = k;
+        }
+
+        // Will it pass another one much nearer in a moment? Then this one can wait: it is in the middle of a flock.
+        bool Nearer(Vector3 from, float miss)
+        {
+            if (miss < 1f) return false;
+            foreach (RangeClays.Disc c in RangeClays.Flying()) if (Ahead(c.At - from, c.Speed, miss)) return true;
+            List<Duck> all = Duck.Active;
+            for (int i = 0; i < all.Count; i++) if (all[i] != null && Flies(all[i]) && Ahead(all[i].transform.position - from, all[i].Velocity, miss)) return true;
+            return false;
+        }
+
+        bool Ahead(Vector3 off, Vector3 speed, float miss)
+        {
+            Vector3 v = speed - Speed;
+            float t = -Vector3.Dot(off, v) / Mathf.Max(1e-6f, v.sqrMagnitude);
+            return t > 0f && t < 0.15f && (off + v * t).magnitude < miss * 0.6f;
         }
 
         void Burst(Vector3 at)
@@ -248,7 +295,7 @@ namespace HuntGuns
     }
 
     // The RPG-7, the bazooka and the M79. With their own ammunition the shot is a thing that flies and goes off; the game still counts it,
-    // kicks, flashes and bangs as for any other shot. With shotgun shells, or online, they are the game's own gun with another look.
+    // kicks, flashes and bangs as for any other shot. With shotgun shells they are the game's own gun with another look.
     public static class BoomLaunchers
     {
         class GunFile { public LauncherInfo launcher = null; }
@@ -322,7 +369,7 @@ namespace HuntGuns
         // not when the config makes it fire shells
         internal static bool TakesRockets(GunVisual g)
         {
-            LauncherInfo l = Explosives.Solo && g != null ? Of(g.Gun) : null;
+            LauncherInfo l = Explosives.On && g != null ? Of(g.Gun) : null;
             if (l == null || !l.rocket || Explosives.Gun == null) return false;
             return Explosives.Gun.EquippedSlot == g.Gun.Info.gunId && (int)Explosives.Gun.Selected == Ammo.Rocket;
         }
@@ -332,7 +379,7 @@ namespace HuntGuns
         public static void AfterTake(HunterProfile __instance, bool __result, ref ShellType fired)
         {
             firing = null; firingGun = null;
-            if (!__result || !Explosives.Solo || !__instance.IsPlayer || (int)fired != Ammo.Rocket && (int)fired != Ammo.Grenade40) return;
+            if (!__result || !Explosives.On || !__instance.IsPlayer || (int)fired != Ammo.Rocket && (int)fired != Ammo.Grenade40) return;
             GunVisual g = Cards.Of(__instance.Equipped);
             firing = g != null ? Of(g.Gun) : null;
             firingGun = g;
@@ -384,6 +431,7 @@ namespace HuntGuns
             r.Body = Body(l, g);
             r.Begin();
             w.rounds.Add(r);
+            Online.Launched(r, g.Gun.Info.gunId, l.id);
 
             if (l.rocket)
             {
@@ -401,6 +449,22 @@ namespace HuntGuns
                 if (HuntEffects.Instance != null && Physics.Raycast(end + back * 1.5f, back * 0.5f + Vector3.down, out floor, 4f, Explosives.Ground & ~(1 << 4), QueryTriggerInteraction.Ignore))
                     for (int i = 0; i < 4; i++) HuntEffects.Instance.EmitImpact(floor.point, floor.normal, true);
             }
+        }
+
+        // one that another hunter fired
+        internal static void Show(int gun, string launcher, ulong from, int id, Vector3 at, Vector3 speed)
+        {
+            GunVisual g = Cards.Of(gun);
+            LauncherInfo l;
+            if (g == null || !launchers.TryGetValue(g.Gun, out l)) return;
+            if (l.others != null) foreach (LauncherInfo o in l.others) if (o.id == launcher) l = o;
+            BoomWorld w = BoomWorld.Get();
+            if (w.rounds.Count > 40) return;
+            Round r = new Round();
+            r.Shown = true; r.From = from; r.Id = id; r.Info = l; r.Speed = speed; r.At = at;
+            r.Body = Body(l, g);
+            r.Begin();
+            w.rounds.Add(r);
         }
 
         // the flying model; without one the rocket out of the gun
@@ -512,7 +576,7 @@ namespace HuntGuns
         public static void AfterMeasure(int gun, float[] into)
         {
             GunVisual g = Cards.Of(gun);
-            LauncherInfo l = Explosives.Solo && g != null ? Of(g.Gun) : null;
+            LauncherInfo l = Explosives.On && g != null ? Of(g.Gun) : null;
             if (l == null || into == null || into.Length < 4) return;
             into[2] = l.rocket ? 1f : 0.7f; into[3] = Mathf.Clamp01(l.radius / 10f);
         }
@@ -578,12 +642,12 @@ namespace HuntGuns
         public static void AfterFullReloadTime(GunRig gun, ref float __result)
         {
             LauncherRig r = gun != null ? gun.GetComponent<LauncherRig>() : null;
-            if (r != null && r.info != null && r.info.rocket && Explosives.Solo) __result = Seconds;
+            if (r != null && r.info != null && r.info.rocket && Explosives.On) __result = Seconds;
         }
 
         public static bool BeforeReload(SemiAutoShotgun __instance, ShellType type, ref IEnumerator __result)
         {
-            if (!Explosives.Solo || (int)type != Ammo.Rocket) return true;
+            if (!Explosives.On || (int)type != Ammo.Rocket) return true;
             GunVisual g = Cards.Of(__instance.EquippedSlot);
             LauncherRig r = g != null ? g.GetComponent<LauncherRig>() : null;
             if (r == null || r.info == null || !r.info.rocket || r.holder == null) return true;

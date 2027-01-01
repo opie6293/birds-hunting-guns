@@ -1,0 +1,220 @@
+join Friend
+pace real
+birds off
+day 0.45
+friend is Host
+friend wait
+friend is Third
+friend wait
+stand 5 13.6 -74 90
+money 50000
+ammo 4 400
+ammo 5 100
+ammo 6 50
+ammo 7 50
+ammo 8 30
+ammo 9 30
+ammo 10 9
+ammo 11 9
+say startFriend
+hear startHost 90
+hear startThird 90
+equip 18 3
+say on0xFriend
+hear on0xHost 90
+hear on0xThird 90
+friend is Host
+friend holds 13
+friend is Third
+friend holds 25
+say ok0xFriend
+hear ok0xHost 90
+hear ok0xThird 90
+equip 26 4
+say on1xFriend
+hear on1xHost 90
+hear on1xThird 90
+friend is Host
+friend holds 20
+friend is Third
+friend holds 10
+say ok1xFriend
+hear ok1xHost 90
+hear ok1xThird 90
+equip 29 3
+say on2xFriend
+hear on2xHost 90
+hear on2xThird 90
+friend is Host
+friend holds 11
+friend is Third
+friend holds 17
+say ok2xFriend
+hear ok2xHost 90
+hear ok2xThird 90
+equip 24 4
+say on3xFriend
+hear on3xHost 90
+hear on3xThird 90
+friend is Host
+friend holds 27
+friend is Third
+friend holds 12
+say ok3xFriend
+hear ok3xHost 90
+hear ok3xThird 90
+equip 9 3
+say on4xFriend
+hear on4xHost 90
+hear on4xThird 90
+friend is Host
+friend holds 16
+friend is Third
+friend holds 19
+say ok4xFriend
+hear ok4xHost 90
+hear ok4xThird 90
+equip 28 4
+say on5xFriend
+hear on5xHost 90
+hear on5xThird 90
+friend is Host
+friend holds 8
+friend is Third
+friend holds 21
+say ok5xFriend
+hear ok5xHost 90
+hear ok5xThird 90
+equip 25 3
+say on6xFriend
+hear on6xHost 90
+hear on6xThird 90
+friend is Host
+friend holds 18
+friend is Third
+friend holds 13
+say ok6xFriend
+hear ok6xHost 90
+hear ok6xThird 90
+equip 10 4
+say on7xFriend
+hear on7xHost 90
+hear on7xThird 90
+friend is Host
+friend holds 26
+friend is Third
+friend holds 20
+say ok7xFriend
+hear ok7xHost 90
+hear ok7xThird 90
+equip 17 3
+say on8xFriend
+hear on8xHost 90
+hear on8xThird 90
+friend is Host
+friend holds 29
+friend is Third
+friend holds 11
+say ok8xFriend
+hear ok8xHost 90
+hear ok8xThird 90
+equip 12 4
+say on9xFriend
+hear on9xHost 90
+hear on9xThird 90
+friend is Host
+friend holds 24
+friend is Third
+friend holds 27
+say ok9xFriend
+hear ok9xHost 90
+hear ok9xThird 90
+equip 19 3
+say on10xFriend
+hear on10xHost 90
+hear on10xThird 90
+friend is Host
+friend holds 9
+friend is Third
+friend holds 16
+say ok10xFriend
+hear ok10xHost 90
+hear ok10xThird 90
+equip 21 4
+say on11xFriend
+hear on11xHost 90
+hear on11xThird 90
+friend is Host
+friend holds 28
+friend is Third
+friend holds 8
+say ok11xFriend
+hear ok11xHost 90
+hear ok11xThird 90
+equip 13 3
+say on12xFriend
+hear on12xHost 90
+hear on12xThird 90
+friend is Host
+friend holds 25
+friend is Third
+friend holds 18
+say ok12xFriend
+hear ok12xHost 90
+hear ok12xThird 90
+equip 20 4
+say on13xFriend
+hear on13xHost 90
+hear on13xThird 90
+friend is Host
+friend holds 10
+friend is Third
+friend holds 26
+say ok13xFriend
+hear ok13xHost 90
+hear ok13xThird 90
+equip 11 3
+say on14xFriend
+hear on14xHost 90
+hear on14xThird 90
+friend is Host
+friend holds 17
+friend is Third
+friend holds 29
+say ok14xFriend
+hear ok14xHost 90
+hear ok14xThird 90
+equip 27 4
+say on15xFriend
+hear on15xHost 90
+hear on15xThird 90
+friend is Host
+friend holds 12
+friend is Third
+friend holds 24
+say ok15xFriend
+hear ok15xHost 90
+hear ok15xThird 90
+equip 16 3
+say on16xFriend
+hear on16xHost 90
+hear on16xThird 90
+friend is Host
+friend holds 19
+friend is Third
+friend holds 9
+say ok16xFriend
+hear ok16xHost 90
+hear ok16xThird 90
+equip 8 4
+say on17xFriend
+hear on17xHost 90
+hear on17xThird 90
+friend is Host
+friend holds 21
+friend is Third
+friend holds 28
+say ok17xFriend
+hear ok17xHost 90
+hear ok17xThird 90
+wait 0.5

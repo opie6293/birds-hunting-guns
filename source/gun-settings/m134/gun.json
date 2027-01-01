@@ -11,6 +11,7 @@
   "drag": 5.6,
   "spread": 0.8,
   "radius": 0.05,
+  "help": 14,
   "hits": 4,
   "zero": 60,
   "power": 0.24
@@ -36,6 +37,7 @@
  "ejectionPort": [0.02, -0.085, 0.13],
  "actionTravel": [0, 0, 0],
  "portMouth": [-0.12, -0.3, 0.11],
+ "carried": { "grip": [0, 0.085, -0.030], "fore": [0, 0.125, 0.290], "butt": [0, 0.150, -0.27] },
  "rightHand": [0.0388, 0.0881, -0.1172],
  "rightHandTurn": [18.4, -12.5, 87.1],
  "foreEndGrip": [0, -0.1, 0.29],

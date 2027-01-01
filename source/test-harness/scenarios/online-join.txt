@@ -1,0 +1,20 @@
+join
+pace real
+numbers
+hear here 60
+stand 0 13.6 -60 0
+look 0 5
+money 20000
+ammo 4 300
+ammo 6 40
+ammo 8 20
+equip 13 1
+shoot flock 4 1 0.5 aim on far 40
+equip 29 2
+shoot flock 3 1 0.5 hold 0.8 far 40
+equip 17 3
+shoot flock 3 1 0.5 far 40 speed 170
+friend state
+get hunted
+say enough
+hear bye 30

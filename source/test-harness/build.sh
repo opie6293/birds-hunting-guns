@@ -7,7 +7,7 @@ $CSC /nologo /optimize+ /target:library "/out:$W\\BHTestGuard.dll" "/r:$(cygpath
 $CSC /nologo /optimize+ /platform:x64 "/out:$W\\bhtest.exe" /r:System.Drawing.dll Runner.cs
 [ -f Harness.cs ] || exit 0
 { echo '/nologo'; echo '/nostdlib'; echo '/target:library'; echo '/optimize+'; echo '/nowarn:1701,1702,0618'; echo "/out:\"$W\\BHTestHarness.dll\""
-  for f in "$M"/{mscorlib,netstandard,System,System.Core,Assembly-CSharp,Unity.InputSystem,Unity.Netcode.Runtime,Unity.RenderPipelines.Core.Runtime,Unity.RenderPipelines.Universal.Runtime}.dll "$M"/UnityEngine*.dll "$G"/BepInEx/core/{BepInEx,0Harmony}.dll; do echo "/r:\"$(cygpath -w "$f")\""; done
+  for f in "$M"/{mscorlib,netstandard,System,System.Core,Assembly-CSharp,Unity.InputSystem,Unity.Netcode.Runtime,Unity.Collections,Unity.Networking.Transport,Unity.Mathematics,Unity.Burst,Unity.RenderPipelines.Core.Runtime,Unity.RenderPipelines.Universal.Runtime}.dll "$M"/UnityEngine*.dll "$G"/BepInEx/core/{BepInEx,0Harmony}.dll; do echo "/r:\"$(cygpath -w "$f")\""; done
   for s in Harness*.cs; do echo "\"$(cygpath -w "$s")\""; done; } > "$R"
 $CSC /noconfig "@$(cygpath -w "$R")"
 rm "$R"

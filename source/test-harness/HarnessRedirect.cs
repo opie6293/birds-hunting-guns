@@ -5,6 +5,8 @@ using System.IO;
 using System.Reflection;
 using System.Text;
 using HarmonyLib;
+using Unity.Netcode.Transports.UTP;
+using Unity.Networking.Transport;
 using UnityEngine;
 
 namespace BHTest
@@ -48,8 +50,23 @@ namespace BHTest
             Put(h, AccessTools.PropertyGetter(typeof(Microphone), "devices"), "NoDevices");
             Put(h, AccessTools.Method(typeof(Microphone), "Start"), "NoClip");
             foreach (string s in new string[] { "HostSteam", "JoinSteam", "HostOnline", "JoinOnline" }) Put(h, AccessTools.Method(typeof(NetSession), s), "NoNetwork");
+            // two copies may meet on this PC (see host and join), and no copy can reach any other
+            Type t = typeof(UnityTransport);
+            Put(h, AccessTools.Method(t, "ServerBindAndListen"), "OnlyHere");
+            Put(h, AccessTools.Method(t, "Connect", new Type[] { typeof(NetworkEndpoint) }), "FromHere");
+            Put(h, AccessTools.Method(t, "StartClient"), "NotRelayed");
+            Put(h, AccessTools.Method(t, "StartServer"), "NotRelayed");
             Check();
         }
+
+        static void OnlyHere(NetworkEndpoint __0) { if (!Meets || !__0.IsLoopback) throw new Exception("a test copy must not listen at " + __0); }
+        static void FromHere(NetworkEndpoint __0, ref NetworkDriver ___m_Driver)
+        {
+            if (!Meets || !__0.IsLoopback) throw new Exception("a test copy must not connect to " + __0);
+            if (___m_Driver.Bind(NetworkEndpoint.LoopbackIpv4) != 0) throw new Exception("no address on this PC");
+        }
+        static void NotRelayed(UnityTransport __instance) { if (!Meets || __instance.Protocol != UnityTransport.ProtocolType.UnityTransport) throw new Exception("a test copy must not go online"); }
+        static bool Meets { get { return !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("BHTEST_SHARED")); } }
 
         static void Put(Harmony h, MethodBase target, string mine)
         {

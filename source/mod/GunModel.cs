@@ -178,15 +178,76 @@ namespace HuntGuns
             return m;
         }
 
+        // ---- pictures ahead of time: read on another thread, then made one a frame, so that nothing stops when a gun appears by itself
+
+        public class Want { public string Path; public bool Linear; internal byte[] Data; internal volatile bool Read; }
+
+        void Need(string name, bool linear, List<Want> all)
+        {
+            string path = Real(Path.Combine(folder, name));
+            Texture2D t;
+            if (textures.TryGetValue(path, out t) && t != null || all.Exists(delegate(Want w) { return w.Path == path; })) return;
+            Want n = new Want();
+            n.Path = path; n.Linear = linear;
+            all.Add(n);
+        }
+
+        // what MaterialFor and Swapped will ask for
+        public void Need(int i, SwapData s, GunModel from, List<Want> all)
+        {
+            string name = materialNames[i];
+            Need(name + "_mask", true, all); Need(name + "_color", false, all); Need(name + "_normal", true, all);
+            if (s == null || from == null) return;
+            if (!string.IsNullOrEmpty(s.color)) from.Need(s.color + "_color", false, all);
+            if (!string.IsNullOrEmpty(s.normal)) from.Need(s.normal + "_normal", true, all);
+            if (!string.IsNullOrEmpty(s.mask)) from.Need(s.mask + "_mask", true, all);
+        }
+
+        public static void Fetch(List<Want> all)
+        {
+            if (all.Count == 0) return;
+            Want[] list = all.ToArray();             // the other one gets shorter meanwhile
+            System.Threading.ThreadPool.QueueUserWorkItem(delegate
+            {
+                foreach (Want w in list)
+                {
+                    try { w.Data = ReadReady(w.Path); } catch (Exception) { }        // then it is read when it is needed, and complains there
+                    w.Read = true;
+                }
+            });
+        }
+
+        // Every frame until it says yes.
+        public static bool Fetched(List<Want> all)
+        {
+            while (all.Count > 0)
+            {
+                Want w = all[0];
+                if (!w.Read) return false;
+                all.RemoveAt(0);
+                Texture2D t;
+                if (w.Data == null || textures.TryGetValue(w.Path, out t) && t != null) continue;
+                Keep(w.Path, Picture(w.Path, w.Linear, true, w.Data));
+                return false;
+            }
+            return true;
+        }
+
+        static Texture2D Keep(string path, Texture2D t)
+        {
+            t.name = Path.GetFileName(path);
+            textures[path] = t;
+            return t;
+        }
+
+        // ----
+
         Texture2D Texture(string name, bool linear)
         {
             Texture2D t;
             string path = Real(Path.Combine(folder, name));
             if (textures.TryGetValue(path, out t) && t != null) return t;
-            t = Picture(path, linear, true);
-            t.name = Path.GetFileName(path);
-            textures[path] = t;
-            return t;
+            return Keep(path, Picture(path, linear, true, ReadReady(path)));
         }
 
         // Many parts and finishes wear the same picture. It is stored once; "same.txt" in the folder says which name means which file.
@@ -210,19 +271,24 @@ namespace HuntGuns
         }
 
         // Reads <path>.bc, the graphics card's own format. Without it, reads <path>.png and writes the .bc for next time.
-        static Texture2D Picture(string path, bool linear, bool repeat)
+        static byte[] ReadReady(string path)
+        {
+            string ready = path + ".bc", source = path + ".png";
+            return File.Exists(ready) && (!File.Exists(source) || File.GetLastWriteTimeUtc(ready) >= File.GetLastWriteTimeUtc(source)) ? File.ReadAllBytes(ready) : null;
+        }
+
+        static Texture2D Picture(string path, bool linear, bool repeat, byte[] all)
         {
             Texture2D t;
             string ready = path + ".bc";
             string source = path + ".png";
-            if (File.Exists(ready) && (!File.Exists(source) || File.GetLastWriteTimeUtc(ready) >= File.GetLastWriteTimeUtc(source)))
+            if (all != null)
             {
-                byte[] all = File.ReadAllBytes(ready);
                 int w = BitConverter.ToInt32(all, 4), h = BitConverter.ToInt32(all, 8), mips = BitConverter.ToInt32(all, 12), format = BitConverter.ToInt32(all, 16);
                 t = new Texture2D(w, h, (TextureFormat)format, mips, linear);
-                byte[] raw = new byte[all.Length - 20];
-                Buffer.BlockCopy(all, 20, raw, 0, raw.Length);
-                t.LoadRawTextureData(raw);
+                System.Runtime.InteropServices.GCHandle pin = System.Runtime.InteropServices.GCHandle.Alloc(all, System.Runtime.InteropServices.GCHandleType.Pinned);
+                try { t.LoadRawTextureData(new IntPtr(pin.AddrOfPinnedObject().ToInt64() + 20), all.Length - 20); }
+                finally { pin.Free(); }
             }
             else
             {
@@ -266,7 +332,7 @@ namespace HuntGuns
             {
                 string path = png.Substring(0, png.Length - 4);
                 if (Path.GetFileName(path) == "icon" || Real(path) != Path.GetFullPath(path)) continue;
-                UnityEngine.Object.Destroy(Picture(path, !path.EndsWith("_color"), true));
+                UnityEngine.Object.Destroy(Picture(path, !path.EndsWith("_color"), true, ReadReady(path)));
                 n++;
             }
             return n;

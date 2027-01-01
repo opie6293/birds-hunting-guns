@@ -106,11 +106,11 @@ namespace HuntGuns
             Rig.SetAction(0f);
         }
 
-        // Real numbers when playing alone; online every gun plays like the game's own gun it is built on.
+        // Its real numbers; with plain guns online (see Online) those of the game's own gun it is built on.
         public void Stats()
         {
             GunInfo i = Gun.Info;
-            bool own = !NetSession.IsMultiplayer;
+            bool own = !Online.Plain;
             int rounds = i.capacity;
             PartData mag = Gun.Part("Magazine");
             if (mag != null && mag.capacity > 0) rounds = mag.capacity;
@@ -137,7 +137,7 @@ namespace HuntGuns
             Put(Rig.frontSight, sight != null && PackGun.Has(sight.frontSight) ? sight.frontSight : i.frontSight);
             Put(Rig.ejectionPort, i.ejectionPort);
             Put(Rig.loadingPort, i.loadingPort);
-            // one place for two cartridges when the base gun has two and this one has one: online it takes two
+            // one place for two cartridges when the base gun has two and this one has one: as a plain gun it takes two
             if (Breaks && i.chambers != null && i.chambers.Length > 0)
                 for (int k = 0; k < Rig.chambers.Length; k++) Put(Rig.chambers[k], i.chambers[Mathf.Min(k, i.chambers.Length - 1)]);
             // the right hand: some stocks and grips are held elsewhere

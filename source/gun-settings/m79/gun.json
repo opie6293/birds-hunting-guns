@@ -23,7 +23,7 @@
   "spread": 3,
   "radius": 6, "power": 0.9,
   "arming": 8,
-  "near": 1.5,
+  "near": 1.5, "fuse": 5,
   "zero": 50,
   "seconds": 9
  },

@@ -201,10 +201,10 @@ namespace HuntGuns
             HunterProfile owner = HuntEconomy.Instance.Player;
             mag.Home();
             look.AimBlocked = true;
-            view.ReloadSpeed = HuntEconomy.Instance.ReloadSpeedOf(owner) / (NetSession.IsMultiplayer ? 1f : mag.slower);
+            view.ReloadSpeed = HuntEconomy.Instance.ReloadSpeedOf(owner) / (Online.Plain ? 1f : mag.slower);
             float speed = Mathf.Max(0.1f, view.ReloadSpeed);
-            // online, never faster than loading the same rounds one by one
-            if (NetSession.IsMultiplayer)
+            // a plain gun is never faster than loading the same rounds one by one
+            if (Online.Plain)
             {
                 int rounds = Mathf.Min(gun.Capacity - (change ? 0 : owner.GunShells), owner.Pouch(type));
                 view.ReloadSpeed *= Mathf.Min(1f, Seconds(mag) / (0.68f + 0.8f * rounds + (empty[slot] ? 0.26f : 0f)));
@@ -272,7 +272,7 @@ namespace HuntGuns
 
         public static float Seconds(MagazineRig mag)
         {
-            return (0.28f + Reach + Pull + ToPouch + Swap + Bring + Seat + 0.06f + (mag.noCharging ? 0f : mag.boltStaysOpen ? 0.26f : ToHandle + Rack + 0.08f) + 0.40f) * (NetSession.IsMultiplayer ? 1f : mag.slower);
+            return (0.28f + Reach + Pull + ToPouch + Swap + Bring + Seat + 0.06f + (mag.noCharging ? 0f : mag.boltStaysOpen ? 0.26f : ToHandle + Rack + 0.08f) + 0.40f) * (Online.Plain ? 1f : mag.slower);
         }
 
         internal static IEnumerator Hand(ViewmodelAnimator view, Transform to, float seconds, float arc)
@@ -325,7 +325,7 @@ namespace HuntGuns
         public static void AfterFullReloadTime(GunRig gun, ref float __result)
         {
             MagazineRig m = gun != null ? gun.GetComponent<MagazineRig>() : null;
-            if (m != null && !NetSession.IsMultiplayer) __result = Seconds(m); // online it takes the usual time
+            if (m != null && !Online.Plain) __result = Seconds(m); // a plain gun takes the usual time
         }
     }
 }

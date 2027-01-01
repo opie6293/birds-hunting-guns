@@ -1,0 +1,12 @@
+host SampleScene
+set EagleBoss.Instance.nextVisit 99999
+pace real
+numbers
+birds off
+friend wait
+friend near -8
+say here
+feed 60 30 3
+friend state
+say bye
+wait 1

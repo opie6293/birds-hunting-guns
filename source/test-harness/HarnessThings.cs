@@ -13,12 +13,13 @@ namespace BHTest
     // Finding things, reading and calling code by name, and pictures.
     public partial class Steps
     {
-        // ---- objects by name: "Name", "Na*me", "Parent/Name", "Name#2" (the second nearest), "held" (the gun in hand)
+        // ---- objects by name: "Name", "Na*me", "Parent/Name", "Name#2" (the second nearest), "held" (the gun in hand), "friend" (the other hunter)
 
         static List<Transform> All(string name)
         {
             List<Transform> found = new List<Transform>();
             if (name == "held") { found.Add(Rig(Gun).transform); return found; }
+            if (name == "friend") { found.Add(Other.Avatar.transform); return found; }
             foreach (Transform t in Resources.FindObjectsOfTypeAll<Transform>())
                 if (t.gameObject.scene.IsValid() && (t.hideFlags & HideFlags.HideAndDontSave) == 0 && Like(name.IndexOf('/') >= 0 ? PathOf(t) : t.name, name)) found.Add(t);
             HunterMovement me = Body;

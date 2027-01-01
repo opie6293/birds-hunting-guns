@@ -31,6 +31,9 @@ namespace HuntGuns
         public Vector3 At, Speed;
         public float Left;
         public Color Colour;
+        public bool Shown;                       // another hunter's, for the eye only
+        public ulong From;
+        public int Id;
         AudioSource voice;
         bool wet, resting, touching, smoking;
         float face, still, puff, flush, spin = 560f;
@@ -48,6 +51,8 @@ namespace HuntGuns
                 if (Info == null || smoking) return false;
                 if (Info.smoke <= 0f)
                 {
+                    if (Shown) return Left > -2f;        // its blast is announced by the hunter who threw it
+                    Online.Over(Id);
                     Explosives.Detonate(At + Vector3.up * 0.05f, Info.radius, Info.power, Explosives.CountGrenade());
                     return false;
                 }
@@ -159,13 +164,17 @@ namespace HuntGuns
                 w.Smoke(from, Vector3.up * UnityEngine.Random.Range(0.4f, 2.4f) + UnityEngine.Random.insideUnitSphere * 3.2f + new Vector3(0.9f, 0f, 0.5f), UnityEngine.Random.Range(2.5f, 6.5f), UnityEngine.Random.Range(4f, 8f), c);
             }
             flush -= dt;
-            if (flush > 0f || drowned) return;
+            if (flush > 0f || drowned || Shown) return;
             flush = 0.5f;
             List<Duck> all = Duck.Active;
             for (int i = 0; i < all.Count; i++)
             {
                 Duck d = all[i];
-                if (d != null && (d.CurrentState == Duck.State.Swimming || d.CurrentState == Duck.State.Perched) && (d.transform.position - At).sqrMagnitude < Info.radius * Info.radius) d.PelletScare(At);
+                if (d != null && (d.CurrentState == Duck.State.Swimming || d.CurrentState == Duck.State.Perched) && (d.transform.position - At).sqrMagnitude < Info.radius * Info.radius)
+                {
+                    if (!d.IsPuppet) d.PelletScare(At);
+                    else if (Duck.SendScare != null) Duck.SendScare(d, At);      // in somebody else's hunt his PC moves the birds
+                }
             }
         }
     }
@@ -222,13 +231,13 @@ namespace HuntGuns
         static HarmonyMethod Mine(string name) { return new HarmonyMethod(typeof(BoomGrenades).GetMethod(name)); }
 
         // no grenades where the rules allow only the double barrel and red shells
-        internal static bool On { get { return !off && wanted != null && wanted.Value && Explosives.Solo && !MapRules.DoubleAndRedOnly && !TrainingDuel.LocalInDuel; } }
+        internal static bool On { get { return !off && wanted != null && wanted.Value && Explosives.On && !MapRules.DoubleAndRedOnly && !TrainingDuel.LocalInDuel; } }
         internal static bool Arc { get { return showArc.Value; } }
 
         internal static void Install(Harmony h, ConfigFile config)
         {
             off = true;
-            wanted = config.Bind("Explosives", "Grenades", true, "Grenades to throw, sold at the dynamite crate. Online always off.");
+            wanted = config.Bind("Explosives", "Grenades", true, "Grenades to throw, sold at the dynamite crate.");
             throwKey = config.Bind("Explosives", "ThrowKey", Key.F, "Hold to aim, let go to throw a grenade.");
             kindKey = config.Bind("Explosives", "KindKey", Key.H, "Takes another kind of grenade. While aiming: puts the grenade away.");
             showArc = config.Bind("Explosives", "ShowArc", true, "Shows where the grenade will fly while the throw key is held.");
@@ -319,14 +328,31 @@ namespace HuntGuns
             }
         }
 
+        static int count;
         internal static void Throw(Kind k, Vector3 at, Vector3 speed)
+        {
+            Thrown t = Fly(k, at, speed, Coloured());
+            t.Id = --count;                      // below zero: never the number of a shot
+            Online.Threw(t, k.Place);
+        }
+
+        // one that another hunter threw
+        internal static void Show(int place, ulong from, int id, Vector3 at, Vector3 speed, Color colour)
+        {
+            if (BoomWorld.Get().thrown.Count > 40) return;
+            foreach (Kind k in kinds)
+                if (k.Place == place) { Thrown t = Fly(k, at, speed, colour); t.Shown = true; t.From = from; t.Id = id; }
+        }
+
+        static Thrown Fly(Kind k, Vector3 at, Vector3 speed, Color colour)
         {
             Thrown t = new Thrown();
             t.Info = k.Info;
-            t.At = at; t.Speed = speed; t.Left = k.Info.fuse; t.Colour = Coloured();
+            t.At = at; t.Speed = speed; t.Left = k.Info.fuse; t.Colour = colour;
             t.Body = Model(k, null, 0, true);
             if (t.Body != null) { t.Body.transform.position = at; t.Body.transform.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(speed, Vector3.up) + Vector3.forward * 0.001f); }
             BoomWorld.Get().thrown.Add(t);
+            return t;
         }
 
         internal static void Dud(GameObject body, Vector3 at, Vector3 speed)

@@ -11,7 +11,7 @@ using UnityEngine;
 namespace HuntGuns
 {
     // Adds guns to the gun shop, next to the game's own.
-    [BepInPlugin("local.birdshunting.rifles", "Birds Hunting Guns", "0.5.0")]
+    [BepInPlugin("local.birdshunting.rifles", "Birds Hunting Guns", "0.7.0")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -31,7 +31,7 @@ namespace HuntGuns
         {
             Log = Logger;
             ConfigEntry<bool> on = Config.Bind("Guns", "NewGuns", true, "Adds the new guns to the gun shop.");
-            RealMagazines = Config.Bind("Guns", "RealMagazineSizes", true, "The new guns hold as many rounds as the real ones. Off: as many as the game's gun they are built on (2 to 7). Online it is always the game's number.");
+            RealMagazines = Config.Bind("Guns", "RealMagazineSizes", true, "The new guns hold as many rounds as the real ones. Off: as many as the game's gun they are built on (2 to 7).");
             if (!on.Value) return;
             Harmony h = new Harmony("local.birdshunting.rifles");
             try
@@ -42,6 +42,7 @@ namespace HuntGuns
                 foreach (CustomGun g in GunCatalog.All) names.Add(g.Name);
                 Log.LogInfo(names.Count + " guns loaded in " + w.ElapsedMilliseconds + " ms: " + string.Join(", ", names.ToArray()));
                 if (names.Count == 0) return;
+                Online.Install(Config);
                 Saves.Install(h);
                 MagazineReload.Install(h);
                 Rounds.Install(h);
@@ -66,6 +67,7 @@ namespace HuntGuns
             Part("The new ways to fire and reload", delegate { Actions.Install(h, Config, root); });
             Part("The scope", delegate { Scope.Install(h); });
             Part("Rockets and grenades", delegate { Explosives.Install(h, Config, root); });
+            Part("The new guns in the hands of other hunters", delegate { Carried.Install(h); });
             Part("The new props", delegate { Props.Install(h, Config, root); });
             Part("The new birds", delegate { Critters.Install(h, Config, root); });
             try { Range.Install(h); }

@@ -10,7 +10,7 @@ namespace HuntGuns
 {
     // Lever, bolt, revolver, spinning barrels, crossbow and muzzle-loader: what the game's own three actions cannot do.
     // The game keeps its say in when a gun may fire, what is in it and what a reload costs; here is only how it is done and how long it takes.
-    // Online the hands do the same, but no gun is faster or slower than the game's gun it is built on.
+    // With plain guns online (see Online) the hands do the same, but no gun is faster or slower than the game's gun it is built on.
     public static class Actions
     {
         static FieldInfo spentField, smokeField, sparksField, weaponField, aimField;
@@ -26,7 +26,7 @@ namespace HuntGuns
 
         public static void Install(Harmony h, ConfigFile config, string root)
         {
-            heavy = config.Bind("Guns", "HeavyGunsSlow", true, "The Barrett M82 and the M134 minigun slow you down while you carry them in your hands. Online always off.");
+            heavy = config.Bind("Guns", "HeavyGunsSlow", true, "The Barrett M82 and the M134 minigun slow you down while you carry them in your hands.");
             Type view = typeof(ViewmodelAnimator), gun = typeof(SemiAutoShotgun), pellets = typeof(PelletSimulation);
             spentField = Need(AccessTools.Field(gun, "spent"), "SemiAutoShotgun.spent");
             smokeField = Need(AccessTools.Field(gun, "muzzleSmoke"), "SemiAutoShotgun.muzzleSmoke");
@@ -54,6 +54,7 @@ namespace HuntGuns
             h.Patch(Need(AccessTools.Method(typeof(HuntAudio), "GunshotOf"), "HuntAudio.GunshotOf"), null, Mine("AfterGunshot"));
             h.Patch(Need(AccessTools.Method(pellets, "FireShell"), "PelletSimulation.FireShell"), Mine("BeforeShell"), null, null, Mine("AfterShell"), null);
             h.Patch(Need(AccessTools.Method(typeof(Duck), "NotifyShot"), "Duck.NotifyShot"), Mine("UnlessSilent"));
+            h.Patch(Need(AccessTools.Method(typeof(NetHunter), "OnLocalShot"), "NetHunter.OnLocalShot"), Mine("BeforeTelling"));
             h.Patch(Need(AccessTools.Method(typeof(Duck), "PelletNear"), "Duck.PelletNear"), Mine("BeforeNear"));
             h.Patch(Need(AccessTools.PropertyGetter(typeof(HunterMovement), "SpeedMultiplier"), "HunterMovement.SpeedMultiplier"), null, Mine("AfterSpeed"));
         }
@@ -104,7 +105,7 @@ namespace HuntGuns
         public static Transform WeaponOf(ViewmodelAnimator view) { return weaponField.GetValue(view) as Transform; }
         public static float AimOf(ViewmodelAnimator view) { return (float)aimField.GetValue(view); }
 
-        static bool Alone { get { return !NetSession.IsMultiplayer; } }
+        static bool Alone { get { return !Online.Plain; } }
 
         // ---- every picture
 
@@ -136,7 +137,7 @@ namespace HuntGuns
         // A heavy gun is slow to carry.
         public static void AfterSpeed(ref float __result)
         {
-            if (off || held == null || held.Gun == null || held.Gun.Info.weight == 1f || !heavy.Value || NetSession.IsMultiplayer) return;
+            if (off || held == null || held.Gun == null || held.Gun.Info.weight == 1f || !heavy.Value || Online.Plain) return;
             __result *= Mathf.Clamp(held.Gun.Info.weight, 0.3f, 1.2f);
         }
 
@@ -210,7 +211,7 @@ namespace HuntGuns
         public static bool BeforeTryFire(SemiAutoShotgun __instance)
         {
             GunVisual v = held;
-            if (off || v == null || NetSession.IsMultiplayer) return true;
+            if (off || v == null || Online.Plain) return true;
             ActionRig a = Of(v.Rig);
             if (a == null || a.Kind != ActionRig.Kinds.Spin || !Ammo.HoldsTrigger || !TrainingDuel.MayShoot) return true;
             try
@@ -228,14 +229,14 @@ namespace HuntGuns
 
         // ---- the shot
 
-        static bool Silent(GunVisual v) { return v != null && v.Gun.Info.silent && !NetSession.IsMultiplayer; }
+        static bool Silent(GunVisual v) { return v != null && v.Gun.Info.silent && !Online.Plain; }
 
         public static void BeforeFire(SemiAutoShotgun __instance, ref ParticleSystem __state)
         {
             firing = off ? null : Cards.Of(__instance.EquippedSlot);
             shooter = __instance;
             __state = null;
-            if (firing == null || NetSession.IsMultiplayer) return;
+            if (firing == null || Online.Plain) return;
             // a minigun would drown in its own smoke: every third shot is enough
             bool less = firing.Gun.Info.cycleTime > 0f && firing.Gun.Info.cycleTime < 0.06f && ++puffs % 3 != 0;
             if (!less && !firing.Gun.Info.silent) return;
@@ -248,7 +249,7 @@ namespace HuntGuns
             if (__state != null) smokeField.SetValue(__instance, __state);
             try
             {
-                if (firing != null && !NetSession.IsMultiplayer && firing.Gun.Info.smoke > 0)
+                if (firing != null && !Online.Plain && firing.Gun.Info.smoke > 0)
                 {
                     ParticleSystem s = smokeField.GetValue(__instance) as ParticleSystem;
                     if (s != null) s.Emit(firing.Gun.Info.smoke);
@@ -260,8 +261,15 @@ namespace HuntGuns
 
         public static bool UnlessSilent() { return !Silent(firing); }
 
+        // What the others in an online hunt see and hear of a shot. Nothing of a bolt; of a minigun every third, the rest would only fill the line.
+        public static bool BeforeTelling()
+        {
+            if (firing == null || Online.Plain) return true;
+            return !firing.Gun.Info.silent && !(firing.Gun.Info.cycleTime > 0f && firing.Gun.Info.cycleTime < 0.06f && puffs % 3 != 0);
+        }
+
         // twenty flashes a second over the whole screen are hard on the eyes
-        public static bool BeforeScreenFlash() { return firing == null || NetSession.IsMultiplayer || !(firing.Gun.Info.silent || firing.Gun.Info.cycleTime > 0f && firing.Gun.Info.cycleTime < 0.06f && puffs % 3 != 0); }
+        public static bool BeforeScreenFlash() { return firing == null || Online.Plain || !(firing.Gun.Info.silent || firing.Gun.Info.cycleTime > 0f && firing.Gun.Info.cycleTime < 0.06f && puffs % 3 != 0); }
 
         public static void AfterGunshot(ref AudioClip __result)
         {
@@ -273,7 +281,7 @@ namespace HuntGuns
         public static void BeforeShell(PelletSimulation __instance, ref int count, ref bool __state)
         {
             __state = false;
-            if (firing == null || NetSession.IsMultiplayer) return;
+            if (firing == null || Online.Plain) return;
             GunInfo i = firing.Gun.Info;
             if (i.pelletScale != 1f) count = Mathf.Clamp(Mathf.RoundToInt(count * i.pelletScale), 1, 1500);
             if (!i.silent || !(bool)sparksField.GetValue(__instance)) return;
@@ -321,7 +329,7 @@ namespace HuntGuns
             a.Drop(); a.Anchors();
             look.AimBlocked = true;
             j.view.ReloadSpeed = HuntEconomy.Instance.ReloadSpeedOf(j.owner);
-            if (NetSession.IsMultiplayer)
+            if (Online.Plain)
             {
                 // as fast as the game loads as many rounds into the base gun
                 int rounds = Mathf.Max(1, Mathf.Min(gun.Capacity - (change ? 0 : j.owner.GunShells), j.owner.Pouch(type)));

@@ -45,9 +45,12 @@ namespace BHTest
             else if ((e.Level & LogLevel.Warning) != 0) Add("warning", e.Source.SourceName, Convert.ToString(e.Data), null);
         }
 
+        bool viewTold;
         void Unity(string text, string stack, LogType type)
         {
             if (type == LogType.Log) return;
+            // says nothing about which camera or why: note how things stand, once
+            if (!viewTold && text.StartsWith("Screen position out of view", StringComparison.Ordinal)) { viewTold = true; stack = Steps.View() + "\n" + Environment.StackTrace; }
             Add(type == LogType.Warning ? "warning" : type == LogType.Exception ? "exception" : "error", "game", text, stack);
         }
 

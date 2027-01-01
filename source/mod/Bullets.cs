@@ -19,6 +19,7 @@ namespace HuntGuns
         public float drag;                       // mm: a round ball of the same weight and this thickness slows down as much as the bullet
         public float spread;                     // the gun's own scatter, thousandths of the distance (one sigma)
         public float radius;                     // metres: passing a bird this near is still a hit
+        public float help = 18f;                 // and this much more for every metre of distance (thousandths): shot spreads on its way, a single bullet does not
         public int hits = 2;                     // how many ordinary pellets one body hit counts for (a duck falls to 2, a goose to 4)
         public float zero = 35f;                 // the sights are right at this distance (m)
         public float power = 1f;                 // energy on bosses compared with the real one
@@ -31,16 +32,18 @@ namespace HuntGuns
     public static class Bullets
     {
         class GunFile { public BulletInfo bullet = null; }
-        struct Flying { public int Id; public float Radius, Until; public bool Silent; }
-        struct Path { public Vector3 A, B; public float Radius; public bool Silent; }
+        struct Flying { public int Id; public Vector3 From; public float Radius, Help, Fired, Until; public bool Silent; }
+        struct Path { public Vector3 A, B, From; public float Radius, Help, Late; public bool Silent; }
 
         public static ConfigEntry<BulletGuns> On;
+        static ConfigEntry<float> help;
         static readonly Dictionary<PackGun, BulletInfo> bullets = new Dictionary<PackGun, BulletInfo>();
         static readonly List<Flying> flying = new List<Flying>();
         static readonly List<Path> paths = new List<Path>();        // where our bullets go in this frame
         static PelletSimulation sim;
         static SemiAutoShotgun shooter;                             // only while one of these guns fires a bullet
         static GunVisual gun;
+        static HunterLook look;
         static int pathsFrame = -1;
         static bool looking, burst, listening;
         static int landing = -1;                                    // the silent bolt that has just struck something
@@ -55,8 +58,10 @@ namespace HuntGuns
                 if (On == null)
                 {
                     if (config == null) config = Chainloader.ManagerObject.GetComponent<Plugin>().Config;
-                    On = config.Bind("Guns", "SingleBullets", BulletGuns.Rifles, "Which of the new guns fire one bullet instead of a cloud of shot: harder to hit with, and one hit brings a bird down. Shotguns and online games always use shot.");
+                    On = config.Bind("Guns", "SingleBullets", BulletGuns.Rifles, "Which of the new guns fire one bullet instead of a cloud of shot: harder to hit with, and one hit brings a bird down. Shotguns always use shot.");
                 }
+                if (help == null && config != null)
+                    help = config.Bind("Guns", "AimHelp", 1f, new ConfigDescription("How near a single bullet or a rocket has to pass something that flies. 1: about as easy to hit with as the game's shotguns. 0: it has to touch. 2: twice as easy.", new AcceptableValueRange<float>(0f, 3f)));
                 foreach (PackGun g in GunCatalog.Packs)
                 {
                     try
@@ -71,6 +76,7 @@ namespace HuntGuns
                 h.Patch(Need(AccessTools.Method(typeof(PelletSimulation), "FireShell"), "FireShell"), Mine("BeforeShell"), Mine("AfterShell"));
                 h.Patch(Need(AccessTools.Method(typeof(PelletSimulation), "AddToShot"), "AddToShot"), Mine("BeforeAddToShot"));
                 h.Patch(Need(AccessTools.Method(typeof(Duck), "TryHit"), "Duck.TryHit"), null, Mine("AfterTryHit"));
+                h.Patch(Need(AccessTools.Method(typeof(TrainingRange), "TryHit"), "TrainingRange.TryHit"), null, Mine("AfterClay"));
                 h.Patch(Need(AccessTools.Method(typeof(HuntEffects), "EmitImpact"), "EmitImpact"), null, Mine("AfterImpact"));
                 h.Patch(Need(AccessTools.Method(typeof(HuntEffects), "EmitWaterImpact"), "EmitWaterImpact"), null, Mine("AfterWaterImpact"));
                 h.Patch(Need(AccessTools.Method(typeof(GunShop), "Measure"), "GunShop.Measure"), null, Mine("AfterMeasure"));
@@ -90,11 +96,13 @@ namespace HuntGuns
             return member;
         }
 
+        internal static float Help { get { return help != null ? Mathf.Clamp(help.Value, 0f, 3f) : 1f; } }
+
         // The bullet this gun fires now, or null: it fires shot.
         public static BulletInfo Of(GunVisual g)
         {
             BulletInfo b;
-            if (ReferenceEquals(g, null) || On == null || NetSession.IsMultiplayer || !bullets.TryGetValue(g.Gun, out b)) return null;
+            if (ReferenceEquals(g, null) || On == null || Online.Plain || !bullets.TryGetValue(g.Gun, out b)) return null;
             if (b.always) return b;
             if (On.Value == BulletGuns.Off) return null;
             return b.rifle || On.Value == BulletGuns.RiflesAndPistols ? b : null;
@@ -102,8 +110,9 @@ namespace HuntGuns
 
         // ---- the shot
 
-        public static void BeforeFire(SemiAutoShotgun __instance)
+        public static void BeforeFire(SemiAutoShotgun __instance, HunterLook ___look)
         {
+            look = ___look;
             GunVisual g = Cards.Of(__instance.EquippedSlot);
             bool ours = Of(g) != null;
             shooter = ours ? __instance : null;
@@ -136,8 +145,15 @@ namespace HuntGuns
                 // the game aims for the drop of shot at 35 m: the same sum for the bullet
                 GunRig rig = gun.Rig;
                 float t = __instance.FlightTime(b.zero, speed, mass, across);
-                Vector3 line = (rig.frontSight.position - rig.rearSight.position).normalized;
-                Vector3 way = rig.rearSight.position + line * b.zero + Vector3.up * (0.5f * -Physics.gravity.y * t * t) - muzzle;
+                // At rest the sights point at the middle of the view. The kick of the last shot throws the gun up, in full auto for good: a cloud of shot forgives that,
+                // a single bullet does not. So the bullet goes where the hunter looks, and only a little of the kick is left.
+                Vector3 line = (rig.frontSight.position - rig.rearSight.position).normalized, from = rig.rearSight.position;
+                if (look != null && look.WorldCamera != null)
+                {
+                    Transform eye = look.WorldCamera.transform;
+                    line = Vector3.Slerp(eye.forward, line, 0.2f); from = eye.position;
+                }
+                Vector3 way = from + line * b.zero + Vector3.up * (0.5f * -Physics.gravity.y * t * t) - muzzle;
                 if (way.sqrMagnitude < 1f) return;
                 if (!listening) { PelletSimulation.PlayerPelletStruck += OnStruck; listening = true; }
                 direction = way.normalized;
@@ -161,6 +177,7 @@ namespace HuntGuns
             BulletInfo b = gun != null ? Of(gun) : null;
             f.Id = __result; f.Radius = __state; f.Until = Time.time + (b != null ? b.fly : 1f);          // by then it is out of reach of every bird
             f.Silent = gun != null && gun.Gun.Info.silent;
+            f.From = muzzle; f.Fired = Time.time; f.Help = b != null ? Mathf.Max(0f, b.help) * 0.001f * Help : 0f;
             flying.Add(f);
             if (!f.Silent) return;
             try { FlyingBolt.Launch(__result, gun, muzzle, direction); }
@@ -185,9 +202,9 @@ namespace HuntGuns
             if (pathsFrame != Time.frameCount) { pathsFrame = Time.frameCount; paths.Clear(); }
             foreach (Flying f in flying)
             {
-                if (f.Id != id || f.Radius <= 0f || Landed(f)) continue;
+                if (f.Id != id || f.Radius + f.Help <= 0f || Landed(f)) continue;
                 Path p = new Path();
-                p.A = a; p.B = b; p.Radius = f.Radius; p.Silent = f.Silent;
+                p.A = a; p.B = b; p.From = f.From; p.Radius = f.Radius; p.Help = f.Help; p.Late = (Time.time - f.Fired) * Mathf.Clamp01(0.5f * Help); p.Silent = f.Silent;
                 paths.Add(p);
                 if (f.Silent) FlyingBolt.Fly(id, a, b);
             }
@@ -196,10 +213,10 @@ namespace HuntGuns
         public static void AfterTryHit(Vector3 a, Vector3 b, List<Duck.NearBird> near, ref Duck hitDuck, ref Vector3 point, ref float t, ref DuckHitZone zone, ref bool __result)
         {
             if (__result || looking || paths.Count == 0 || near.Count == 0 || pathsFrame != Time.frameCount) return;
-            float radius = 0f;
-            foreach (Path p in paths) if (p.A == a && p.B == b) radius = p.Radius;
+            Path mine;
             Vector3 way = b - a;
-            if (radius <= 0f || way.sqrMagnitude < 1E-06f) return;
+            if (!Ours(a, b, out mine) || way.sqrMagnitude < 1E-06f) return;
+            float radius = mine.Radius;
             looking = true;
             try
             {
@@ -214,9 +231,72 @@ namespace HuntGuns
                         if (!Duck.TryHit(a + off, b + off, near, out d, out at, out s, out z) || __result && s >= t) continue;
                         __result = true; hitDuck = d; point = at; t = s; zone = z;
                     }
+                if (!__result && mine.Help > 0f) Passing(a, b, near, mine, ref hitDuck, ref point, ref t, ref zone, ref __result);
             }
             catch (Exception e) { Plugin.Once("bullet hit", e); }
             finally { looking = false; }
+        }
+
+        // is this stretch of a pellet's way one of our bullets?
+        static bool Ours(Vector3 a, Vector3 b, out Path mine)
+        {
+            for (int i = 0; i < paths.Count; i++) if (paths[i].A == a && paths[i].B == b) { mine = paths[i]; return true; }
+            mine = new Path();
+            return false;
+        }
+
+        // Where something that moves from "was" to "at" in this frame is passed nearest: 0 to 1 along the way, or more than 1: later than that.
+        // Who points right at a clay shoots behind it, for it flies on while the bullet is on its way. Half of that is forgiven: "late" seconds of its flight.
+        static float Nearest(Vector3 a, Vector3 b, Vector3 was, Vector3 at, Vector3 speed, float late, out float miss)
+        {
+            Vector3 from = a - was, go = b - at - from;
+            float long2 = go.sqrMagnitude, k = long2 > 1E-09f ? -Vector3.Dot(from, go) / long2 : 0f;
+            Vector3 off = from + go * Mathf.Clamp01(k), tail = speed * -late;
+            if (tail.sqrMagnitude > 1E-06f) off -= tail * Mathf.Clamp01(Vector3.Dot(off, tail) / tail.sqrMagnitude);
+            miss = off.magnitude;
+            return k;
+        }
+
+        const float Body = 0.15f;                // of a bird, from its middle
+
+        // A bullet that touched nothing, but came as near as the edge of a cloud of shot would have been. What sits still needs less help.
+        static void Passing(Vector3 a, Vector3 b, List<Duck.NearBird> near, Path mine, ref Duck hitDuck, ref Vector3 point, ref float t, ref DuckHitZone zone, ref bool hit)
+        {
+            float best = 1f;
+            for (int i = 0; i < near.Count; i++)
+            {
+                Duck d = near[i].duck;
+                if (d == null || d.CurrentState == Duck.State.Dead) continue;
+                float miss, k = Nearest(a, b, near[i].position - near[i].delta, near[i].position, d.Velocity, mine.Late, out miss);
+                if (k >= 1f) continue;           // still coming nearer: the next frame knows better
+                bool flies = d.CurrentState == Duck.State.Flying || d.CurrentState == Duck.State.Landing;
+                float share = miss / (Body + mine.Radius + mine.Help * (flies ? 1f : 0.4f) * (near[i].position - mine.From).magnitude);
+                if (share >= best) continue;
+                best = share;
+                hit = true; hitDuck = d; point = near[i].position; t = Mathf.Clamp01(k); zone = DuckHitZone.Body;
+            }
+        }
+
+        public static void AfterClay(Vector3 a, Vector3 b, ref object clay, ref Vector3 point, ref float t, ref bool __result)
+        {
+            if (__result || paths.Count == 0 || pathsFrame != Time.frameCount) return;
+            Path mine;
+            if (!Ours(a, b, out mine)) return;
+            try
+            {
+                float best = 1f;
+                List<RangeClays.Disc> all = RangeClays.Flying();
+                for (int i = 0; i < all.Count; i++)
+                {
+                    float miss, k = Nearest(a, b, all[i].Was, all[i].At, all[i].Speed, mine.Late, out miss);
+                    if (k >= 1f) continue;
+                    float share = miss / (all[i].Radius + mine.Radius + mine.Help * (all[i].At - mine.From).magnitude);
+                    if (share >= best) continue;
+                    best = share;
+                    __result = true; clay = all[i].Clay; point = all[i].At; t = Mathf.Clamp01(k);
+                }
+            }
+            catch (Exception e) { Plugin.Once("bullet on a clay", e); }
         }
 
         // ---- one bullet throws up more dust than one pellet, so a miss can be seen

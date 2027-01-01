@@ -1,0 +1,257 @@
+host SampleScene
+set EagleBoss.Instance.nextVisit 99999
+pace real
+birds off
+day 0.45
+friend is Friend
+friend wait
+friend is Third
+friend wait
+stand 0 13.6 -74 90
+money 50000
+ammo 4 400
+ammo 5 100
+ammo 6 50
+ammo 7 50
+ammo 8 30
+ammo 9 30
+ammo 10 9
+ammo 11 9
+say startHost
+hear startFriend 90
+hear startThird 90
+equip 13 3
+say on0xHost
+hear on0xFriend 90
+hear on0xThird 90
+friend is Friend
+friend holds 18
+friend is Third
+friend holds 25
+friend is Friend
+pic f18 around friend 90 5 3.2
+say ok0xHost
+hear ok0xFriend 90
+hear ok0xThird 90
+equip 20 4
+say on1xHost
+hear on1xFriend 90
+hear on1xThird 90
+friend is Friend
+friend holds 26
+friend is Third
+friend holds 10
+friend is Friend
+pic f26 around friend 90 5 3.2
+say ok1xHost
+hear ok1xFriend 90
+hear ok1xThird 90
+equip 11 3
+say on2xHost
+hear on2xFriend 90
+hear on2xThird 90
+friend is Friend
+friend holds 29
+friend is Third
+friend holds 17
+friend is Friend
+pic f29 around friend 90 5 3.2
+say ok2xHost
+hear ok2xFriend 90
+hear ok2xThird 90
+equip 27 4
+say on3xHost
+hear on3xFriend 90
+hear on3xThird 90
+friend is Friend
+friend holds 24
+friend is Third
+friend holds 12
+friend is Friend
+pic f24 around friend 90 5 3.2
+say ok3xHost
+hear ok3xFriend 90
+hear ok3xThird 90
+equip 16 3
+say on4xHost
+hear on4xFriend 90
+hear on4xThird 90
+friend is Friend
+friend holds 9
+friend is Third
+friend holds 19
+friend is Friend
+pic f9 around friend 90 5 3.2
+say ok4xHost
+hear ok4xFriend 90
+hear ok4xThird 90
+equip 8 4
+say on5xHost
+hear on5xFriend 90
+hear on5xThird 90
+friend is Friend
+friend holds 28
+friend is Third
+friend holds 21
+friend is Friend
+pic f28 around friend 90 5 3.2
+say ok5xHost
+hear ok5xFriend 90
+hear ok5xThird 90
+equip 18 3
+say on6xHost
+hear on6xFriend 90
+hear on6xThird 90
+friend is Friend
+friend holds 25
+friend is Third
+friend holds 13
+friend is Friend
+pic f25 around friend 90 5 3.2
+say ok6xHost
+hear ok6xFriend 90
+hear ok6xThird 90
+equip 26 4
+say on7xHost
+hear on7xFriend 90
+hear on7xThird 90
+friend is Friend
+friend holds 10
+friend is Third
+friend holds 20
+friend is Friend
+pic f10 around friend 90 5 3.2
+say ok7xHost
+hear ok7xFriend 90
+hear ok7xThird 90
+equip 29 3
+say on8xHost
+hear on8xFriend 90
+hear on8xThird 90
+friend is Friend
+friend holds 17
+friend is Third
+friend holds 11
+friend is Friend
+pic f17 around friend 90 5 3.2
+say ok8xHost
+hear ok8xFriend 90
+hear ok8xThird 90
+equip 24 4
+say on9xHost
+hear on9xFriend 90
+hear on9xThird 90
+friend is Friend
+friend holds 12
+friend is Third
+friend holds 27
+friend is Friend
+pic f12 around friend 90 5 3.2
+say ok9xHost
+hear ok9xFriend 90
+hear ok9xThird 90
+equip 9 3
+say on10xHost
+hear on10xFriend 90
+hear on10xThird 90
+friend is Friend
+friend holds 19
+friend is Third
+friend holds 16
+friend is Friend
+pic f19 around friend 90 5 3.2
+say ok10xHost
+hear ok10xFriend 90
+hear ok10xThird 90
+equip 28 4
+say on11xHost
+hear on11xFriend 90
+hear on11xThird 90
+friend is Friend
+friend holds 21
+friend is Third
+friend holds 8
+friend is Friend
+pic f21 around friend 90 5 3.2
+say ok11xHost
+hear ok11xFriend 90
+hear ok11xThird 90
+equip 25 3
+say on12xHost
+hear on12xFriend 90
+hear on12xThird 90
+friend is Friend
+friend holds 13
+friend is Third
+friend holds 18
+friend is Friend
+pic f13 around friend 90 5 3.2
+say ok12xHost
+hear ok12xFriend 90
+hear ok12xThird 90
+equip 10 4
+say on13xHost
+hear on13xFriend 90
+hear on13xThird 90
+friend is Friend
+friend holds 20
+friend is Third
+friend holds 26
+friend is Friend
+pic f20 around friend 90 5 3.2
+say ok13xHost
+hear ok13xFriend 90
+hear ok13xThird 90
+equip 17 3
+say on14xHost
+hear on14xFriend 90
+hear on14xThird 90
+friend is Friend
+friend holds 11
+friend is Third
+friend holds 29
+friend is Friend
+pic f11 around friend 90 5 3.2
+say ok14xHost
+hear ok14xFriend 90
+hear ok14xThird 90
+equip 12 4
+say on15xHost
+hear on15xFriend 90
+hear on15xThird 90
+friend is Friend
+friend holds 27
+friend is Third
+friend holds 24
+friend is Friend
+pic f27 around friend 90 5 3.2
+say ok15xHost
+hear ok15xFriend 90
+hear ok15xThird 90
+equip 19 3
+say on16xHost
+hear on16xFriend 90
+hear on16xThird 90
+friend is Friend
+friend holds 16
+friend is Third
+friend holds 9
+friend is Friend
+pic f16 around friend 90 5 3.2
+say ok16xHost
+hear ok16xFriend 90
+hear ok16xThird 90
+equip 21 4
+say on17xHost
+hear on17xFriend 90
+hear on17xThird 90
+friend is Friend
+friend holds 8
+friend is Third
+friend holds 28
+friend is Friend
+pic f8 around friend 90 5 3.2
+say ok17xHost
+hear ok17xFriend 90
+hear ok17xThird 90
+wait 0.5

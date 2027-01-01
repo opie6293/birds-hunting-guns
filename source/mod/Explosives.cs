@@ -16,7 +16,6 @@ namespace HuntGuns
         static bool off;
         static ConfigEntry<bool> hurtsYou;
         static FieldInfo nextShotId, groundMask, gunPellets, shotFired, streakShots, streakId, streakTime, streakJudged, feats, featTime, featGun, featJudged;
-        static FieldInfo clays, clayAt, clayBroken, clayLanded, clayLive;
         static Type feat, streak;
         static Func<Vector3, float, float, bool>[] others = new Func<Vector3, float, float, bool>[0];
 
@@ -26,14 +25,14 @@ namespace HuntGuns
         static Vector3 burstAt;                  // only while a blast hands out its hits
         static bool bursting;
 
-        public static bool Solo { get { return !off && !NetSession.IsMultiplayer; } }
+        public static bool On { get { return !off && !Online.Plain; } }
         internal static HunterProfile Me { get { return HuntEconomy.Instance != null ? HuntEconomy.Instance.Player : null; } }
 
         public static void Install(Harmony h, ConfigFile config, string root)
         {
             try
             {
-                Type gun = typeof(SemiAutoShotgun), pellets = typeof(PelletSimulation), range = typeof(TrainingRange);
+                Type gun = typeof(SemiAutoShotgun), pellets = typeof(PelletSimulation);
                 hurtsYou = config.Bind("Explosives", "HurtYou", true, "Your own rockets and grenades hurt you when they go off too close.");
                 nextShotId = Need(AccessTools.Field(pellets, "nextShotId"), "PelletSimulation.nextShotId");
                 groundMask = Need(AccessTools.Field(pellets, "environmentMask"), "PelletSimulation.environmentMask");
@@ -49,16 +48,11 @@ namespace HuntGuns
                 featTime = Need(AccessTools.Field(feat, "Time"), "FeatTracker.Shot.Time");
                 featGun = Need(AccessTools.Field(feat, "Gun"), "FeatTracker.Shot.Gun");
                 featJudged = Need(AccessTools.Field(feat, "Judged"), "FeatTracker.Shot.Judged");
-                clays = Need(AccessTools.Field(range, "clays"), "TrainingRange.clays");
-                Type clay = Need(AccessTools.Inner(range, "Clay"), "TrainingRange.Clay");
-                clayAt = Need(AccessTools.Field(clay, "position"), "TrainingRange.Clay.position");
-                clayBroken = Need(AccessTools.Field(clay, "broken"), "TrainingRange.Clay.broken");
-                clayLanded = Need(AccessTools.Field(clay, "landed"), "TrainingRange.Clay.landed");
-                clayLive = Need(AccessTools.Field(clay, "live"), "TrainingRange.Clay.live");
                 h.Patch(Need(AccessTools.Method(gun, "Start"), "SemiAutoShotgun.Start"), null, Mine("AfterStart"));
                 h.Patch(Need(AccessTools.Method(typeof(HunterRagdoll), "PushFrom"), "HunterRagdoll.PushFrom"), Mine("BeforePush"));
                 h.Patch(Need(AccessTools.Method(typeof(HuntHud), "OnKilled"), "HuntHud.OnKilled"), Mine("BeforeKilled"));
                 h.Patch(Need(AccessTools.Method(typeof(HuntHud), "DrawDeath"), "HuntHud.DrawDeath"), Mine("BeforeDeath"));
+                h.Patch(Need(AccessTools.Method(typeof(HuntHud), "AddKill"), "HuntHud.AddKill"), Mine("BeforeAddKill"));
                 FindOthers();
             }
             catch (Exception e)
@@ -105,7 +99,8 @@ namespace HuntGuns
             {
                 Gun = __instance; Look = ___look;
                 sim = gunPellets.GetValue(__instance) as PelletSimulation;
-                if (!Solo) { BoomCrate.Here = false; return; }
+                Online.Listen();
+                if (!On) { BoomCrate.Here = false; return; }
                 BoomGrenades.Begin(__instance, ___look);
                 BoomCrate.Build();
             }
@@ -202,7 +197,7 @@ namespace HuntGuns
         // For the others: a balloon, a UFO. Kills are the player's.
         public static void Blast(Vector3 at, float radius, float power)
         {
-            if (!Solo || radius <= 0f || power <= 0f) return;
+            if (!On || radius <= 0f || power <= 0f) return;
             try
             {
                 if (bursting) BoomWorld.Get().Later(at, radius, power);         // one thing sets off the next
@@ -222,13 +217,12 @@ namespace HuntGuns
 
         internal static void Detonate(Vector3 at, float radius, float power, int id)
         {
-            bool water = false;
-            float deep = 0f;
+            float deep;
+            bool water = Wet(at, out deep), under = water && deep > 0.2f;
             Pond pond = Pond.Instance;
-            if (pond != null && pond.Contains(at)) { water = true; deep = pond.SurfaceHeight(at) - at.y; if (deep < -2f) water = false; }
-            bool under = water && deep > 0.2f;
             Vector3 from = at + Vector3.up * (under ? deep + 0.2f : 0.35f);      // looking over the grass and out of the water
             BoomWorld.Get().Bang(at, radius, power, water, deep);
+            Online.Blew(id, at, radius, power);
 
             HunterProfile me = Me;
             bursting = true;
@@ -285,6 +279,26 @@ namespace HuntGuns
             Duck.NotifyShot(at);                 // everyone else has heard it
         }
 
+        // Above or in the pond, and how far under the water.
+        static bool Wet(Vector3 at, out float deep)
+        {
+            deep = 0f;
+            Pond pond = Pond.Instance;
+            if (pond == null || !pond.Contains(at)) return false;
+            deep = pond.SurfaceHeight(at) - at.y;
+            return deep >= -2f;
+        }
+
+        // A blast of another hunter. What it hit is his PC's affair; here it is seen and heard, and the birds of the one who hosts hear it too.
+        internal static void Show(Vector3 at, float radius, float power)
+        {
+            if (off) return;
+            float deep;
+            bool water = Wet(at, out deep);
+            BoomWorld.Get().Bang(at, radius, power, water, deep);
+            Duck.NotifyShot(at);
+        }
+
         // Is there a hill or a wall in between?
         static bool Behind(Vector3 from, Vector3 to)
         {
@@ -296,6 +310,7 @@ namespace HuntGuns
         static readonly List<HunterHealth> near = new List<HunterHealth>();
         static void Hunters(Vector3 at, Vector3 from, float radius, float power, HunterProfile me)
         {
+            if (TrainingDuel.LocalInDuel) return;
             near.Clear();
             near.AddRange(HunterHealth.All);     // who falls leaves the list
             bool others = false;
@@ -318,20 +333,24 @@ namespace HuntGuns
                 away.y = 0f;
                 if (m != null && m.Seat == null && share > 0.15f) m.Push((away.sqrMagnitude > 0.01f ? away.normalized : Vector3.forward) * 6f * share + Vector3.up * 3f * share);
             }
+            // friends online are told how hard it hit them, as the game does it with shot
+            if (HuntSettings.FriendlyFire)
+                foreach (NetHunter f in NetHunter.All)
+                {
+                    if (f == null || f.IsOwner || f.IsDead) continue;
+                    Vector3 chest = f.transform.position + Vector3.up * 0.9f;
+                    float share = Share(Vector3.Distance(chest, at), radius);
+                    if (share <= 0f) continue;
+                    if (Behind(from, chest)) share *= 0.35f;
+                    others = true;
+                    f.SendPelletHit(HunterJoules * power * share);
+                }
             if (others) HunterHealth.StruckHunter(me);                           // who attacks is no longer protected himself
         }
 
         static void Clays(Vector3 at, float radius, HunterProfile me)
         {
-            TrainingRange range = TrainingRange.Active ? TrainingRange.Instance : null;
-            IList list = range != null ? clays.GetValue(range) as IList : null;
-            if (list == null) return;
-            for (int i = list.Count - 1; i >= 0; i--)
-            {
-                object c = list[i];
-                if ((bool)clayBroken.GetValue(c) || (bool)clayLanded.GetValue(c) || !(bool)clayLive.GetValue(c)) continue;
-                if (Vector3.Distance((Vector3)clayAt.GetValue(c), at) < radius) range.RegisterHit(c, me);
-            }
+            foreach (RangeClays.Disc c in RangeClays.Flying()) if (Vector3.Distance(c.At, at) < radius) TrainingRange.Instance.RegisterHit(c.Clay, me);
         }
 
         // ---- a hunter who was blown up
@@ -347,6 +366,14 @@ namespace HuntGuns
 
         // "You shot You" is no news
         public static bool BeforeKilled(HunterHealth victim) { return !OwnFault(victim); }
+
+        // a friend online who did it to himself
+        public static bool BeforeAddKill(string shooter, string victim)
+        {
+            if (shooter != victim) return true;
+            HuntHud.Notice(Loc.F("{0} got blown up", victim));
+            return false;
+        }
 
         // the game's own death screen with another text: "YOU WERE SHOT by yourself" would puzzle people
         public static bool BeforeDeath(HunterHealth me, float u)

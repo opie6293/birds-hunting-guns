@@ -80,9 +80,15 @@ Each of these can be switched off, see **Good to know** below.
 
 ## Playing together online
 
-Online, the new guns only **look** different. They use shotgun shells and work like the game's own guns, so nobody has an advantage. Rockets, grenades, the saucer and the other new things are only there when you play alone. Everybody who wants to see the new guns should install the mod, all with the same version.
+Since version 0.6.0 the new guns work online exactly as when you play alone: the same numbers, the same ammunition and the same prices, with rockets and grenades. It doesn't matter who hosts.
 
-Online play has **not been tested much yet**. If something acts up, uninstall the mod for that evening.
+- **Friends with the mod** see the gun you are really carrying (since version 0.7.0), with the parts and finish you chose, and your rockets, grenades, smoke and explosions. Use the same version, all of you.
+- **Friends without the mod** can join in, and you can join them. They hear your shots and see the birds fall, but no rockets and explosions, and your new gun looks like one of the game's own shotguns to them. If the one who hosts has no mod, nobody sees the new guns of the others.
+- **Friendly fire:** if the host has switched it on, your rockets and grenades hurt your friends too. They can always hurt you.
+- **Hunting with strangers?** They didn't ask for a minigun next to them. To make the new guns work like the game's own guns online, set `SameAsAlone = false` in the file below.
+- The saucer, gulls, parrots, gnomes and the other things that are not weapons are only there when you play alone.
+
+Online play was tested with two and three copies of the game on one PC, **not yet over the internet**. If something acts up, uninstall the mod for that evening.
 
 ## Something is wrong?
 
@@ -99,5 +105,6 @@ Online play has **not been tested much yet**. If something acts up, uninstall th
 - This is a fan-made mod. It has nothing to do with the makers of the game or with any gun company.
 - The 3D models were made by artists who share them for free. They are listed in [CREDITS.txt](CREDITS.txt); please keep that file if you pass the mod on.
 - The mod loader is [BepInEx](https://github.com/BepInEx/BepInEx), see [licenses](licenses/README.txt).
+- **Hard to hit?** Aim a little in front of anything that flies. Rifles and rockets forgive a near miss since version 0.5.1. To change how much, set `AimHelp` in the file below: `1` is normal, `2` is easier, `0` means the bullet has to touch.
 - More settings (switch off single new things, other keys for grenades, prices, sounds): open `BepInEx\config\local.birdshunting.rifles.cfg` in the game folder with Notepad after the first start.
 - The code is in [source](source), the installer in [installer](installer).

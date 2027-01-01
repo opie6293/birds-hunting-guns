@@ -28,6 +28,8 @@ $BOX/bhtest.exe setup
 
 `setup` copies the game to `$BOX/game` (1 GB) and the mod that is installed now to `$BOX/mod-live`. That mod is tested when nothing else is named. The path of the live game is at the top of `Runner.cs`.
 
+For hunts with two players make a second sandbox next to it, with the same name and a 2 at the end: `mkdir -p ${BOX}2/mod-live; bash build.sh ${BOX}2 "$G"; ${BOX}2/bhtest.exe setup`.
+
 After a game update: delete `game` and run `setup` again. After a change to the harness: only `bash build.sh $BOX`.
 
 ## Running
@@ -54,6 +56,8 @@ $BOX/bhtest.exe sheet <run folder> <out.png> "*_hip" 3  # many pictures on one, 
 | `--config file` | a `.cfg` for the mod; without it the mod starts with its own defaults |
 | `--limit seconds` | ends the game after this time (120) |
 | `--size 1280x720` | size of the pictures |
+| `--friend file` | starts a second copy, in the second sandbox, that plays this scenario: see "Two players". Its results are in the folder `friend` |
+| `--friend-mod folder` | another plugin folder for the second copy; `none`: it has the game without the mod |
 | `--mode batch` | no window at all. Faster, but pictures stay black |
 
 Exit codes: 0 all good, 1 something in the run failed, 2 something of the owner's changed, 3 not run.
@@ -95,12 +99,14 @@ Time runs in fixed steps of 1/60 s, so a second of game time takes less than a s
 | `shop [gun]`, `buy 8 3`, `customize`, `close` | gun shop page, buy gun 8 for key 3, the mod's Customize menu |
 | `birds off`, `birds on`, `birds clear` | the game's own birds |
 | `birds 6 Mallard 25 9` | six birds crossing, 25 m away, 9 m up |
+| `shoot clays 8 0.7 0.5 aim on` | shoots at 8 flying clays (map Training) or `birds` like a player and says how many were hit: leads by 0.7 of what is right, hand off by 0.5 degrees. Also `hold 2.5` (full auto), `many 12` (in the air at once), `speed 170` (of a rocket, m/s), `far 32`, `kind Mallard`. The giant eagle kills the hunter after some minutes: `set EagleBoss.Instance.nextVisit 99999` keeps it away |
 | `track 0.5 700` | keeps the nearest bird in the sights for 0.5 s, leading it for a 700 m/s bullet |
 | `pic name` | the screen with the HUD and menus |
 | `pic name view` | first person without HUD |
 | `pic name free x,y,z x,y,z [fov]` | camera at a place, looking at a place |
 | `pic name around "Thing" [turn] [tilt] [distance]` | a thing where it stands |
 | `pic name studio held [turn] [tilt] [distance]` | a thing alone on grey |
+| `figure Bob 13 Aim 5 front:11 90 Finish=gold empty` | the game's figure of another hunter with this gun: `Low`, `Ready`, `Aim`, `Run` or `Reload`, pitch, place, direction; then parts (`-` for none) and `empty` if wanted. Again with the same name: changes him |
 | `find "Name"` | where things with this name are; fails when there is none |
 | `get what`, `set what value` | `rounds`, `capacity`, `reserve`, `gun`, `gunname`, `money`, `hunted`, `birds`, `pos`, `pouch:4`, `owns:13`, or any `Class.member.member` |
 | `expect what == value` | also `!=`, `<`, `>`, `<=`, `>=`; fails when it is not so |
@@ -110,13 +116,32 @@ Time runs in fixed steps of 1/60 s, so a second of game time takes less than a s
 | `bake folder` | has the game turn the PNG pictures in this folder and the ones below into `.bc`. Only folders next to the sandbox |
 | `log text`, `end` | |
 
-Names: `"Name"`, `Na*me`, `Parent/Name`, `Name#2` for the second one, `held` for the gun in hand.
+### Two players
+
+`bhtest.exe run host.txt --friend guest.txt` starts two copies, a second `--friend` a third one (in a sandbox with a 3 at the end). `--friend-mod` belongs to the `--friend` before it; `none` there, or `--mod none`, is a player without the mod. They meet through this PC's own address 127.0.0.1; the harness refuses every other one, and the runner reports any other connection. Only the way in is not the game's: no Steam, no lobby.
+
+| Command | |
+|---|---|
+| `host SampleScene ff` | opens a hunt on this map; `ff`: with friendly fire |
+| `join Name` | waits for the other copy's hunt and joins it; without a name as Friend |
+| `pace real` | both copies need it from here on, or their clocks run apart |
+| `say word`, `hear word 60` | one copy waits until the other has said the word |
+| `friend wait`, `friend look`, `friend near 20`, `friend state` | waits for the other hunter, looks at him, stands 20 m from him, tells how he is |
+| `friend holds 13 Finish=gold,!loaded` | within 3 s exactly this gun is seen in his hands, with these parts; under 8: one of the game's own. `loaded` only for guns whose round can be seen |
+| `friend carries Piece`, `friend carries nothing` | puts a box in his hands the way the game does with a piece of the eagle |
+| `friend is Name` | with three players: who is meant from here on |
+| `parts 13 Finish=gold,Stock=plum` | as if chosen in the customize menu |
+| `feed 30 30 3` | host: for 30 s three birds at a time cross 30 m in front of the friend, or until somebody says `enough` |
+| `shoot flock 4 1 0.5 far 40` | like `shoot birds`, at the birds that are there |
+| `numbers` | writes what every new gun can do to `numbers.txt`, to compare runs |
+
+Names: `"Name"`, `Na*me`, `Parent/Name`, `Name#2` for the second one, `held` for the gun in hand, `friend` for the other hunter.
 
 Places: `x,y,z`, `me`, `front:10` (10 m ahead, on the ground), `air:10` (10 m ahead of the eye), `of:Name`.
 
 ## What it cannot show
 
-- Anything online: Steam, lobbies, other players, voice, guns in other hunters' hands over the network.
+- Online play as it really is: Steam, lobbies, voice, slow or broken connections, more than three players.
 - Sound. It is off, and nobody listens.
 - How it feels: recoil, mouse speed, whether aiming is comfortable.
 - True frame rates of a hunt. `perf` compares two builds on the same PC; it is not what a player gets in full screen.

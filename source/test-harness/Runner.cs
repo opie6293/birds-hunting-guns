@@ -17,7 +17,21 @@ static class Runner
     const string Exe = "Birds Hunting.exe";
     static readonly string Root = Path.GetFullPath(AppDomain.CurrentDomain.BaseDirectory).TrimEnd('\\');
     static readonly string Game = Root + @"\game";
-    static readonly string Plugins = Game + @"\BepInEx\plugins";
+
+    // One copy of the game that plays. A run has one, or two that meet in an online hunt on this PC.
+    class Side
+    {
+        public string Root, Scenario, Mod, Dll, Config, Dir, Steam;
+        public List<string> Add = new List<string>();
+        public Process P;
+        public IntPtr Job;
+        public bool Looked;
+        public long Peak;
+        public readonly HashSet<string> Net = new HashSet<string>();
+        public string Game { get { return Root + @"\game"; } }
+        public string Plugins { get { return Game + @"\BepInEx\plugins"; } }
+        public string Name { get { return Path.GetFileNameWithoutExtension(Scenario); } }
+    }
 
     static int Main(string[] a)
     {
@@ -31,7 +45,7 @@ static class Runner
             if (cmd == "sheet" && a.Length > 2) { Sheet(a[1], a[2], a.Length > 3 ? a[3] : "*", a.Length > 4 ? int.Parse(a[4]) : 3); return 0; }
             if (cmd == "owner" && a.Length > 1) { File.WriteAllLines(a[1], Owner().ToArray()); return 0; }
             if (cmd == "owner-diff" && a.Length > 1) { List<string> d = Diff(new List<string>(File.ReadAllLines(a[1])), Owner()); foreach (string s in d) Console.WriteLine(s); Console.WriteLine(d.Count == 0 ? "owner's files, registry and live game: unchanged" : "CHANGED"); return d.Count == 0 ? 0 : 2; }
-            Console.WriteLine("bhtest setup\nbhtest run <scenario.txt> [--out folder] [--mod plugin folder] [--dll mod.dll] [--add folder]... [--config file.cfg] [--limit seconds] [--size 1280x720] [--mode window|batch|guard]\nbhtest compare <run folder> <run folder>\nbhtest sheet <run folder> <out.png> [name*] [columns]\nbhtest owner <file> | owner-diff <file>");
+            Console.WriteLine("bhtest setup\nbhtest run <scenario.txt> [--out folder] [--mod plugin folder] [--dll mod.dll] [--add folder]... [--config file.cfg] [--limit seconds] [--size 1280x720] [--mode window|batch|guard] [--friend scenario.txt [--friend-mod folder|none] [--friend-root sandbox]]\nbhtest compare <run folder> <run folder>\nbhtest sheet <run folder> <out.png> [name*] [columns]\nbhtest owner <file> | owner-diff <file>");
             return 3;
         }
         catch (Exception e) { Console.WriteLine("NOT RUN: " + e.Message); return 3; }
@@ -100,19 +114,23 @@ static class Runner
     static int Run(string[] a)
     {
         string scenario = null, dll = null, config = null, mode = "window", size = "1280x720", name;
-        string mod = Root + @"\mod-live", dir = null;
+        string mod = Root + @"\mod-live", dir = null, friendRoot = null;
+        List<string> friends = new List<string>(), friendMods = new List<string>();
         List<string> add = new List<string>();
         int limit = 120;
         for (int i = 1; i < a.Length; i++)
         {
             if (a[i] == "--out") dir = Path.GetFullPath(a[++i]);
-            else if (a[i] == "--mod") mod = Path.GetFullPath(a[++i]);
+            else if (a[i] == "--mod") mod = a[i + 1] == "none" ? a[++i].Substring(4) : Path.GetFullPath(a[++i]);
             else if (a[i] == "--dll") dll = Path.GetFullPath(a[++i]);
             else if (a[i] == "--add") add.Add(Path.GetFullPath(a[++i]));
             else if (a[i] == "--config") config = Path.GetFullPath(a[++i]);
             else if (a[i] == "--limit") limit = int.Parse(a[++i]);
             else if (a[i] == "--size") size = a[++i];
             else if (a[i] == "--mode") mode = a[++i];
+            else if (a[i] == "--friend") { friends.Add(Path.GetFullPath(a[++i])); friendMods.Add(null); }
+            else if (a[i] == "--friend-mod" && friends.Count > 0) friendMods[friends.Count - 1] = a[i + 1] == "none" ? a[++i] : Path.GetFullPath(a[++i]);
+            else if (a[i] == "--friend-root") friendRoot = Path.GetFullPath(a[++i]).TrimEnd('\\');
             else if (scenario == null) scenario = Path.GetFullPath(a[i]);
             else throw new Exception("what is " + a[i] + "?");
         }
@@ -121,114 +139,145 @@ static class Runner
         if (dir == null) dir = Root + @"\runs\" + DateTime.Now.ToString("HHmmss") + "-" + name;
         if (dir.ToLowerInvariant().Contains("steamapps")) throw new Exception("results must not go into Steam's folders");
 
+        if (mod == "") { mod = null; dll = null; config = null; }         // the game as it is
+        List<Side> sides = new List<Side>();
+        sides.Add(new Side { Root = Root, Scenario = scenario, Mod = mod, Dll = dll, Add = add, Config = config, Dir = dir });
+        for (int k = 0; k < friends.Count; k++)
+        {
+            string friend = friends[k], friendMod = friendMods[k], friendAt = k == 0 && friendRoot != null ? friendRoot : Root + (k + 2);
+            if (!File.Exists(friend)) throw new Exception("no such scenario: " + friend);
+            if (!File.Exists(friendAt + @"\sandbox.id") || friendAt.ToLowerInvariant().Contains("steamapps")) throw new Exception("no sandbox for a friend in " + friendAt + ": see README.md");
+            bool bare = friendMod == "none";
+            sides.Add(new Side { Root = friendAt, Scenario = friend, Mod = bare ? null : friendMod ?? mod, Dll = bare || friendMod != null ? null : dll, Add = bare || friendMod != null ? new List<string>() : add, Config = bare ? null : config, Dir = dir + @"\friend" + (k == 0 ? "" : (k + 1).ToString()) });
+        }
+
         using (Mutex one = new Mutex(false, "BirdsHuntingTestRunner"))
         {
             bool mine = false;
             try { mine = one.WaitOne(TimeSpan.FromMinutes(15)); } catch (AbandonedMutexException) { mine = true; }
             if (!mine) throw new Exception("another test run is still going on");
-            try { return RunAlone(scenario, mod, dll, add, config, dir, mode, size, limit); }
+            try { return Play(sides, mode, size, limit); }
             finally { one.ReleaseMutex(); }
         }
     }
 
-    static int RunAlone(string scenario, string mod, string dll, List<string> add, string config, string dir, string mode, string size, int limit)
+    static void Prepare(Side s, string mode)
+    {
+        // only an earlier run's results are ever cleared away
+        if (Directory.Exists(s.Dir) && Directory.GetFileSystemEntries(s.Dir).Length > 0)
+        {
+            if (!File.Exists(s.Dir + @"\guard.txt")) throw new Exception("the results folder holds other things: " + s.Dir);
+            foreach (string f in Directory.GetFiles(s.Dir)) if (Array.IndexOf(new string[] { ".png", ".json", ".txt", ".log", ".said" }, Path.GetExtension(f).ToLowerInvariant()) >= 0) File.Delete(f);
+        }
+        Directory.CreateDirectory(s.Dir);
+
+        string ours = s.Plugins + @"\BirdsHuntingRifles";
+        if (s.Mod != null) Mirror(s.Mod, s.Add, ours);
+        else if (Directory.Exists(ours)) Directory.Delete(ours, true);               // this player has the game as it is
+        if (s.Dll != null) File.Copy(s.Dll, ours + @"\BirdsHuntingRifles.dll", true);
+        Directory.CreateDirectory(s.Plugins + @"\TestHarness");
+        if (mode != "guard") File.Copy(Root + @"\BHTestHarness.dll", s.Plugins + @"\TestHarness\BHTestHarness.dll", true);
+        File.Copy(Root + @"\BHTestGuard.dll", s.Game + @"\BepInEx\patchers\BHTestGuard.dll", true);
+        string cfg = s.Game + @"\BepInEx\config\local.birdshunting.rifles.cfg";
+        if (s.Config != null) File.Copy(s.Config, cfg, true); else File.Delete(cfg);     // every run starts with the mod's own defaults
+        string data = s.Root + @"\data";
+        if (Directory.Exists(data)) Directory.Delete(data, true);
+        Directory.CreateDirectory(data); Directory.CreateDirectory(s.Root + @"\temp");
+    }
+
+    static void Begin(Side s, string mode, string size, bool pair, string shared)
+    {
+        string[] wh = size.Split('x');
+        string line = "\"" + s.Game + "\\" + Exe + "\" -logFile \"" + s.Dir + "\\player.log\" -screen-fullscreen 0 -screen-width " + wh[0] + " -screen-height " + wh[1] + (mode == "batch" ? " -batchmode" : "");
+        Dictionary<string, string> env = new Dictionary<string, string>();
+        env["BHTEST_ROOT"] = s.Root; env["BHTEST_OUT"] = s.Dir; env["BHTEST_DATA"] = s.Root + @"\data"; env["BHTEST_SCENARIO"] = s.Scenario; env["BHTEST_MODE"] = mode;
+        env["BHTEST_SHARED"] = pair ? shared : null;
+        env["TEMP"] = s.Root + @"\temp"; env["TMP"] = s.Root + @"\temp"; env["DOORSTOP_DISABLE"] = null; env["SteamAppId"] = null; env["SteamGameId"] = null;
+        bool tight;
+        s.P = Start(line, s.Game, env, out s.Job, out tight);
+        try { s.P.PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception) { }
+    }
+
+    static int Play(List<Side> sides, string mode, string size, int limit)
     {
         NoGame();
         Stopwatch all = Stopwatch.StartNew();
-        // only an earlier run's results are ever cleared away
-        if (Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length > 0)
-        {
-            if (!File.Exists(dir + @"\guard.txt")) throw new Exception("the results folder holds other things: " + dir);
-            foreach (string f in Directory.GetFiles(dir)) if (Array.IndexOf(new string[] { ".png", ".json", ".txt", ".log" }, Path.GetExtension(f).ToLowerInvariant()) >= 0) File.Delete(f);
-        }
-        Directory.CreateDirectory(dir);
-
-        Mirror(mod, add, Plugins + @"\BirdsHuntingRifles");
-        if (dll != null) File.Copy(dll, Plugins + @"\BirdsHuntingRifles\BirdsHuntingRifles.dll", true);
-        Directory.CreateDirectory(Plugins + @"\TestHarness");
-        if (mode != "guard") File.Copy(Root + @"\BHTestHarness.dll", Plugins + @"\TestHarness\BHTestHarness.dll", true);
-        File.Copy(Root + @"\BHTestGuard.dll", Game + @"\BepInEx\patchers\BHTestGuard.dll", true);
-        string cfg = Game + @"\BepInEx\config\local.birdshunting.rifles.cfg";
-        if (config != null) File.Copy(config, cfg, true); else File.Delete(cfg);     // every run starts with the mod's own defaults
-        string data = Root + @"\data", temp = Root + @"\temp";
-        if (Directory.Exists(data)) Directory.Delete(data, true);
-        Directory.CreateDirectory(data); Directory.CreateDirectory(temp);
+        bool pair = sides.Count > 1, front = false;
+        foreach (Side s in sides) Prepare(s, mode);
         ForgetOwnTraces();
 
         List<string> before = Owner();
-        string[] wh = size.Split('x');
-        string line = "\"" + Game + "\\" + Exe + "\" -logFile \"" + dir + "\\player.log\" -screen-fullscreen 0 -screen-width " + wh[0] + " -screen-height " + wh[1] + (mode == "batch" ? " -batchmode" : "");
-        Dictionary<string, string> env = new Dictionary<string, string>();
-        env["BHTEST_ROOT"] = Root; env["BHTEST_OUT"] = dir; env["BHTEST_DATA"] = data; env["BHTEST_SCENARIO"] = scenario; env["BHTEST_MODE"] = mode;
-        env["TEMP"] = temp; env["TMP"] = temp; env["DOORSTOP_DISABLE"] = null; env["SteamAppId"] = null; env["SteamGameId"] = null;
-
         List<string> bad = new List<string>();
-        HashSet<string> net = new HashSet<string>();
-        string steam = null, end = "ended by itself";
-        bool front = false;
-        long peak = 0;
+        string end = "ended by itself";
         Stopwatch run = Stopwatch.StartNew();
         IntPtr desk = CreateDesktopW("BHTest", null, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero);
         if (desk == IntPtr.Zero) throw new Exception("no desktop of its own: error " + Marshal.GetLastWin32Error());
-        Process p = null;
-        IntPtr job = IntPtr.Zero;
         try
         {
-            bool tight;
-            p = Start(line, env, out job, out tight);
-            try { p.PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception) { }
-            bool looked = false;
-            while (!p.WaitForExit(250))
+            foreach (Side s in sides) Begin(s, mode, size, pair, sides[0].Dir);
+            while (sides.Exists(delegate(Side s) { return !s.P.HasExited; }))
             {
-                if (run.Elapsed.TotalSeconds > limit) { end = "stopped after the time limit of " + limit + " s"; bad.Add(end); Stop(p); break; }
-                if (OtherGame() != null) { end = "stopped, because the owner started the real game"; bad.Add(end); Stop(p); break; }
+                Thread.Sleep(pair ? 100 : 250);
+                if (run.Elapsed.TotalSeconds > limit) { end = "stopped after the time limit of " + limit + " s"; bad.Add(end); foreach (Side s in sides) Stop(s.P); break; }
+                if (OtherGame() != null) { end = "stopped, because the owner started the real game"; bad.Add(end); foreach (Side s in sides) Stop(s.P); break; }
                 uint who; GetWindowThreadProcessId(GetForegroundWindow(), out who);
-                if (who == p.Id) front = true;
-                Sockets(p.Id, net);
-                try { p.Refresh(); peak = Math.Max(peak, p.WorkingSet64); } catch (Exception) { }
-                if (!looked && run.Elapsed.TotalSeconds > 4)
+                foreach (Side s in sides)
                 {
-                    looked = true;
-                    try { foreach (ProcessModule m in p.Modules) if (m.ModuleName.ToLowerInvariant().Contains("steam") || m.ModuleName.ToLowerInvariant().Contains("gameoverlay")) steam = m.FileName; } catch (Exception) { }
+                    if (s.P.HasExited) continue;
+                    if (who == s.P.Id) front = true;
+                    Sockets(s.P.Id, s.Net);
+                    try { s.P.Refresh(); s.Peak = Math.Max(s.Peak, s.P.WorkingSet64); } catch (Exception) { }
+                    if (s.Looked || run.Elapsed.TotalSeconds < 4) continue;
+                    s.Looked = true;
+                    try { foreach (ProcessModule m in s.P.Modules) if (m.ModuleName.ToLowerInvariant().Contains("steam") || m.ModuleName.ToLowerInvariant().Contains("gameoverlay")) s.Steam = m.FileName; } catch (Exception) { }
                 }
             }
-            p.WaitForExit(5000);
+            foreach (Side s in sides) s.P.WaitForExit(5000);
         }
         finally
         {
-            if (p != null && !p.HasExited) Stop(p);
-            if (job != IntPtr.Zero) CloseHandle(job);       // takes the crash handler with it
+            foreach (Side s in sides)
+            {
+                if (s.P != null && !s.P.HasExited) Stop(s.P);
+                if (s.Job != IntPtr.Zero) CloseHandle(s.Job);       // takes the crash handler with it
+            }
             CloseDesktop(desk);
         }
         double took = run.Elapsed.TotalSeconds;
-        string log = Game + @"\BepInEx\LogOutput.log";
-        if (File.Exists(log) && mode != "guard") File.Copy(log, dir + @"\bepinex.log", true);
-
-        string guard = File.Exists(dir + @"\guard.txt") ? File.ReadAllText(dir + @"\guard.txt") : "no answer";
-        if (!guard.StartsWith("ok")) bad.Add("guard: " + guard);
-        if (front) bad.Add("the game's window came to the front");
-        if (steam != null) bad.Add("a Steam file was loaded: " + steam);
-        foreach (string s in net) bad.Add("network: " + s);
         List<string> changed = Diff(before, Owner());
-        File.WriteAllLines(dir + @"\owner.txt", changed.Count == 0 ? new string[] { "unchanged: " + before.Count + " entries (saves, settings in the registry, live game folder)" } : changed.ToArray());
         ForgetOwnTraces();
 
-        string report = dir + @"\report.json", result = "no report was written";
-        if (mode == "guard") result = "guard only";
-        else if (File.Exists(report))
+        foreach (Side s in sides)
         {
-            string first = File.ReadAllLines(report)[1];
-            result = first.Trim().TrimEnd(',');
-            if (!first.Contains("\"ok\": true")) bad.Add("the scenario had problems, see report.json");
-        }
-        else bad.Add(result);
+            string tell = s == sides[0] ? "" : Path.GetFileName(s.Dir) + ": ";
+            string log = s.Game + @"\BepInEx\LogOutput.log";
+            if (File.Exists(log) && mode != "guard") File.Copy(log, s.Dir + @"\bepinex.log", true);
+            string guard = File.Exists(s.Dir + @"\guard.txt") ? File.ReadAllText(s.Dir + @"\guard.txt") : "no answer";
+            if (!guard.StartsWith("ok")) bad.Add(tell + "guard: " + guard);
+            if (s.Steam != null) bad.Add(tell + "a Steam file was loaded: " + s.Steam);
+            // two copies talk to each other on this PC, and to nobody else
+            if (pair) s.Net.RemoveWhere(delegate(string n) { return n.StartsWith("udp 127.0.0.1:"); });
+            foreach (string n in s.Net) bad.Add(tell + "network: " + n);
+            File.WriteAllLines(s.Dir + @"\owner.txt", changed.Count == 0 ? new string[] { "unchanged: " + before.Count + " entries (saves, settings in the registry, live game folder)" } : changed.ToArray());
 
-        Console.WriteLine(Path.GetFileNameWithoutExtension(scenario) + ": " + result + ", " + end + ", " + took.ToString("0.0") + " s (" + all.Elapsed.TotalSeconds.ToString("0.0") + " s with checks), peak " + peak / 1048576 + " MB");
-        Console.WriteLine("guard: " + guard + "; in front: " + (front ? "YES" : "never") + "; Steam: " + (steam ?? "not loaded") + "; network: " + (net.Count == 0 ? "none" : net.Count.ToString()));
-        if (File.Exists(dir + @"\summary.txt")) Console.WriteLine(File.ReadAllText(dir + @"\summary.txt").TrimEnd());
+            string report = s.Dir + @"\report.json", result = "no report was written";
+            if (mode == "guard") result = "guard only";
+            else if (File.Exists(report))
+            {
+                string first = File.ReadAllLines(report)[1];
+                result = first.Trim().TrimEnd(',');
+                if (!first.Contains("\"ok\": true")) bad.Add(tell + "the scenario had problems, see report.json");
+            }
+            else bad.Add(tell + result);
+
+            Console.WriteLine(s.Name + ": " + result + ", " + end + ", " + took.ToString("0.0") + " s (" + all.Elapsed.TotalSeconds.ToString("0.0") + " s with checks), peak " + s.Peak / 1048576 + " MB");
+            Console.WriteLine("guard: " + guard + "; in front: " + (front ? "YES" : "never") + "; Steam: " + (s.Steam ?? "not loaded") + "; network: " + (s.Net.Count == 0 ? pair ? "only between the copies" : "none" : s.Net.Count.ToString()));
+            if (File.Exists(s.Dir + @"\summary.txt")) Console.WriteLine(File.ReadAllText(s.Dir + @"\summary.txt").TrimEnd());
+        }
+        if (front) bad.Add("the game's window came to the front");
         foreach (string s in bad) Console.WriteLine("PROBLEM: " + s);
         Console.WriteLine("owner's files: " + (changed.Count == 0 ? "unchanged" : "CHANGED, see owner.txt"));
-        Console.WriteLine("results: " + dir);
+        Console.WriteLine("results: " + sides[0].Dir);
         return changed.Count > 0 ? 2 : bad.Count > 0 ? 1 : 0;
     }
 
@@ -287,18 +336,18 @@ static class Runner
 
     static void NoGame() { string g = OtherGame(); if (g != null) throw new Exception("the game is running: " + g); }
 
-    // A running copy of the game other than the one this runner started.
-    static int started;
+    // A running copy of the game other than those this runner started.
+    static readonly HashSet<int> started = new HashSet<int>();
     static string OtherGame()
     {
         foreach (Process p in Process.GetProcessesByName("Birds Hunting"))
-            using (p) if (p.Id != started) return "process " + p.Id;
+            using (p) if (!started.Contains(p.Id)) return "process " + p.Id;
         return null;
     }
 
-    static void Stop(Process p) { try { if (p.Id == started && !p.HasExited) { p.Kill(); p.WaitForExit(5000); } } catch (Exception) { } }
+    static void Stop(Process p) { try { if (started.Contains(p.Id) && !p.HasExited) { p.Kill(); p.WaitForExit(5000); } } catch (Exception) { } }
 
-    static Process Start(string line, Dictionary<string, string> env, out IntPtr job, out bool tight)
+    static Process Start(string line, string folder, Dictionary<string, string> env, out IntPtr job, out bool tight)
     {
         SortedDictionary<string, string> e = new SortedDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (System.Collections.DictionaryEntry v in Environment.GetEnvironmentVariables()) e[(string)v.Key] = (string)v.Value;
@@ -312,11 +361,11 @@ static class Runner
         PROCESS_INFORMATION pi;
         IntPtr mem = Marshal.StringToHGlobalUni(block.ToString());
         // suspended, own environment, no console
-        bool ok = CreateProcessW(null, new StringBuilder(line), IntPtr.Zero, IntPtr.Zero, false, 0x4 | 0x400 | 0x08000000, mem, Game, ref si, out pi);
+        bool ok = CreateProcessW(null, new StringBuilder(line), IntPtr.Zero, IntPtr.Zero, false, 0x4 | 0x400 | 0x08000000, mem, folder, ref si, out pi);
         int err = Marshal.GetLastWin32Error();
         Marshal.FreeHGlobal(mem);
         if (!ok) throw new Exception("the game could not be started: error " + err);
-        started = pi.dwProcessId;
+        started.Add(pi.dwProcessId);
         Process p = Process.GetProcessById(pi.dwProcessId);
         // everything it starts ends together with this runner; where Windows allows it, it may not touch clipboard, screen mode or system settings either
         tight = Box(pi.hProcess, true, out job);
@@ -359,7 +408,7 @@ static class Runner
             t = new byte[size + 4096]; size = t.Length;
             if (GetExtendedUdpTable(t, ref size, false, family, 1, 0) != 0) continue;
             n = BitConverter.ToInt32(t, 0); row = family == 2 ? 12 : 28;
-            for (int i = 0; i < n; i++) if (BitConverter.ToInt32(t, 4 + i * row + row - 4) == pid) into.Add("udp port " + (t[4 + i * row + (family == 2 ? 4 : 20)] * 256 + t[4 + i * row + (family == 2 ? 5 : 21)]));
+            for (int i = 0; i < n; i++) if (BitConverter.ToInt32(t, 4 + i * row + row - 4) == pid) into.Add((family == 2 ? "udp " + t[4 + i * row] + "." + t[5 + i * row] + "." + t[6 + i * row] + "." + t[7 + i * row] + ":" : "udp6 port ") + (t[4 + i * row + (family == 2 ? 4 : 20)] * 256 + t[4 + i * row + (family == 2 ? 5 : 21)]));
         }
     }
 

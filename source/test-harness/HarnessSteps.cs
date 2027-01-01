@@ -57,6 +57,16 @@ namespace BHTest
             {
                 case "scene": return Scene(a[1]);
                 case "menu": return ToMenu();
+                case "host": return Host(a[1]);
+                case "join": return Join(Arg(1, "Friend"));
+                case "say": return Now(delegate { File.WriteAllText(Shared(a[1]), Arg(2, "")); });
+                case "hear": return Hear(a[1], Num(2, 60f));
+                case "friend": return Friend();
+                case "feed": return Feed(F(a[1]), Num(2, 30f), Int(3, 3));
+                case "numbers": return Now(Numbers);
+                case "parts": return Now(Parts);
+                case "figure": return Figure();
+                case "figuredata": return Now(FigureData);
                 case "wait": return Wait(F(a[1]));
                 case "frames": return Frames(int.Parse(a[1]));
                 case "pace": return Now(delegate { h.Steady = a[1] != "real"; });
@@ -78,6 +88,7 @@ namespace BHTest
                 case "look": return LookTo(F(a[1]), F(a[2]));
                 case "lookat": return Now(delegate { Face(a.Length > 3 ? new Vector3(F(a[1]), F(a[2]), F(a[3])) : Box(One(a[1])).center); });
                 case "track": return Track(F(a[1]), Num(2, 0f));
+                case "shoot": return Shoot();
                 case "shop": return Shop(Int(1, -1));
                 case "buy": return Buy(int.Parse(a[1]), Int(2, 1));
                 case "customize": return Customize();
@@ -120,18 +131,19 @@ namespace BHTest
             yield return Frames(5);
         }
 
-        IEnumerator Scene(string scene)
+        IEnumerator Scene(string scene) { return Scene(scene, false); }
+        IEnumerator Scene(string scene, bool host)
         {
             string real = GameMaps.Of(scene).Scene;
             if (!string.Equals(real, scene, StringComparison.OrdinalIgnoreCase)) throw Fail("no such map: " + scene);
             yield return ToMenu();
             double t = h.Out.Now;
             GameSession.Slot = SaveGame.NewSlot();
-            GameSession.NewTitle = "Test"; GameSession.NewFriendlyFire = false; GameSession.NewBots = false; GameSession.NewMap = real;
-            NetSession.Instance.StartSolo(true);
+            GameSession.NewTitle = "Test"; GameSession.NewFriendlyFire = Arg(2, "") == "ff"; GameSession.NewBots = false; GameSession.NewMap = real;
+            if (host) Meet(true); else NetSession.Instance.StartSolo(true);
             yield return Until(delegate { return SceneManager.GetActiveScene().name == real && !LoadingScreen.Showing && HuntEconomy.Instance != null && UnityEngine.Object.FindFirstObjectByType<SemiAutoShotgun>() != null; }, 60f, "the map " + real);
             yield return Frames(20);
-            if (SteamPlatform.Ready || NetSession.IsMultiplayer) throw Fail("this is not a game played alone");
+            if (SteamPlatform.Ready || NetSession.IsMultiplayer != host) throw Fail("this is not the kind of game that was asked for");
             Note = "playing after " + Report.Show(h.Out.Now - t) + " s";
             h.Skip = 5;
             h.Now = new Report.Frames(); h.Now.Name = real; h.Out.Perf.Add(h.Now);
