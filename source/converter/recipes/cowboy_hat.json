@@ -1,0 +1,28 @@
+{
+ "id": "cowboy_hat",
+ "kind": "prop",
+ "title": "Cowboy hat",
+ "credit": "\"low poly Cowboy Hat\" by Vampero (https://sketchfab.com/3d-models/low-poly-cowboy-hat-4d121e5491234da6b2f7b343f5df62e5), -1.5788",
+ "notes": "Brim 380 mm front to back. Front (the badge on the band) towards +z. Origin: the middle of the opening where it sits on the head. Changed: turned round, less shine.",
+ "muzzle": "-z",
+ "up": "+y",
+ "length": 0.38,
+ "origin": [
+  0,
+  -0.033,
+  0
+ ],
+ "drop": [],
+ "parts": [],
+ "rest": "Hat",
+ "materials": {
+  "*": {
+   "smoothScale": 1
+  }
+ },
+ "maxTexture": 256,
+ "triangles": 8000,
+ "expect": {
+  "length": 0.38
+ }
+}

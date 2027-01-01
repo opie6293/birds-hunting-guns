@@ -12,7 +12,9 @@ namespace HuntGuns
     [Serializable]
     public class BulletInfo
     {
-        public bool rifle;                       // has its own cartridges and fires full auto; false: a pistol, which takes the game's shells
+        public bool rifle;                       // fires bullets unless they are switched off; false: a handgun, which fires them only when asked for
+        public bool always;                      // a crossbow has nothing else to fire
+        public float fly = 1f;                   // seconds until it is out of reach of every bird
         public float grams, speed;               // weight and muzzle velocity (m/s); together they are the energy
         public float drag;                       // mm: a round ball of the same weight and this thickness slows down as much as the bullet
         public float spread;                     // the gun's own scatter, thousandths of the distance (one sigma)
@@ -29,8 +31,8 @@ namespace HuntGuns
     public static class Bullets
     {
         class GunFile { public BulletInfo bullet = null; }
-        struct Flying { public int Id; public float Radius, Until; }
-        struct Path { public Vector3 A, B; public float Radius; }
+        struct Flying { public int Id; public float Radius, Until; public bool Silent; }
+        struct Path { public Vector3 A, B; public float Radius; public bool Silent; }
 
         public static ConfigEntry<BulletGuns> On;
         static readonly Dictionary<PackGun, BulletInfo> bullets = new Dictionary<PackGun, BulletInfo>();
@@ -41,6 +43,7 @@ namespace HuntGuns
         static GunVisual gun;
         static int pathsFrame = -1;
         static bool looking, burst, listening;
+        static int landing = -1;                                    // the silent bolt that has just struck something
 
         public static void Install(Harmony h) { Install(h, null); }
 
@@ -91,7 +94,9 @@ namespace HuntGuns
         public static BulletInfo Of(GunVisual g)
         {
             BulletInfo b;
-            if (ReferenceEquals(g, null) || On == null || On.Value == BulletGuns.Off || NetSession.IsMultiplayer || !bullets.TryGetValue(g.Gun, out b)) return null;
+            if (ReferenceEquals(g, null) || On == null || NetSession.IsMultiplayer || !bullets.TryGetValue(g.Gun, out b)) return null;
+            if (b.always) return b;
+            if (On.Value == BulletGuns.Off) return null;
             return b.rifle || On.Value == BulletGuns.RiflesAndPistols ? b : null;
         }
 
@@ -147,14 +152,27 @@ namespace HuntGuns
             catch (Exception e) { Plugin.Once("bullet", e); }
         }
 
-        public static void AfterShell(PelletSimulation __instance, int __result, float __state)
+        public static void AfterShell(PelletSimulation __instance, int __result, Vector3 muzzle, Vector3 direction, float __state)
         {
             if (__state < 0f) return;
             if (!ReferenceEquals(sim, __instance)) { sim = __instance; flying.Clear(); }                  // a new map counts its shots from 1 again
             for (int i = flying.Count - 1; i >= 0; i--) if (Landed(flying[i])) flying.RemoveAt(i);        // full auto: no garbage, and never more than a second of rounds
             Flying f = new Flying();
-            f.Id = __result; f.Radius = __state; f.Until = Time.time + 1f;                                // by then it is out of reach of every bird
+            BulletInfo b = gun != null ? Of(gun) : null;
+            f.Id = __result; f.Radius = __state; f.Until = Time.time + (b != null ? b.fly : 1f);          // by then it is out of reach of every bird
+            f.Silent = gun != null && gun.Gun.Info.silent;
             flying.Add(f);
+            if (!f.Silent) return;
+            try { FlyingBolt.Launch(__result, gun, muzzle, direction); }
+            catch (Exception e) { Plugin.Once("flying bolt", e); }
+        }
+
+        // does this stretch of a pellet's way belong to a crossbow bolt?
+        public static bool Silent(Vector3 a)
+        {
+            if (paths.Count == 0 || pathsFrame != Time.frameCount) return false;
+            for (int i = 0; i < paths.Count; i++) if (paths[i].Silent && paths[i].A == a) return true;
+            return false;
         }
 
         static bool Landed(Flying f) { return Time.time > f.Until; }
@@ -169,8 +187,9 @@ namespace HuntGuns
             {
                 if (f.Id != id || f.Radius <= 0f || Landed(f)) continue;
                 Path p = new Path();
-                p.A = a; p.B = b; p.Radius = f.Radius;
+                p.A = a; p.B = b; p.Radius = f.Radius; p.Silent = f.Silent;
                 paths.Add(p);
+                if (f.Silent) FlyingBolt.Fly(id, a, b);
             }
         }
 
@@ -205,11 +224,17 @@ namespace HuntGuns
         static void OnStruck(int shotId, byte kind)
         {
             burst = false;
-            foreach (Flying f in flying) if (f.Id == shotId && !Landed(f)) burst = true;
+            landing = -1;
+            foreach (Flying f in flying)
+            {
+                if (f.Id != shotId || Landed(f)) continue;
+                if (f.Silent) landing = shotId; else burst = true;
+            }
         }
 
         public static void AfterImpact(HuntEffects __instance, Vector3 point, Vector3 normal, bool ground)
         {
+            if (landing >= 0) { FlyingBolt.Land(landing, point, true); landing = -1; }
             if (!burst) return;
             burst = false;
             for (int i = 0; i < 4; i++) __instance.EmitImpact(point + UnityEngine.Random.insideUnitSphere * 0.06f, normal, ground);
@@ -217,6 +242,7 @@ namespace HuntGuns
 
         public static void AfterWaterImpact(HuntEffects __instance, Vector3 point)
         {
+            if (landing >= 0) { FlyingBolt.Land(landing, point, false); landing = -1; }
             if (!burst) return;
             burst = false;
             for (int i = 0; i < 2; i++) __instance.EmitWaterImpact(point);

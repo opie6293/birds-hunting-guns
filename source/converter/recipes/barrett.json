@@ -1,0 +1,271 @@
+{
+ "id": "barrett",
+ "kind": "gun",
+ "title": "Barrett M82",
+ "credit": "\"Barrett M82 .50 BMG sniper rifle\" by Aid (https://sketchfab.com/3d-models/barrett-m82-50-bmg-sniper-rifle-69d12bfd535248838e245afb66f94836), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "1448 mm. Changed: gun case and loose cartridges left out, straightened, lenses left out and the scope hollow and a quarter shorter, dark inside behind the bolt.",
+ "muzzle": "-z",
+ "up": "+y",
+ "straighten": {
+  "islands": [
+   74
+  ]
+ },
+ "turn": [
+  0,
+  0,
+  -43.68
+ ],
+ "length": {
+  "not": {
+   "pieces": [
+    0,
+    1
+   ]
+  },
+  "metres": 1.448
+ },
+ "bore": {
+  "islands": [
+   77
+  ]
+ },
+ "trigger": {
+  "islands": [
+   93
+  ]
+ },
+ "drop": [
+  {
+   "pieces": [
+    0,
+    1
+   ]
+  },
+  {
+   "islands": [
+    85,
+    86
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bolt",
+   "islands": [
+    62,
+    69,
+    70
+   ]
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    93
+   ],
+   "pivot": [
+    0,
+    -0.05,
+    -0.002
+   ]
+  },
+  {
+   "name": "Magazine",
+   "islands": [
+    87
+   ]
+  },
+  {
+   "name": "Sight_tube",
+   "islands": [
+    75
+   ],
+   "scale": [
+    1,
+    1,
+    0.75
+   ],
+   "shift": [
+    0,
+    0,
+    0.02545
+   ],
+   "hollow": [
+    0,
+    0.0735,
+    0.0182
+   ],
+   "note": "the tube of the scope, shortened"
+  },
+  {
+   "name": "Sight_scope",
+   "islands": [
+    "31-49",
+    "54-56",
+    76,
+    "79-81"
+   ],
+   "hollow": [
+    0,
+    0.0735,
+    0.0186
+   ],
+   "note": "rings and turrets"
+  }
+ ],
+ "rest": "Body",
+ "add": [
+  {
+   "part": "Sight_tube",
+   "at": [
+    0,
+    0.0735,
+    0
+   ],
+   "lathe": [
+    [
+     0.3068,
+     0.0315
+    ],
+    [
+     0.27,
+     0.03
+    ],
+    [
+     0.19,
+     0.0178
+    ],
+    [
+     0.12,
+     0.0168
+    ],
+    [
+     -0.04,
+     0.0168
+    ],
+    [
+     -0.0632,
+     0.0189
+    ]
+   ],
+   "sides": 32,
+   "colour": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "metal": 0,
+   "smooth": 0.05
+  },
+  {
+   "part": "Body",
+   "box": [
+    0.038,
+    0.044,
+    0.26
+   ],
+   "at": [
+    -0.008,
+    0.005,
+    0.065
+   ],
+   "colour": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "metal": 0,
+   "smooth": 0.15
+  }
+ ],
+ "materials": {
+  "lambert1": {
+   "name": "barrettBody",
+   "finishes": {
+    "barrettTan": {
+     "colour": [
+      0.47,
+      0.4,
+      0.305
+     ],
+     "level": 0.024,
+     "detail": 0.5,
+     "smooth": 0.42
+    }
+   },
+   "paint": [
+    {
+     "box": [
+      0.465,
+      0.106,
+      0.48,
+      0.123
+     ],
+     "from": [
+      0.2,
+      0.31
+     ]
+    },
+    {
+     "box": [
+      0.762,
+      0.081,
+      0.787,
+      0.102
+     ],
+     "from": [
+      0.2,
+      0.31
+     ]
+    },
+    {
+     "box": [
+      0.762,
+      0.7,
+      0.787,
+      0.719
+     ],
+     "from": [
+      0.2,
+      0.31
+     ]
+    },
+    {
+     "box": [
+      0.376,
+      0.724,
+      0.4,
+      0.748
+     ],
+     "from": [
+      0.2,
+      0.31
+     ]
+    },
+    {
+     "box": [
+      0.376,
+      0.766,
+      0.406,
+      0.797
+     ],
+     "from": [
+      0.2,
+      0.31
+     ]
+    }
+   ]
+  },
+  "bolt": {
+   "name": "barrettBolt",
+   "size": 1024
+  },
+  "material": {
+   "name": "barrettMount",
+   "size": 512
+  }
+ },
+ "expect": {
+  "length": 1.448
+ }
+}

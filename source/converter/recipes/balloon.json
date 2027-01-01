@@ -1,0 +1,53 @@
+{
+ "id": "balloon",
+ "kind": "prop",
+ "title": "Hot air balloon",
+ "credit": "\"Low poly hot air balloon\" by stormsurgestudio (https://sketchfab.com/3d-models/low-poly-hot-air-balloon-3eff436e33ce4db3a54d4d8edc43528b), -1.5788",
+ "notes": "20 m high. Changed: picture made smaller, the envelope has an inner side too, the four weights on the basket were inside out, less shine.",
+ "muzzle": "+z",
+ "up": "+y",
+ "height": 20.0,
+ "origin": "middle",
+ "drop": [],
+ "parts": [
+  {
+   "name": "Envelope",
+   "islands": [
+    1
+   ],
+   "twoSided": true
+  },
+  {
+   "name": "Ropes",
+   "islands": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "name": "BasketWeights",
+   "islands": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "flip": true
+  }
+ ],
+ "rest": "Basket",
+ "materials": {
+  "Material": {
+   "name": "balloonCloth",
+   "smooth": 0.15,
+   "size": 512
+  }
+ },
+ "maxTexture": 512,
+ "triangles": 15000,
+ "expect": {
+  "height": 20.0
+ }
+}

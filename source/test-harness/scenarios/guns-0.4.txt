@@ -1,0 +1,136 @@
+# The seven guns of 0.4.0: taken in hand, loaded, aimed, fired, reloaded.
+scene SampleScene
+birds off
+day 0.5
+money 20000
+ammo 0 200
+ammo 4 400
+ammo 5 400
+look 180 0
+pic 00_shop_front
+
+# akmn
+seed 13
+equip 13 1
+reload
+look 0 0
+wait 0.5
+pic 01_akmn_hip view
+aim on
+pic 01_akmn_aim view
+fire 2
+aim off
+fire 1
+pic 01_akmn_hud screen
+reload
+look 90 -20
+pic 01_akmn_side studio held 90
+expect gun == 13
+
+# ar15
+seed 21
+equip 21 1
+reload
+look 0 0
+wait 0.5
+pic 02_ar15_hip view
+aim on
+pic 02_ar15_aim view
+fire 2
+aim off
+fire 1
+pic 02_ar15_hud screen
+reload
+look 90 -20
+pic 02_ar15_side studio held 90
+expect gun == 21
+
+# deagle
+seed 16
+equip 16 1
+reload
+look 0 0
+wait 0.5
+pic 03_deagle_hip view
+aim on
+pic 03_deagle_aim view
+fire 2
+aim off
+fire 1
+pic 03_deagle_hud screen
+reload
+look 90 -20
+pic 03_deagle_side studio held 90
+expect gun == 16
+
+# glock
+seed 8
+equip 8 1
+reload
+look 0 0
+wait 0.5
+pic 04_glock_hip view
+aim on
+pic 04_glock_aim view
+fire 2
+aim off
+fire 1
+pic 04_glock_hud screen
+reload
+look 90 -20
+pic 04_glock_side studio held 90
+expect gun == 8
+
+# m1911
+seed 24
+equip 24 1
+reload
+look 0 0
+wait 0.5
+pic 05_m1911_hip view
+aim on
+pic 05_m1911_aim view
+fire 2
+aim off
+fire 1
+pic 05_m1911_hud screen
+reload
+look 90 -20
+pic 05_m1911_side studio held 90
+expect gun == 24
+
+# r870
+seed 10
+equip 10 1
+reload
+look 0 0
+wait 0.5
+pic 06_r870_hip view
+aim on
+pic 06_r870_aim view
+fire 2
+aim off
+fire 1
+pic 06_r870_hud screen
+reload
+look 90 -20
+pic 06_r870_side studio held 90
+expect gun == 10
+
+# saiga
+seed 12
+equip 12 1
+reload
+look 0 0
+wait 0.5
+pic 07_saiga_hip view
+aim on
+pic 07_saiga_aim view
+fire 2
+aim off
+fire 1
+pic 07_saiga_hud screen
+reload
+look 90 -20
+pic 07_saiga_side studio held 90
+expect gun == 12

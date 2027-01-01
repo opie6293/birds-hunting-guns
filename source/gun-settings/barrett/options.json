@@ -1,0 +1,52 @@
+{
+ "gun": "barrett",
+ "file": "barrett.gun",
+ "credit": "\"Barrett M82 .50 BMG sniper rifle\" by Aid (https://sketchfab.com/3d-models/barrett-m82-50-bmg-sniper-rifle-69d12bfd535248838e245afb66f94836), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: gun case and loose cartridges left out, straightened, lenses left out and the scope hollow and a quarter shorter, dark inside behind the bolt, split into parts, scaled to real size, smaller pictures.",
+ "always": ["Body", "Bolt", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Black",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "tan",
+   "name": "Desert tan",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "barrettBody",
+     "color": "barrettTan",
+     "mask": "barrettTan"
+    }
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "standard",
+   "name": "10 round magazine",
+   "parts": ["Magazine"],
+   "isDefault": true
+  },
+  {
+   "slot": "Sight",
+   "id": "scope",
+   "name": "Scope",
+   "parts": ["Sight_scope", "Sight_tube"],
+   "isDefault": true,
+   "rearSight": [0, 0.0735, 0],
+   "frontSight": [0, 0.0735, 0.25],
+   "eyeRelief": 0.115,
+   "reticle": [0, 0.0735, 0.25],
+   "reticleSize": [0.014, 0.014],
+   "cross": true,
+   "zoom": 0.36,
+   "squash": 0.16,
+   "hipShift": [0.01, -0.02, 0.03]
+  }
+ ]
+}

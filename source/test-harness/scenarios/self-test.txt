@@ -1,0 +1,37 @@
+# Shows that the harness's own commands work. Needs a folder selftest-bake with a PNG picture or two in the sandbox.
+bake selftest-bake
+scene SampleScene
+day 0.5
+birds off
+birds clear
+ammo 4 300
+equip 13 1
+reload
+stand 0 13.3 -60 0
+birds 6 Mallard 25 9
+track 0.5 700
+pic 01_birds screen
+aim on
+track 0.4 700
+fire 1
+track 0.3 700
+fire 1
+track 0.3 700
+hold 1.0
+aim off
+pic 02_after_burst screen
+get hunted
+get birds
+call HuntEconomy.LevelPrice 2
+call HuntHud.Notice "The harness says hello"
+wait 0.5
+pic 03_notice screen
+set GameSettings.ShowKeyHints false
+get GameSettings.ShowKeyHints
+find "Shop (Hunting Blind*)"
+at "Shop (Hunting Blind)" 6
+pic 04_front_of_shop view
+pic 05_around around "Shop (Hunting Blind)" 30 15
+call Vector3.Distance 0,0,0 3,4,0
+perf shop_view 3
+expect rounds < 30

@@ -7,8 +7,9 @@ INSTALL
      Blue box "Windows protected your PC"? Click "More info", then "Run anyway".
   3. Wait for DONE!, then start the game from Steam like always.
 
-  The new guns are in the gun shop. Pistol and rifle rounds hang next to the
-  shells at every ammo board. Press C in the gun shop to change parts.
+  The new guns are in the gun shop. Their rounds are next to the shells at
+  every ammo board, rockets and grenades at the stall with the dynamite crate.
+  Press C in the gun shop to change parts. Hold F to throw a grenade.
 
 REMOVE
   Double-click "Uninstall". Your saved hunts stay.

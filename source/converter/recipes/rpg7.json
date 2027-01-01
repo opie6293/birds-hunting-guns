@@ -1,0 +1,322 @@
+{
+ "id": "rpg7",
+ "kind": "gun",
+ "title": "RPG-7",
+ "credit": "\"RPG-7\" by Tactical_Gamer (https://sketchfab.com/3d-models/rpg-7-01c0fa7bb9e0439cac27264b3119a3fd), CC BY 4.0",
+ "notes": "The launcher is 950 mm, with the rocket 1300 mm. Changed: the rocket is a part of its own, a tenth larger than in the download (80 mm across), and has got the motor and booster that are inside the tube; the wood is browner and rougher than in the file, like the AKMN's. The same rocket is rocket_rpg7: keep both alike.",
+ "muzzle": "+x",
+ "up": "+y",
+ "length": {
+  "islands": [
+   "1-38"
+  ],
+  "metres": 0.95
+ },
+ "bore": {
+  "islands": [
+   1
+  ]
+ },
+ "trigger": {
+  "islands": [
+   27
+  ]
+ },
+ "parts": [
+  {
+   "name": "Rocket",
+   "islands": [
+    0
+   ],
+   "pivot": [
+    0,
+    0.0045,
+    0.105
+   ],
+   "scale": 1.1
+  },
+  {
+   "name": "Rocket_motor",
+   "islands": [],
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    27
+   ],
+   "pivot": [
+    0,
+    -0.027,
+    -0.004
+   ]
+  }
+ ],
+ "rest": "Body",
+ "add": [
+  {
+   "part": "Rocket_motor",
+   "at": [
+    0,
+    0.0045,
+    0
+   ],
+   "sides": 24,
+   "like": {
+    "material": "rpg7Gun",
+    "uv": [
+     0.37,
+     0.8
+    ],
+    "spread": 0.12
+   },
+   "lathe": [
+    [
+     -0.135,
+     0.0135
+    ],
+    [
+     -0.13,
+     0.0148
+    ],
+    [
+     0.052,
+     0.0148
+    ]
+   ]
+  },
+  {
+   "part": "Rocket_motor",
+   "at": [
+    0,
+    0.0045,
+    0
+   ],
+   "sides": 24,
+   "like": {
+    "material": "rpg7Gun",
+    "uv": [
+     0.5,
+     0.24
+    ],
+    "spread": 0.12
+   },
+   "lathe": [
+    [
+     0.052,
+     0.0148
+    ],
+    [
+     0.054,
+     0.0154
+    ],
+    [
+     0.078,
+     0.0154
+    ],
+    [
+     0.08,
+     0.0148
+    ],
+    [
+     0.1,
+     0.0148
+    ]
+   ]
+  },
+  {
+   "part": "Rocket_motor",
+   "at": [
+    0,
+    0.0045,
+    0
+   ],
+   "sides": 24,
+   "colour": [
+    0.43,
+    0.35,
+    0.24
+   ],
+   "metal": 0,
+   "smooth": 0.22,
+   "lathe": [
+    [
+     -0.452,
+     0.0138
+    ],
+    [
+     -0.45,
+     0.0146
+    ],
+    [
+     -0.137,
+     0.0146
+    ],
+    [
+     -0.135,
+     0.0135
+    ]
+   ]
+  },
+  {
+   "part": "Rocket_motor",
+   "at": [
+    0,
+    0.0045,
+    0
+   ],
+   "sides": 24,
+   "like": {
+    "material": "rpg7Gun",
+    "uv": [
+     0.5,
+     0.24
+    ],
+    "spread": 0.12
+   },
+   "lathe": [
+    [
+     -0.468,
+     0
+    ],
+    [
+     -0.468,
+     0.0108
+    ],
+    [
+     -0.465,
+     0.0118
+    ],
+    [
+     -0.454,
+     0.0118
+    ],
+    [
+     -0.452,
+     0.0138
+    ]
+   ]
+  }
+ ],
+ "ownMaterial": {
+  "rpg7Wood": {
+   "islands": [
+    1
+   ],
+   "box": [
+    [
+     null,
+     null,
+     -0.6737
+    ],
+    [
+     null,
+     null,
+     -0.2387
+    ]
+   ]
+  },
+  "rpg7Grip": [
+   {
+    "islands": [
+     10
+    ],
+    "box": [
+     [
+      0.00395,
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   {
+    "islands": [
+     10
+    ],
+    "box": [
+     [
+      null,
+      null,
+      null
+     ],
+     [
+      -0.00395,
+      null,
+      null
+     ]
+    ]
+   },
+   {
+    "islands": [
+     3
+    ],
+    "box": [
+     [
+      -0.0388,
+      null,
+      null
+     ],
+     [
+      null,
+      null,
+      null
+     ]
+    ]
+   },
+   {
+    "islands": [
+     3
+    ],
+    "box": [
+     [
+      null,
+      null,
+      null
+     ],
+     [
+      -0.0421,
+      null,
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "Rpg_Mat": {
+   "name": "rpg7Gun",
+   "smoothScale": 0.85
+  },
+  "rpg7Wood": {
+   "colour": [
+    0.53,
+    0.83,
+    0.98
+   ],
+   "bright": 1.35,
+   "smoothScale": 0.55
+  },
+  "rpg7Grip": {
+   "colour": [
+    0.8,
+    1,
+    0.95
+   ],
+   "bright": 0.64,
+   "smoothScale": 0.55
+  }
+ },
+ "maxTexture": 2048,
+ "expect": {
+  "length": 1.3
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "id": "rocket_rpg7",
+ "kind": "prop",
+ "glb": "rpg7",
+ "title": "PG-7V rocket",
+ "credit": "\"RPG-7\" by Tactical_Gamer (https://sketchfab.com/3d-models/rpg-7-01c0fa7bb9e0439cac27264b3119a3fd), CC BY 4.0",
+ "notes": "The rocket out of the RPG-7 (islands 0), a tenth larger than there, with motor and booster added: 925 mm, 80 mm across. Keep it like the Rocket in rpg7.json. Nose to +z, origin in the middle.",
+ "muzzle": "+x",
+ "up": "+y",
+ "drop": [
+  {
+   "islands": [
+    "1-38"
+   ]
+  }
+ ],
+ "length": 0.3642,
+ "origin": [
+  0,
+  0,
+  -0.2805
+ ],
+ "parts": [],
+ "rest": "Body",
+ "add": [
+  {
+   "part": "Body",
+   "at": [
+    0,
+    0,
+    0.0055
+   ],
+   "sides": 24,
+   "like": {
+    "material": "rpg7Gun",
+    "uv": [
+     0.37,
+     0.8
+    ],
+    "spread": 0.12
+   },
+   "lathe": [
+    [
+     -0.135,
+     0.0135
+    ],
+    [
+     -0.13,
+     0.0148
+    ],
+    [
+     0.052,
+     0.0148
+    ]
+   ]
+  },
+  {
+   "part": "Body",
+   "at": [
+    0,
+    0,
+    0.0055
+   ],
+   "sides": 24,
+   "like": {
+    "material": "rpg7Gun",
+    "uv": [
+     0.5,
+     0.24
+    ],
+    "spread": 0.12
+   },
+   "lathe": [
+    [
+     0.052,
+     0.0148
+    ],
+    [
+     0.054,
+     0.0154
+    ],
+    [
+     0.078,
+     0.0154
+    ],
+    [
+     0.08,
+     0.0148
+    ],
+    [
+     0.1,
+     0.0148
+    ]
+   ]
+  },
+  {
+   "part": "Body",
+   "at": [
+    0,
+    0,
+    0.0055
+   ],
+   "sides": 24,
+   "colour": [
+    0.43,
+    0.35,
+    0.24
+   ],
+   "metal": 0,
+   "smooth": 0.22,
+   "lathe": [
+    [
+     -0.452,
+     0.0138
+    ],
+    [
+     -0.45,
+     0.0146
+    ],
+    [
+     -0.137,
+     0.0146
+    ],
+    [
+     -0.135,
+     0.0135
+    ]
+   ]
+  },
+  {
+   "part": "Body",
+   "at": [
+    0,
+    0,
+    0.0055
+   ],
+   "sides": 24,
+   "like": {
+    "material": "rpg7Gun",
+    "uv": [
+     0.5,
+     0.24
+    ],
+    "spread": 0.12
+   },
+   "lathe": [
+    [
+     -0.468,
+     0
+    ],
+    [
+     -0.468,
+     0.0108
+    ],
+    [
+     -0.465,
+     0.0118
+    ],
+    [
+     -0.454,
+     0.0118
+    ],
+    [
+     -0.452,
+     0.0138
+    ]
+   ]
+  }
+ ],
+ "materials": {
+  "Rpg_Mat": {
+   "name": "rpg7Gun",
+   "smoothScale": 0.85
+  }
+ },
+ "maxTexture": 1024,
+ "maskTexture": 512,
+ "expect": {
+  "length": 0.925
+ }
+}

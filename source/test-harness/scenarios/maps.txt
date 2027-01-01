@@ -1,0 +1,33 @@
+# Every map loads, a gun of the mod works there, and nothing is logged.
+scene Marsh
+birds off
+ammo 4 90
+equip 13 1
+reload
+fire 1
+pic 01_marsh
+pic 02_marsh_view free me air:-5 
+scene QuailField
+birds off
+ammo 4 90
+equip 13 1
+reload
+fire 1
+pic 03_quail
+scene RabbitHill
+birds off
+ammo 4 90
+equip 13 1
+reload
+fire 1
+pic 04_rabbits
+scene Training
+equip 13 1
+reload
+fire 1
+pic 05_training
+key G
+wait 1
+expect GunShop.IsOpen == true
+pic 06_training_shop
+close

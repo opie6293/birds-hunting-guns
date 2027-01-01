@@ -20,6 +20,19 @@ namespace HuntGuns
             return (T)Fill(typeof(T), v, path);
         }
 
+        // Only the numbers the file names, over what is there already.
+        public static void Over(string path, object onto)
+        {
+            int at = 0;
+            Dictionary<string, object> map = Value(File.ReadAllText(path), ref at) as Dictionary<string, object>;
+            if (map == null) throw new InvalidDataException("object expected for " + path);
+            foreach (KeyValuePair<string, object> k in map)
+            {
+                FieldInfo f = onto.GetType().GetField(k.Key, BindingFlags.Public | BindingFlags.Instance);
+                if (f != null && k.Value != null) f.SetValue(onto, Fill(f.FieldType, k.Value, k.Key));
+            }
+        }
+
         static object Fill(Type t, object v, string where)
         {
             if (v == null) return null;

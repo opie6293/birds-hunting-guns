@@ -167,6 +167,7 @@ namespace HuntGuns
             readonly float[][] want = new float[7][], shown = new float[7][];
             GunRig rig;
             GunVisual gun;
+            ActionRig action;
             float again, rightAmount, leftAmount;
 
             public void Begin(ArmsIK arms)
@@ -197,7 +198,7 @@ namespace HuntGuns
                 if (now != rig || Time.unscaledTime >= again)            // parts can be swapped while the gun is held
                 {
                     again = Time.unscaledTime + 0.3f;
-                    if (now != rig) { rig = now; gun = now.GetComponent<GunVisual>(); }
+                    if (now != rig) { rig = now; gun = now.GetComponent<GunVisual>(); action = now.GetComponent<ActionRig>(); }
                     Look();
                 }
                 bool holdsRight = want[0] != null || want[1] != null || want[2] != null, holdsLeft = want[4] != null || want[5] != null || want[6] != null;
@@ -206,7 +207,8 @@ namespace HuntGuns
                 if (holdsLeft && leftAt != null && rig.foreEndGrip != null && ReferenceEquals(leftGoal.GetValue(view), rig.foreEndGrip))
                     near = Mathf.Clamp01(Mathf.InverseLerp(Far, Near, Vector3.Distance(leftAt.position, rig.foreEndGrip.position)));
                 float step = Time.deltaTime * Speed;
-                rightAmount = Mathf.MoveTowards(rightAmount, holdsRight ? 1f : 0f, step);
+                bool away = action != null && action.HandAway;           // at the lever, the bolt or the string
+                rightAmount = Mathf.MoveTowards(rightAmount, holdsRight && !away ? 1f : 0f, step);
                 leftAmount = Mathf.MoveTowards(leftAmount, near, step);
                 // numbers that are gone stay in use until the hand has opened
                 if (holdsRight || rightAmount <= 0f) for (int i = 0; i < 4; i++) shown[i] = want[i];

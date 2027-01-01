@@ -1,0 +1,96 @@
+{
+ "id": "parrot",
+ "kind": "prop",
+ "title": "Parrot",
+ "credit": "\"Low poly flying parrot (4 pieces)\" by Anna Vidal (Milaein) (https://sketchfab.com/3d-models/low-poly-flying-parrot-4-pieces-0710cf4db7ac467eaaec2564d9b76abd), -1.5788",
+ "notes": "Macaw, wings 1.45 m across. Beak towards +z. Changed: cut into parts, its three pictures held six plain colours and are one small palette now, the left wing had wrong normals.",
+ "muzzle": "+z",
+ "up": "+y",
+ "width": 1.45,
+ "origin": [
+  0.0115,
+  0,
+  0
+ ],
+ "drop": [],
+ "parts": [
+  {
+   "name": "WingLeft",
+   "pieces": [
+    0
+   ],
+   "pivot": [
+    -0.099,
+    0.003,
+    0.065
+   ],
+   "flat": true
+  },
+  {
+   "name": "WingRight",
+   "pieces": [
+    3
+   ],
+   "pivot": [
+    0.099,
+    0.003,
+    0.065
+   ],
+   "flat": true
+  },
+  {
+   "name": "Tail",
+   "pieces": [
+    1
+   ],
+   "box": [
+    [
+     null,
+     -0.013,
+     null
+    ],
+    [
+     null,
+     null,
+     -0.165
+    ]
+   ]
+  },
+  {
+   "name": "Legs",
+   "pieces": [
+    1
+   ],
+   "box": [
+    [
+     null,
+     null,
+     -0.215
+    ],
+    [
+     null,
+     -0.112,
+     -0.095
+    ]
+   ]
+  },
+  {
+   "name": "BodyHead",
+   "pieces": [
+    2
+   ]
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "*": {
+   "plain": true,
+   "smooth": 0.15
+  }
+ },
+ "maxTexture": 256,
+ "triangles": 6000,
+ "expect": {
+  "width": 1.45
+ }
+}

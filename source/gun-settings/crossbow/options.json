@@ -1,0 +1,36 @@
+{
+ "gun": "crossbow",
+ "file": "crossbow.gun",
+ "credit": "\"Crossbow\" by Charlie Tinley (https://sketchfab.com/3d-models/crossbow-34cba117b05e4fed992f5700de9bb627), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: its string left out (the mod draws it, so that it can move), two of the four spare bolts left out to make room for the hand, iron darker, wood with a material of its own, split into parts, scaled to real size, smaller pictures.",
+ "always": ["Body", "LimbLeft", "LimbRight", "Arrow", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Oak and iron",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "dark",
+   "name": "Dark wood",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "crossbowWood",
+     "tint": [0.6, 0.5, 0.45]
+    },
+    {
+     "material": "crossbowBolt",
+     "tint": [0.7, 0.6, 0.55]
+    },
+    {
+     "material": "crossbowIron",
+     "tint": [0.65, 0.65, 0.68]
+    }
+   ],
+   "isDefault": false
+  }
+ ]
+}

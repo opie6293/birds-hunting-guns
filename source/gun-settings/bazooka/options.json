@@ -1,0 +1,19 @@
+{
+ "gun": "rpg7",
+ "file": "bazooka.gun",
+ "credit": "\"WW2 US Bazooka\" by Tactical_Gamer (https://sketchfab.com/3d-models/ww2-us-bazooka-6b1d0c8c2f78483d8b398b8d923a8928), CC BY 4.0",
+ "options": [
+  {
+   "slot": "Launcher", "id": "bazooka", "name": "WW2 bazooka",
+   "parts": ["Body", "Trigger", "Sight_front", "Sight_rear", "Rocket"],
+   "muzzle": [0, 0.004, 0.529],
+   "rearSight": [-0.0375, 0.062, 0.080],
+   "frontSight": [-0.0385, 0.0585, 0.4515],
+   "eyeRelief": 0.28,
+   "rightHand": [0.0396, -0.0930, -0.1150],
+   "rightHandTurn": [11.1, -15.5, 81.1],
+   "foreEndGrip": [0, -0.029, 0.20],
+   "leftHandOff": [-0.019, -0.0315, 0]
+  }
+ ]
+}

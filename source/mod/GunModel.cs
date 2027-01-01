@@ -121,6 +121,14 @@ namespace HuntGuns
             return g;
         }
 
+        // One of the game's guns has no such pictures, and its material then does not look at ours either: everything cloned from it would shine like glass.
+        public static void UseMaps(Material m)
+        {
+            if (m.GetTexture("_MetallicGlossMap") != null) m.EnableKeyword("_METALLICSPECGLOSSMAP");
+            if (m.GetTexture("_BumpMap") != null) m.EnableKeyword("_NORMALMAP");
+            if (m.GetTexture("_OcclusionMap") != null) m.EnableKeyword("_OCCLUSIONMAP");
+        }
+
         // Cloned from the game's own gun material so light, fog and shadows behave the same.
         public Material MaterialFor(int i, Material original)
         {
@@ -139,6 +147,7 @@ namespace HuntGuns
             m.SetFloat("_OcclusionStrength", 1f);
             m.SetTextureScale("_BaseMap", Vector2.one);
             m.SetTextureOffset("_BaseMap", Vector2.zero);
+            UseMaps(m);
             m.hideFlags = HideFlags.DontUnloadUnusedAsset;
             materials[i] = m;
             return m;
@@ -163,6 +172,7 @@ namespace HuntGuns
                 m.SetTexture("_MetallicGlossMap", mask);
                 m.SetTexture("_OcclusionMap", mask);
             }
+            UseMaps(m);
             m.hideFlags = HideFlags.DontUnloadUnusedAsset;
             swapped[key] = m;
             return m;

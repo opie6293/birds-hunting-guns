@@ -1,0 +1,89 @@
+{
+ "id": "ppsh",
+ "kind": "gun",
+ "title": "PPSh-41",
+ "credit": "\"PPSh-41 game-ready\" by GDev67 (https://sketchfab.com/3d-models/ppsh-41-game-ready-2decee2473174fd0a8a9380769431924), CC BY 4.0",
+ "notes": "The file holds the gun twice: piece 1 is the other copy. Drum of 71.",
+ "muzzle": "+x",
+ "up": "+z",
+ "length": 0.843,
+ "straighten": {
+  "islands": [
+   9
+  ]
+ },
+ "turn": [
+  0,
+  0,
+  1.05
+ ],
+ "bore": {
+  "islands": [
+   9
+  ]
+ },
+ "trigger": {
+  "islands": [
+   10
+  ]
+ },
+ "drop": [
+  {
+   "pieces": [
+    1
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bolt",
+   "islands": [
+    28,
+    42
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "note": "handle and the plate behind the slot"
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    10
+   ],
+   "pivot": [
+    0,
+    -0.044,
+    null
+   ]
+  },
+  {
+   "name": "Magazine",
+   "islands": [
+    3,
+    8,
+    11,
+    23,
+    29,
+    33
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "note": "the drum with its key and latches"
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "ppsh-41*": "ppshGun"
+ },
+ "maxTexture": 2048,
+ "triangles": 60000,
+ "expect": {
+  "length": 0.843
+ }
+}

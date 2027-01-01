@@ -1,0 +1,411 @@
+{
+ "id": "bazooka",
+ "kind": "gun",
+ "title": "WW2 bazooka",
+ "credit": "\"WW2 US Bazooka\" by Tactical_Gamer (https://sketchfab.com/3d-models/ww2-us-bazooka-6b1d0c8c2f78483d8b398b8d923a8928), CC BY 4.0",
+ "notes": "M1A1: 1384 mm. Changed: split into parts; both sights sit 30 mm higher, otherwise the tube hides half of the view when aiming; the tube is rougher, as worn paint; the rocket in the rear end of the tube was made here, the same as rocket_bazooka. Lies in its own folder; its options.json belongs to the gun rpg7, slot Launcher.",
+ "muzzle": "+x",
+ "up": "+y",
+ "length": 1.384,
+ "bore": {
+  "islands": [
+   0
+  ]
+ },
+ "trigger": {
+  "islands": [
+   19
+  ]
+ },
+ "parts": [
+  {
+   "name": "Rocket",
+   "islands": [],
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    19
+   ],
+   "pivot": [
+    0,
+    -0.036,
+    -0.004
+   ]
+  },
+  {
+   "name": "Sight_front",
+   "islands": [
+    3
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "shift": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  {
+   "name": "Sight_rear",
+   "islands": [
+    5
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "shift": [
+    0.002,
+    0.03,
+    0
+   ]
+  }
+ ],
+ "rest": "Body",
+ "add": [
+  {
+   "part": "Rocket",
+   "at": [
+    0,
+    0.004,
+    -0.472
+   ],
+   "sides": 28,
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "metal": 0,
+   "smooth": 0.38,
+   "lathe": [
+    [
+     -0.248,
+     0.0
+    ],
+    [
+     -0.248,
+     0.01395
+    ],
+    [
+     -0.085,
+     0.01395
+    ],
+    [
+     -0.06,
+     0.0261
+    ],
+    [
+     0.11,
+     0.0261
+    ],
+    [
+     0.128,
+     0.02385
+    ]
+   ]
+  },
+  {
+   "part": "Rocket",
+   "at": [
+    0,
+    0.004,
+    -0.472
+   ],
+   "sides": 28,
+   "colour": [
+    0.42,
+    0.43,
+    0.4
+   ],
+   "metal": 0.7,
+   "smooth": 0.5,
+   "lathe": [
+    [
+     0.128,
+     0.02385
+    ],
+    [
+     0.16,
+     0.02358
+    ],
+    [
+     0.195,
+     0.02025
+    ],
+    [
+     0.225,
+     0.01305
+    ],
+    [
+     0.242,
+     0.0054
+    ],
+    [
+     0.247,
+     0.0
+    ]
+   ]
+  },
+  {
+   "part": "Rocket",
+   "at": [
+    0,
+    0.004,
+    -0.472
+   ],
+   "sides": 28,
+   "colour": [
+    0.85,
+    0.68,
+    0.15
+   ],
+   "smooth": 0.35,
+   "lathe": [
+    [
+     0.1,
+     0.02646
+    ],
+    [
+     0.106,
+     0.02646
+    ]
+   ]
+  },
+  {
+   "part": "Rocket",
+   "at": [
+    0,
+    0.004,
+    -0.472
+   ],
+   "sides": 28,
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38,
+   "lathe": [
+    [
+     -0.248,
+     0.02502
+    ],
+    [
+     -0.248,
+     0.0261
+    ],
+    [
+     -0.19,
+     0.0261
+    ],
+    [
+     -0.19,
+     0.02502
+    ]
+   ]
+  },
+  {
+   "part": "Rocket",
+   "at": [
+    0,
+    0.004,
+    -0.472
+   ],
+   "sides": 28,
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38,
+   "lathe": [
+    [
+     -0.19,
+     0.02502
+    ],
+    [
+     -0.248,
+     0.02502
+    ]
+   ]
+  },
+  {
+   "part": "Rocket",
+   "box": [
+    0.02565,
+    0.0012,
+    0.058
+   ],
+   "turn": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    0.01305,
+    0.004,
+    -0.691
+   ],
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38
+  },
+  {
+   "part": "Rocket",
+   "box": [
+    0.02565,
+    0.0012,
+    0.058
+   ],
+   "turn": [
+    0,
+    0,
+    60
+   ],
+   "at": [
+    0.00653,
+    0.0153,
+    -0.691
+   ],
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38
+  },
+  {
+   "part": "Rocket",
+   "box": [
+    0.02565,
+    0.0012,
+    0.058
+   ],
+   "turn": [
+    0,
+    0,
+    120
+   ],
+   "at": [
+    -0.00652,
+    0.0153,
+    -0.691
+   ],
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38
+  },
+  {
+   "part": "Rocket",
+   "box": [
+    0.02565,
+    0.0012,
+    0.058
+   ],
+   "turn": [
+    0,
+    0,
+    180
+   ],
+   "at": [
+    -0.01305,
+    0.004,
+    -0.691
+   ],
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38
+  },
+  {
+   "part": "Rocket",
+   "box": [
+    0.02565,
+    0.0012,
+    0.058
+   ],
+   "turn": [
+    0,
+    0,
+    240
+   ],
+   "at": [
+    -0.00653,
+    -0.0073,
+    -0.691
+   ],
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38
+  },
+  {
+   "part": "Rocket",
+   "box": [
+    0.02565,
+    0.0012,
+    0.058
+   ],
+   "turn": [
+    0,
+    0,
+    300
+   ],
+   "at": [
+    0.00653,
+    -0.0073,
+    -0.691
+   ],
+   "colour": [
+    0.3,
+    0.33,
+    0.2
+   ],
+   "smooth": 0.38
+  }
+ ],
+ "ownMaterial": {
+  "bazookaTube": {
+   "islands": [
+    0,
+    7
+   ]
+  }
+ },
+ "materials": {
+  "Material": {
+   "name": "bazookaGun",
+   "smoothScale": 0.85
+  },
+  "bazookaTube": {
+   "smoothScale": 0.5,
+   "metal": 0.1,
+   "bright": 0.8
+  }
+ },
+ "maxTexture": 2048,
+ "expect": {
+  "length": 1.384
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "bolt",
+ "kind": "prop",
+ "glb": "crossbow",
+ "title": "Crossbow bolt",
+ "credit": "\"Crossbow\" by Charlie Tinley (https://sketchfab.com/3d-models/crossbow-34cba117b05e4fed992f5700de9bb627), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "The loaded bolt of the crossbow model, same size and colour as on the gun. Tip towards +z, origin in the middle.",
+ "muzzle": "+x",
+ "up": "+y",
+ "length": {
+  "islands": [
+   10
+  ],
+  "metres": 0.36
+ },
+ "origin": {
+  "islands": [
+   10
+  ]
+ },
+ "drop": [
+  {
+   "not": {
+    "islands": [
+     10
+    ]
+   }
+  }
+ ],
+ "parts": [],
+ "rest": "Body",
+ "ownMaterial": {
+  "crossbowBolt": {
+   "islands": [
+    10
+   ]
+  }
+ },
+ "materials": {
+  "crossbowBolt": {
+   "size": 512,
+   "bright": 0.55,
+   "colour": [
+    0.97,
+    0.98,
+    0.94
+   ]
+  }
+ },
+ "expect": {
+  "length": 0.36
+ }
+}

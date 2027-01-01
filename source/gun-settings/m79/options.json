@@ -1,0 +1,7 @@
+{
+ "gun": "m79",
+ "file": "m79.gun",
+ "credit": "\"M79 Grenade Launcher\" by denis1.eremin (https://sketchfab.com/3d-models/m79-grenade-launcher-f1309916894a45e3ae6eb24f17f728d4), CC BY 4.0",
+ "always": ["Body", "Barrel", "Barrel_sight_leaf", "Barrel_sight_notch", "Trigger", "Lever"],
+ "options": []
+}

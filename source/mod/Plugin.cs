@@ -11,7 +11,7 @@ using UnityEngine;
 namespace HuntGuns
 {
     // Adds guns to the gun shop, next to the game's own.
-    [BepInPlugin("local.birdshunting.rifles", "Birds Hunting Guns", "0.4.0")]
+    [BepInPlugin("local.birdshunting.rifles", "Birds Hunting Guns", "0.5.0")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -20,6 +20,12 @@ namespace HuntGuns
 
         // logs a problem the first time only
         public static void Once(string where, Exception e) { if (told.Add(where)) Log.LogError(where + ": " + e); }
+
+        static void Part(string what, Action install)
+        {
+            try { install(); }
+            catch (Exception e) { Log.LogError(what + " are switched off: " + e); }
+        }
 
         void Awake()
         {
@@ -54,6 +60,14 @@ namespace HuntGuns
                 Log.LogError("The new guns are switched off, the game runs as usual: " + e);
                 return;
             }
+            // each of these can fail without taking the guns with it
+            string root = Path.GetDirectoryName(Info.Location);
+            PropModel.Root = Path.Combine(root, "props");
+            Part("The new ways to fire and reload", delegate { Actions.Install(h, Config, root); });
+            Part("The scope", delegate { Scope.Install(h); });
+            Part("Rockets and grenades", delegate { Explosives.Install(h, Config, root); });
+            Part("The new props", delegate { Props.Install(h, Config, root); });
+            Part("The new birds", delegate { Critters.Install(h, Config, root); });
             try { Range.Install(h); }
             catch (Exception e) { Log.LogError("The new guns are not on the training range: " + e); }
             try { Icons.Install(h); }

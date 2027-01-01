@@ -1,0 +1,212 @@
+{
+ "id": "henry",
+ "kind": "gun",
+ "title": "Henry lever-action rifle",
+ "credit": "\"Henry Lever-Action Rifle\" by Zverev Kirill (https://sketchfab.com/3d-models/henry-lever-action-rifle-98000c9642354a65b3203f76403128db), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "Changed: scaled to 0.978 m (38.5 in, the rifle with the 20 in barrel), split into parts, wood and receiver given materials of their own. Blued steel, not brass. The front bead is a new one in brass. The cartridge holder on the stock stays.",
+ "muzzle": "+z",
+ "up": "+y",
+ "length": 0.978,
+ "bore": {
+  "islands": [
+   3
+  ]
+ },
+ "trigger": {
+  "islands": [
+   12
+  ]
+ },
+ "drop": [
+  {
+   "islands": [
+    26
+   ]
+  }
+ ],
+ "add": [
+  {
+   "part": "Body",
+   "lathe": [
+    [
+     0.5745,
+     0
+    ],
+    [
+     0.5749,
+     0.0011
+    ],
+    [
+     0.5757,
+     0.0018
+    ],
+    [
+     0.577,
+     0.002
+    ],
+    [
+     0.579,
+     0.002
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    0,
+    0.0226,
+    0
+   ],
+   "colour": [
+    0.9,
+    0.7,
+    0.34
+   ],
+   "metal": 0,
+   "smooth": 0.4
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bolt",
+   "islands": [
+    28,
+    9,
+    19
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Lever",
+   "islands": [
+    11,
+    27
+   ],
+   "pivot": [
+    0,
+    -0.0435,
+    0.0495
+   ],
+   "note": "pivot = the screw in front of the trigger guard"
+  },
+  {
+   "name": "Hammer",
+   "islands": [
+    13
+   ],
+   "pivot": [
+    0,
+    -0.0305,
+    -0.0055
+   ],
+   "note": "pivot = its screw in the receiver; exported down"
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    12
+   ],
+   "pivot": [
+    0,
+    -0.037,
+    -0.003
+   ]
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "henryReceiver": {
+   "islands": [
+    4
+   ]
+  },
+  "henryWood": [
+   {
+    "islands": [
+     4
+    ],
+    "box": [
+     [
+      null,
+      null,
+      0.1125
+     ],
+     [
+      null,
+      null,
+      0.3085
+     ]
+    ]
+   },
+   {
+    "islands": [
+     4
+    ],
+    "box": [
+     [
+      null,
+      -0.03,
+      null
+     ],
+     [
+      null,
+      null,
+      -0.0235
+     ]
+    ]
+   },
+   {
+    "islands": [
+     4
+    ],
+    "box": [
+     [
+      null,
+      -0.04,
+      null
+     ],
+     [
+      null,
+      -0.03,
+      -0.02
+     ]
+    ]
+   },
+   {
+    "islands": [
+     4
+    ],
+    "box": [
+     [
+      null,
+      null,
+      null
+     ],
+     [
+      null,
+      -0.04,
+      -0.0155
+     ]
+    ]
+   }
+  ]
+ },
+ "materials": {
+  "pat1": "henryLeather",
+  "rifle": "henryGun",
+  "bullets2": "henryRounds",
+  "henryWood": {
+   "smoothScale": 0.75
+  },
+  "henryReceiver": {
+   "smoothScale": 0.9
+  }
+ },
+ "maxTexture": 2048,
+ "triangles": 35000,
+ "expect": {
+  "length": 0.978
+ }
+}

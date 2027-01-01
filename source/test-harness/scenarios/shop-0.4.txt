@@ -1,0 +1,47 @@
+# The gun shop page of every gun of 0.4.0, buying one, the Customize menu and the ammo shelves.
+scene SampleScene
+birds off
+day 0.5
+money 20000
+shop 13
+pic 01_shop_akmn
+customize
+pic 02_customize_akmn
+key Down
+key Right
+wait 0.3
+pic 03_customize_akmn_next
+close
+shop 21
+pic 04_shop_ar15
+shop 16
+pic 05_shop_deagle
+shop 8
+pic 06_shop_glock
+shop 24
+pic 07_shop_m1911
+shop 10
+pic 08_shop_r870
+shop 12
+pic 09_shop_saiga
+buy 8 3
+wait 0.5
+pic 10_bought_glock
+close
+expect owns:8 == true
+expect money < 20000
+give 13 1
+at "Rifle rounds" 1.9
+lookat -0.2982 14.95 -75.4474
+pic 11_rifle_shelf
+key E
+wait 0.3
+expect pouch:4 > 0
+pic 12_rifle_bought
+at "Pistol rounds" 1.9
+lookat 0.4055 14.95 -75.2187
+key E
+wait 0.3
+expect pouch:5 > 0
+pic 13_pistol_bought
+pic 14_board around "Shell Board" 0 5 6

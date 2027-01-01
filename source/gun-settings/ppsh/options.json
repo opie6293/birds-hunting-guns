@@ -1,0 +1,35 @@
+{
+ "gun": "ppsh",
+ "file": "ppsh.gun",
+ "credit": "\"PPSh-41 game-ready\" (https://sketchfab.com/3d-models/ppsh-41-game-ready-2decee2473174fd0a8a9380769431924) by GDev67 (https://sketchfab.com/3dmodellerG), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: one of the two guns in the file, split into parts, straightened, scaled to real size, smaller pictures.",
+ "always": ["Body", "Bolt", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Army wood",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "dark",
+   "name": "Dark wood",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "*",
+     "tint": [0.6, 0.56, 0.54]
+    }
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "drum",
+   "name": "71 round drum",
+   "parts": ["Magazine"],
+   "isDefault": true
+  }
+ ]
+}

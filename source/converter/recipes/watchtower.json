@@ -1,0 +1,879 @@
+{
+ "id": "watchtower",
+ "kind": "prop",
+ "title": "Watchtower",
+ "credit": "\"Low Poly Watchtower\" by Vladislav (https://sketchfab.com/3d-models/low-poly-watchtower-3f7bf371719d4404bd691173df51b5b0), -1.5788",
+ "notes": "Platform in the middle of x and z, its top at y 4.56. Changed: the two flights of stairs beside the tower are gone (the game can only climb ladders), the front board ends where they began; roof lifted by 1.07 m for a standing hunter and its posts made longer; railing higher and now on all four sides, with a gap at the back for a new ladder; shine taken out.",
+ "muzzle": "+z",
+ "up": "+y",
+ "height": 7.2585,
+ "origin": [
+  -0.2706,
+  -3.6292,
+  -0.0538
+ ],
+ "drop": [
+  {
+   "islands": [
+    16,
+    19,
+    20,
+    23,
+    25,
+    26,
+    27,
+    "29-31",
+    33,
+    34,
+    35,
+    36,
+    "37-48",
+    50,
+    51,
+    67,
+    76,
+    77,
+    78,
+    80,
+    81,
+    82,
+    83,
+    84
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Roof",
+   "islands": [
+    49,
+    52,
+    53,
+    57,
+    61,
+    66,
+    70,
+    71,
+    72
+   ],
+   "shift": [
+    0,
+    1.07,
+    0
+   ]
+  },
+  {
+   "name": "RoofPostHigh",
+   "islands": [
+    89,
+    90
+   ],
+   "pivot": [
+    0,
+    4.3133,
+    0
+   ],
+   "scale": [
+    1,
+    1.4399,
+    1
+   ]
+  },
+  {
+   "name": "RoofPostLow",
+   "islands": [
+    94,
+    95
+   ],
+   "pivot": [
+    0,
+    4.3268,
+    0
+   ],
+   "scale": [
+    1,
+    1.5772,
+    1
+   ]
+  },
+  {
+   "name": "FrontBoard",
+   "islands": [
+    12
+   ],
+   "pivot": [
+    -1.5994,
+    4.5571,
+    0
+   ],
+   "scale": [
+    0.7755,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "RailRightLow",
+   "islands": [
+    74
+   ],
+   "pivot": [
+    0,
+    4.5571,
+    -0.0993
+   ],
+   "shift": [
+    2.8716,
+    0.25,
+    0
+   ],
+   "copy": true,
+   "scale": [
+    1,
+    1,
+    1.6752
+   ]
+  },
+  {
+   "name": "RailRightTop",
+   "islands": [
+    75
+   ],
+   "pivot": [
+    0,
+    4.5571,
+    -0.0993
+   ],
+   "shift": [
+    2.8716,
+    0.42,
+    0
+   ],
+   "copy": true,
+   "scale": [
+    1,
+    1,
+    1.6752
+   ]
+  },
+  {
+   "name": "RailLeftLow",
+   "islands": [
+    74
+   ],
+   "pivot": [
+    0,
+    4.5571,
+    -0.0993
+   ],
+   "shift": [
+    0,
+    0.25,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1.6752
+   ]
+  },
+  {
+   "name": "RailLeftTop",
+   "islands": [
+    75
+   ],
+   "pivot": [
+    0,
+    4.5571,
+    -0.0993
+   ],
+   "shift": [
+    0,
+    0.42,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1.6752
+   ]
+  },
+  {
+   "name": "RailFrontLow",
+   "islands": [
+    68
+   ],
+   "pivot": [
+    -1.5509,
+    4.5571,
+    0
+   ],
+   "shift": [
+    0,
+    0.25,
+    0
+   ],
+   "scale": [
+    1.631,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "RailFrontTop",
+   "islands": [
+    69
+   ],
+   "pivot": [
+    -1.5509,
+    4.5571,
+    0
+   ],
+   "shift": [
+    0,
+    0.42,
+    0
+   ],
+   "scale": [
+    1.631,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "RailBack2Low",
+   "islands": [
+    62
+   ],
+   "pivot": [
+    1.9206,
+    4.5571,
+    0
+   ],
+   "shift": [
+    0,
+    0.25,
+    0
+   ],
+   "copy": true,
+   "scale": [
+    0.4698,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "RailBack2Top",
+   "islands": [
+    63
+   ],
+   "pivot": [
+    1.88,
+    4.5571,
+    0
+   ],
+   "shift": [
+    0,
+    0.42,
+    0
+   ],
+   "copy": true,
+   "scale": [
+    0.4403,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "RailBack1Low",
+   "islands": [
+    62
+   ],
+   "pivot": [
+    -2.6867,
+    4.5571,
+    0
+   ],
+   "shift": [
+    0,
+    0.25,
+    0
+   ],
+   "scale": [
+    0.579,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "RailBack1Top",
+   "islands": [
+    63
+   ],
+   "pivot": [
+    -2.3812,
+    4.5571,
+    0
+   ],
+   "shift": [
+    0,
+    0.42,
+    0
+   ],
+   "scale": [
+    0.5426,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "PostsRight",
+   "islands": [
+    92,
+    93
+   ],
+   "copy": true,
+   "shift": [
+    2.8716,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  },
+  {
+   "name": "PostsCorner",
+   "islands": [
+    88
+   ],
+   "copy": true,
+   "shift": [
+    2.0854,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  },
+  {
+   "name": "PostsCorner2",
+   "islands": [
+    88
+   ],
+   "copy": true,
+   "shift": [
+    -0.8522,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  },
+  {
+   "name": "PostGap",
+   "islands": [
+    85
+   ],
+   "shift": [
+    -0.147,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  },
+  {
+   "name": "PostGap2",
+   "islands": [
+    88
+   ],
+   "shift": [
+    0.0816,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  },
+  {
+   "name": "PostFront",
+   "islands": [
+    79
+   ],
+   "shift": [
+    -0.7917,
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  },
+  {
+   "name": "Posts",
+   "islands": [
+    86,
+    87,
+    91,
+    92,
+    93
+   ],
+   "pivot": [
+    0,
+    4.4648,
+    0
+   ],
+   "scale": [
+    1,
+    1.5,
+    1
+   ]
+  }
+ ],
+ "add": [
+  {
+   "part": "Ladder",
+   "box": [
+    0.1,
+    5.9071,
+    0.1
+   ],
+   "at": [
+    -0.215,
+    2.6036,
+    -1.781
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.26,
+     0.431
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.1,
+    5.9071,
+    0.1
+   ],
+   "at": [
+    0.405,
+    2.6036,
+    -1.781
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.26,
+     0.431
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.78,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.105,
+    0.3,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    1.5
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.74,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.08,
+    0.625,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    -2.0
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.8,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.095,
+    0.95,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    0.6
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.78,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.105,
+    1.275,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    -0.8
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.74,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.08,
+    1.6,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    1.5
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.8,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.095,
+    1.925,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    -2.0
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.78,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.105,
+    2.25,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    0.6
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.74,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.08,
+    2.575,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    -0.8
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.8,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.095,
+    2.9,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    1.5
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.78,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.105,
+    3.225,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    -2.0
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.74,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.08,
+    3.55,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    0.6
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.8,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.095,
+    3.875,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    -0.8
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  },
+  {
+   "part": "Ladder",
+   "box": [
+    0.78,
+    0.1,
+    0.055
+   ],
+   "at": [
+    0.105,
+    4.2,
+    -1.851
+   ],
+   "turn": [
+    0,
+    0,
+    1.5
+   ],
+   "like": {
+    "material": "watchtowerWood",
+    "uv": [
+     0.916,
+     0.308
+    ],
+    "spread": 0.002
+   }
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "Atlas": {
+   "name": "watchtowerWood",
+   "smooth": 0.15,
+   "bright": 1.7
+  }
+ },
+ "maxTexture": 512,
+ "triangles": 20000,
+ "icon": {
+  "yaw": 35,
+  "pitch": 12
+ },
+ "expect": {
+  "height": 8.68
+ }
+}

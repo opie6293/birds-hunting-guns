@@ -1,0 +1,20 @@
+{
+ "id": "trophy",
+ "kind": "prop",
+ "title": "Trophy cup",
+ "credit": "\"A cool little cup just for fun :)\" by Synty Studios (https://sketchfab.com/3d-models/a-cool-little-cup-just-for-fun-afd10a0435184da58cb5f391c0499b14), -1.5788",
+ "notes": "350 mm high. The plate on the base looks towards +z.",
+ "muzzle": "+x",
+ "up": "+y",
+ "height": 0.35,
+ "origin": "ground",
+ "drop": [],
+ "parts": [],
+ "rest": "Body",
+ "materials": {},
+ "maxTexture": 256,
+ "triangles": 8000,
+ "expect": {
+  "height": 0.35
+ }
+}

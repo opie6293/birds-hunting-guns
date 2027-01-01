@@ -1,0 +1,422 @@
+{
+ "id": "m134",
+ "kind": "gun",
+ "title": "M134 minigun",
+ "credit": "\"Minigun M-134\" by Nik Vega (https://sketchfab.com/3d-models/minigun-m-134-2961cd5d09844921b045761108956470), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "801 mm. Changed: mirrored, so that the belt comes from the left (its one word painted over), belt shortened and led into an ammunition box made here, muzzles closed inside.",
+ "muzzle": "+z",
+ "up": "+y",
+ "mirror": "x",
+ "length": 0.801,
+ "bore": {
+  "islands": [
+   "35-40"
+  ]
+ },
+ "trigger": -0.33816,
+ "drop": [
+  {
+   "box": [
+    [
+     -0.3,
+     -0.5,
+     0
+    ],
+    [
+     -0.1,
+     -0.215,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Trigger",
+   "box": [
+    [
+     -0.00485,
+     0.1125,
+     -0.0025
+    ],
+    [
+     0.0045,
+     0.1385,
+     0.0056
+    ]
+   ],
+   "pivot": [
+    0,
+    0.138,
+    0.004
+   ]
+  },
+  {
+   "name": "Barrels",
+   "bone": "Minigun_M-134_Guns_01",
+   "pivot": [
+    0,
+    0.004,
+    0.43
+   ]
+  },
+  {
+   "name": "Magazine",
+   "box": [
+    [
+     -0.3,
+     -0.5,
+     0.05
+    ],
+    [
+     -0.118,
+     0,
+     0.16
+    ]
+   ],
+   "note": "belt and ammunition box"
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "m134Belt": {
+   "box": [
+    [
+     -0.3,
+     -0.5,
+     0.05
+    ],
+    [
+     -0.118,
+     0,
+     0.16
+    ]
+   ]
+  }
+ },
+ "add": [
+  {
+   "part": "Magazine",
+   "box": [
+    0.248,
+    0.15,
+    0.116
+   ],
+   "at": [
+    -0.15,
+    -0.257,
+    0.1115
+   ],
+   "bevel": 0.006,
+   "like": {
+    "of": "Minigun_Mtl",
+    "material": "m134Box",
+    "uv": [
+     0.34,
+     0.8
+    ],
+    "spread": 0.4
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.256,
+    0.024,
+    0.124
+   ],
+   "at": [
+    -0.15,
+    -0.177,
+    0.1115
+   ],
+   "bevel": 0.004,
+   "like": {
+    "of": "Minigun_Mtl",
+    "material": "m134Box",
+    "uv": [
+     0.34,
+     0.8
+    ],
+    "spread": 0.4
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.2,
+    0.01,
+    0.122
+   ],
+   "at": [
+    -0.15,
+    -0.222,
+    0.1115
+   ],
+   "bevel": 0.0035,
+   "like": {
+    "of": "Minigun_Mtl",
+    "material": "m134Box",
+    "uv": [
+     0.34,
+     0.8
+    ],
+    "spread": 0.4
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.2,
+    0.01,
+    0.122
+   ],
+   "at": [
+    -0.15,
+    -0.3,
+    0.1115
+   ],
+   "bevel": 0.0035,
+   "like": {
+    "of": "Minigun_Mtl",
+    "material": "m134Box",
+    "uv": [
+     0.34,
+     0.8
+    ],
+    "spread": 0.4
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.254,
+    0.01,
+    0.08
+   ],
+   "at": [
+    -0.15,
+    -0.3,
+    0.1115
+   ],
+   "bevel": 0.0035,
+   "like": {
+    "of": "Minigun_Mtl",
+    "material": "m134Box",
+    "uv": [
+     0.34,
+     0.8
+    ],
+    "spread": 0.4
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.07,
+    0.006,
+    0.014
+   ],
+   "at": [
+    -0.225,
+    -0.152,
+    0.1115
+   ],
+   "bevel": 0.002,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.006,
+    0.014,
+    0.014
+   ],
+   "at": [
+    -0.19,
+    -0.16,
+    0.1115
+   ],
+   "bevel": 0.002,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.006,
+    0.014,
+    0.014
+   ],
+   "at": [
+    -0.26,
+    -0.16,
+    0.1115
+   ],
+   "bevel": 0.002,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.004,
+    0.04,
+    0.026
+   ],
+   "at": [
+    -0.2785,
+    -0.19,
+    0.1115
+   ],
+   "bevel": 0.0015,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.006,
+    0.007,
+    0.03
+   ],
+   "at": [
+    -0.281,
+    -0.204,
+    0.1115
+   ],
+   "bevel": 0.002,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.046,
+    0.115,
+    0.005
+   ],
+   "at": [
+    -0.07,
+    -0.117,
+    0.0585
+   ],
+   "bevel": 0.0015,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  },
+  {
+   "part": "Magazine",
+   "box": [
+    0.046,
+    0.115,
+    0.005
+   ],
+   "at": [
+    -0.07,
+    -0.117,
+    0.1645
+   ],
+   "bevel": 0.0015,
+   "like": {
+    "material": "m134Steel",
+    "uv": [
+     0.733,
+     0.578
+    ],
+    "spread": 0.12
+   }
+  }
+ ],
+ "materials": {
+  "m134Belt": {
+   "paint": [
+    {
+     "box": [
+      0.914,
+      0.667,
+      0.978,
+      0.71
+     ]
+    }
+   ]
+  },
+  "Minigun_Mtl": {
+   "name": "m134Steel",
+   "finishes": {
+    "m134Olive": {
+     "colour": [
+      0.245,
+      0.26,
+      0.17
+     ],
+     "level": 0.035,
+     "detail": 0.5,
+     "metal": 0,
+     "smooth": 0.42
+    }
+   },
+   "paint": [
+    {
+     "box": [
+      0.914,
+      0.667,
+      0.978,
+      0.71
+     ]
+    }
+   ]
+  },
+  "m134Box": {
+   "colour": [
+    0.62,
+    0.66,
+    0.4
+   ],
+   "bright": 1.25,
+   "metal": 0,
+   "smooth": 0.35,
+   "size": 1024
+  }
+ },
+ "expect": {
+  "length": 0.801
+ }
+}

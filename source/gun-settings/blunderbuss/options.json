@@ -1,0 +1,36 @@
+{
+ "gun": "blunderbuss",
+ "file": "blunderbuss.gun",
+ "credit": "\"Blunderbuss\" by Dak Attack (https://sketchfab.com/3d-models/blunderbuss-dabef1eda0e845efbbe3216cc07376f9), CC BY 4.0, changed",
+ "always": ["Body", "Hammer", "Frizzen", "Ramrod", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Ship's brass",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "dark",
+   "name": "Found in a wreck",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "blunderbussMetal",
+     "tint": [0.62, 0.7, 0.62]
+    },
+    {
+     "material": "blunderbussFittings",
+     "tint": [0.62, 0.7, 0.62]
+    },
+    {
+     "material": "blunderbussWood",
+     "tint": [0.7, 0.7, 0.68]
+    }
+   ],
+   "isDefault": false
+  }
+ ]
+}

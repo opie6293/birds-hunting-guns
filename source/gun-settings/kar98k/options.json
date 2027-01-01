@@ -1,0 +1,41 @@
+{
+ "gun": "kar98k",
+ "file": "kar98k.gun",
+ "credit": "\"Kar98k Free Model\" by Danya (https://sketchfab.com/3d-models/kar98k-free-model-e88c90c8e203401fa28e8f4ef03e657f), CC BY 4.0, changed",
+ "always": ["Body", "Bolt", "Bolt_sleeve", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Walnut",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "dark",
+   "name": "Dark oiled wood",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "kar98kStock",
+     "tint": [0.6, 0.55, 0.52]
+    }
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "blond",
+   "name": "Blond wood",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "kar98kStock",
+     "tint": [1.45, 1.35, 1.15]
+    }
+   ],
+   "isDefault": false
+  }
+ ]
+}

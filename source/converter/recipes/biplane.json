@@ -1,0 +1,46 @@
+{
+ "id": "biplane",
+ "kind": "prop",
+ "title": "Biplane",
+ "credit": "\"Low poly simple biplane\" by Art_bor (https://sketchfab.com/3d-models/low-poly-simple-biplane-758a7563ab1c40e5bdcb0eb5abea53e0), -1.5788",
+ "notes": "Wings 8.5 m across. Nose towards +z. It hangs tilted in the file: muzzle and up are measured from its wings and its propeller. Changed: straightened, less shine.",
+ "muzzle": [
+  0,
+  0.0652,
+  -0.9979
+ ],
+ "up": [
+  -0.3352,
+  0.9401,
+  0.0614
+ ],
+ "width": 8.5,
+ "origin": "middle",
+ "drop": [],
+ "parts": [
+  {
+   "name": "Propeller",
+   "pieces": [
+    33,
+    37
+   ],
+   "pivot": "middle",
+   "note": "spins about z"
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "material_0": {
+   "name": "biplanePaint",
+   "metal": 0,
+   "smooth": 0.25,
+   "pad": true,
+   "enlarge": 4
+  }
+ },
+ "maxTexture": 512,
+ "triangles": 20000,
+ "expect": {
+  "width": 8.5
+ }
+}

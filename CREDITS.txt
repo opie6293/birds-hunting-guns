@@ -1,16 +1,41 @@
 All models are licensed Creative Commons Attribution (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Keep these credits if you share the mod.
 They were changed for the game: split into parts, scaled, simplified, repainted and combined with new parts.
 
-akmn.glb             "AKMN" by suspensy                                  https://sketchfab.com/3d-models/akmn-8a32337fe2eb4d528f82021d44e13bc8
-akmn_zenitco.glb     "AKMN ZENITCO" by suspensy                          https://sketchfab.com/3d-models/akmn-zenitco-da587952abc9430fb2a2ae731c28daac
-ar15_base_iva.glb    "AR-15 (game ready)" by IVA                         https://sketchfab.com/3d-models/ar-15-game-ready-4620d29f61ab4723844d6162d29c9f4c
-ar15_parts_iva.glb   "AR-15" by IVA                                      https://sketchfab.com/3d-models/ar-15-8f566f036a87474b804c493397d0e3f3
-ar15_parts_wafla.glb "AR-15" by wafla                                    https://sketchfab.com/3d-models/ar-15-33e225811b404192b89dcd4096603fbe
-glock.glb            "G17 9mm Pistol" by 3dvachevsky                     https://sketchfab.com/3d-models/g17-9mm-pistol-b4136758508c486cadcd96c74d7882b8
-deagle.glb           "Desert Eagle" by Minte Elseviers                   https://sketchfab.com/3d-models/desert-eagle-334462df58b942759122567fa0b81113
-m1911.glb            "Colt M1911A1" by Edouard Hamon (@edou_hlb)         https://sketchfab.com/3d-models/colt-m1911a1-cca5663136694ff9ac24e6f8f01911e7
-r870.glb             "Remington 870 Tactical Shotgun" by Johan Pindeville https://sketchfab.com/3d-models/remington-870-tactical-shotgun-7c8a8f89d3464573bea6bf06082677a1
-saiga.glb            "KOMRAD 12 SAIGA 12" by Danya (@dsamuta)            https://sketchfab.com/3d-models/komrad-12-saiga-12-2bd3f94f5ba34188a7dfb02fe45445c1
+akmn.glb             "AKMN" by suspensy                                                      https://sketchfab.com/3d-models/akmn-8a32337fe2eb4d528f82021d44e13bc8
+akmn_zenitco.glb     "AKMN ZENITCO" by suspensy                                              https://sketchfab.com/3d-models/akmn-zenitco-da587952abc9430fb2a2ae731c28daac
+ar15_base_iva.glb    "AR-15 (game ready)" by IVA                                             https://sketchfab.com/3d-models/ar-15-game-ready-4620d29f61ab4723844d6162d29c9f4c
+ar15_parts_iva.glb   "AR-15" by IVA                                                          https://sketchfab.com/3d-models/ar-15-8f566f036a87474b804c493397d0e3f3
+ar15_parts_wafla.glb "AR-15" by wafla                                                        https://sketchfab.com/3d-models/ar-15-33e225811b404192b89dcd4096603fbe
+glock.glb            "G17 9mm Pistol" by 3dvachevsky                                         https://sketchfab.com/3d-models/g17-9mm-pistol-b4136758508c486cadcd96c74d7882b8
+deagle.glb           "Desert Eagle" by Minte Elseviers                                       https://sketchfab.com/3d-models/desert-eagle-334462df58b942759122567fa0b81113
+m1911.glb            "Colt M1911A1" by Edouard Hamon (@edou_hlb)                             https://sketchfab.com/3d-models/colt-m1911a1-cca5663136694ff9ac24e6f8f01911e7
+r870.glb             "Remington 870 Tactical Shotgun" by Johan Pindeville                    https://sketchfab.com/3d-models/remington-870-tactical-shotgun-7c8a8f89d3464573bea6bf06082677a1
+saiga.glb            "KOMRAD 12 SAIGA 12" by Danya (@dsamuta)                                https://sketchfab.com/3d-models/komrad-12-saiga-12-2bd3f94f5ba34188a7dfb02fe45445c1
+m67.glb              "M67 Grenade" by budedalah                                              https://sketchfab.com/3d-models/m67-grenade-4b284e1dd8c142a094ef813de9af3b65
+m24.glb              "Hand grenade M-24" by Artem Goyko                                      https://sketchfab.com/3d-models/hand-grenade-m-24-2c9aacf2471240118a92d2402675c3ab
+m18.glb              "M18 Smoke Grenade" by Vanillatography                                  https://sketchfab.com/3d-models/m18-smoke-grenade-46343925ad0e47cf927e66da7953c372
+rpg7.glb             "RPG-7" by Tactical_Beard                                               https://sketchfab.com/3d-models/rpg-7-01c0fa7bb9e0439cac27264b3119a3fd
+bazooka.glb          "WW2 US Bazooka" by Tactical_Beard                                      https://sketchfab.com/3d-models/ww2-us-bazooka-6b1d0c8c2f78483d8b398b8d923a8928
+m79.glb              "M79 Grenade Launcher" by denis1.eremin                                 https://sketchfab.com/3d-models/m79-grenade-launcher-f1309916894a45e3ae6eb24f17f728d4
+henry.glb            "Henry Lever-Action Rifle" by Zverev Kirill                             https://sketchfab.com/3d-models/henry-lever-action-rifle-98000c9642354a65b3203f76403128db
+python.glb           "357 Python Revolver (Rigged/Game Ready)" by Erai (@InfuriatingScholar) https://sketchfab.com/3d-models/357-python-revolver-riggedgame-ready-3b81c991e9c84236a5c03895f9ca0aa3
+ppsh.glb             "PPSh-41 game-ready" by GDev67                                          https://sketchfab.com/3d-models/ppsh-41-game-ready-2decee2473174fd0a8a9380769431924
+kar98k.glb           "Kar98k Free Model" by Danya (@dsamuta)                                 https://sketchfab.com/3d-models/kar98k-free-model-e88c90c8e203401fa28e8f4ef03e657f
+barrett.glb          "Barrett M82 .50 BMG sniper rifle." by Aid                              https://sketchfab.com/3d-models/barrett-m82-50-bmg-sniper-rifle-69d12bfd535248838e245afb66f94836
+m134.glb             "Minigun M-134" by Nik Vega                                             https://sketchfab.com/3d-models/minigun-m-134-2961cd5d09844921b045761108956470
+crossbow.glb         "Crossbow" by Charlie Tinley                                            https://sketchfab.com/3d-models/crossbow-34cba117b05e4fed992f5700de9bb627
+sawedoff.glb         "Sawed-off (Low Poly)" by Berk Gedik                                    https://sketchfab.com/3d-models/sawed-off-low-poly-05c564f20178457783189dfe8bed6801
+blunderbuss.glb      "Blunderbuss" by Dak Attack                                             https://sketchfab.com/3d-models/blunderbuss-dabef1eda0e845efbbe3216cc07376f9
+watchtower.glb       "Low Poly Watchtower" by Vladislav                                      https://sketchfab.com/3d-models/low-poly-watchtower-3f7bf371719d4404bd691173df51b5b0
+dynamite_crate.glb   "western wooden dynamite crate" by RomanBotham                          https://sketchfab.com/3d-models/western-wooden-dynamite-crate-e5a422ff478e486f898fe951230844b6
+cowboy_hat.glb       "low poly Cowboy Hat" by Vampero                                        https://sketchfab.com/3d-models/low-poly-cowboy-hat-4d121e5491234da6b2f7b343f5df62e5
+balloon.glb          "Low poly hot air balloon" by stormsurgestudio                          https://sketchfab.com/3d-models/low-poly-hot-air-balloon-3eff436e33ce4db3a54d4d8edc43528b
+ufo.glb              "Low-Poly Sci-Fi UFO FREE DOWNLOAD" by DOM (@dominikfonta)              https://sketchfab.com/3d-models/low-poly-sci-fi-ufo-free-download-9366d2350c45443cadf4e1593b0f8aa4
+seagull.glb          "Low-Poly Seagull Animated" by Jamie McFarlane                          https://sketchfab.com/3d-models/low-poly-seagull-animated-bff3cd3d48e249e8b5afa7416c6c39f8
+parrot.glb           "Low poly flying parrot (4 pieces)" by Anna Vidal (Milaein)             https://sketchfab.com/3d-models/low-poly-flying-parrot-4-pieces-0710cf4db7ac467eaaec2564d9b76abd
+gnome.glb            "Garden Gnome" by SleepyPineapple                                       https://sketchfab.com/3d-models/garden-gnome-a6cecca0308e43878a034c5f45b098a9
+biplane.glb          "Low poly simple biplane" by Artbor                                     https://sketchfab.com/3d-models/low-poly-simple-biplane-758a7563ab1c40e5bdcb0eb5abea53e0
+trophy.glb           "A cool little cup just for fun :)" by Synty Studios                    https://sketchfab.com/3d-models/a-cool-little-cup-just-for-fun-afd10a0435184da58cb5f391c0499b14
 
 The Saiga's walnut stock and the AK's finishes and woods are made from "AKMN"; the AR-15's finishes are repaints of the three AR-15 models.
 The other extra parts, the pictures of the rounds and the sounds were made for this mod.

@@ -105,7 +105,7 @@ try {
         }
         $ours = Test-Path -LiteralPath (Join-Path $mod $marker)
         Remove-Item -LiteralPath $mod -Recurse -Force
-        if (Test-Path -LiteralPath $config) { Remove-Item -LiteralPath $config -Force }
+        foreach ($f in $config, ($config -replace '\.cfg$', '.gnomes.txt')) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force } }
         $others = @(foreach ($d in $plugins, (Join-Path $loader 'patchers')) { if (Test-Path -LiteralPath $d) { Get-ChildItem -LiteralPath $d -Force } })
         if ($ours -and $others.Count -eq 0) {
             Remove-Item -LiteralPath $loader -Recurse -Force
@@ -161,7 +161,8 @@ try {
     Write-Host ''
     Write-Line 'Start Birds Hunting from Steam like always.'
     Write-Line 'The first start takes a little longer. The new guns are in the gun shop,'
-    Write-Line 'rifle and pistol rounds are next to the shells at every ammo board.'
+    Write-Line 'their rounds are next to the shells at every ammo board. Rockets and'
+    Write-Line 'grenades are at the stall with the dynamite crate: hold F to throw.'
     Write-Host ''
     Write-Line 'You can delete the downloaded zip and this folder now.'
     Stop-Here 0

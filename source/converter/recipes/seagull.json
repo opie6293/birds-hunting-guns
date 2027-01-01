@@ -1,0 +1,84 @@
+{
+ "id": "seagull",
+ "kind": "prop",
+ "title": "Seagull",
+ "credit": "\"Low-Poly Seagull Animated\" by Jamie McFarlane (https://sketchfab.com/3d-models/low-poly-seagull-animated-bff3cd3d48e249e8b5afa7416c6c39f8), -1.5788",
+ "notes": "Wings 1.7 m across. Beak towards +z. Taken at 0.4 s of its flight, where the wings lie flat: the game bends them from there, the animation itself is not used. Changed: cut into parts, wings a lighter gull grey, the body has an inner side because it is open under the wings, less shine.",
+ "muzzle": "+x",
+ "up": "+y",
+ "width": 1.7,
+ "origin": "middle",
+ "drop": [],
+ "pose": {
+  "animation": "Take 001",
+  "time": 0.4
+ },
+ "parts": [
+  {
+   "name": "WingLeft",
+   "islands": [
+    10
+   ],
+   "pivot": [
+    -0.126,
+    0.044,
+    0.0755
+   ]
+  },
+  {
+   "name": "WingRight",
+   "islands": [
+    9
+   ],
+   "pivot": [
+    0.126,
+    0.044,
+    0.0755
+   ]
+  },
+  {
+   "name": "Tail",
+   "islands": [
+    6,
+    7,
+    8,
+    11
+   ]
+  },
+  {
+   "name": "Legs",
+   "islands": [
+    1,
+    2,
+    14,
+    15
+   ]
+  },
+  {
+   "name": "Body",
+   "islands": [
+    5
+   ],
+   "twoSided": true
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "lambert3": {
+   "colour": [
+    0.6,
+    0.63,
+    0.67
+   ],
+   "smooth": 0.15
+  },
+  "*": {
+   "smooth": 0.15
+  }
+ },
+ "maxTexture": 256,
+ "triangles": 6000,
+ "expect": {
+  "width": 1.7
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "gun": "henry",
+ "file": "henry.gun",
+ "credit": "\"Henry Lever-Action Rifle\" by Zverev Kirill (https://sketchfab.com/3d-models/henry-lever-action-rifle-98000c9642354a65b3203f76403128db), CC BY 4.0, changed",
+ "always": ["Body", "Bolt", "Lever", "Hammer", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Blued steel and walnut",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "brass",
+   "name": "Brass receiver",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "henryReceiver",
+     "tint": [3.2, 2.65, 1.55]
+    }
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "dark",
+   "name": "Smoked walnut",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "henryWood",
+     "tint": [0.6, 0.55, 0.52]
+    }
+   ],
+   "isDefault": false
+  }
+ ]
+}

@@ -239,8 +239,9 @@ namespace HuntGuns
             {
                 // a copy is made of the gun as it is now: not with its magazine out
                 MagazineRig m = gun.GetComponent<MagazineRig>();
-                SemiAutoShotgun holder = m != null && !m.AtHome ? UnityEngine.Object.FindFirstObjectByType<SemiAutoShotgun>() : null;
-                if (holder != null) { holder.Interrupt(); m.Home(); }
+                ActionRig a = gun.GetComponent<ActionRig>();
+                SemiAutoShotgun holder = m != null && !m.AtHome || a != null && a.Busy ? UnityEngine.Object.FindFirstObjectByType<SemiAutoShotgun>() : null;
+                if (holder != null) { holder.Interrupt(); if (m != null) m.Home(); if (a != null) a.Tidy(); }
                 v.Ready();
             }
             catch (Exception e) { Plugin.Once("dressing " + v.Gun.Info.name, e); }

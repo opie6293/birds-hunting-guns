@@ -1,0 +1,77 @@
+{
+ "id": "m18",
+ "kind": "prop",
+ "title": "M18 smoke grenade",
+ "credit": "\"M18 Smoke Grenade\" by Vanillatography (https://sketchfab.com/3d-models/m18-smoke-grenade-46343925ad0e47cf927e66da7953c372), CC BY 4.0",
+ "notes": "146 mm high, 59 mm across. Changed: the word RED was painted over, because the smoke comes in any colour; lighter than in the file, where the green is nearly black in the game. The file holds three: kept is one that stands upright (piece 2), the others are dropped. The origin is the middle of the can's axis at half the height; the lever is on the -x side, where the palm is, and M18 SMOKE looks to +z.",
+ "muzzle": "-x",
+ "up": "+y",
+ "height": {
+  "pieces": [
+   2
+  ],
+  "metres": 0.146
+ },
+ "origin": {
+  "islands": [
+   17
+  ]
+ },
+ "drop": [
+  {
+   "pieces": [
+    0,
+    1
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Pin",
+   "islands": [
+    16,
+    20,
+    22
+   ],
+   "pivot": "middle"
+  },
+  {
+   "name": "Lever",
+   "islands": [
+    18,
+    21
+   ],
+   "pivot": {
+    "islands": [
+     23
+    ]
+   }
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "*": {
+   "name": "m18Can",
+   "bright": 2.1,
+   "paint": [
+    {
+     "box": [
+      0.11,
+      0.203,
+      0.3,
+      0.28
+     ]
+    }
+   ]
+  }
+ },
+ "maxTexture": 1024,
+ "maskTexture": 512,
+ "icon": {
+  "yaw": 25,
+  "pitch": 12
+ },
+ "expect": {
+  "height": 0.146
+ }
+}

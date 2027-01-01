@@ -1,0 +1,12 @@
+{
+ "gun": "rpg7",
+ "file": "rpg7.gun",
+ "credit": "\"RPG-7\" by Tactical_Gamer (https://sketchfab.com/3d-models/rpg-7-01c0fa7bb9e0439cac27264b3119a3fd), CC BY 4.0",
+ "always": [],
+ "options": [
+  {
+   "slot": "Launcher", "id": "rpg7", "name": "RPG-7", "isDefault": true,
+   "parts": ["Body", "Trigger", "Rocket", "Rocket_motor"]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "gun": "m134",
+ "file": "m134.gun",
+ "credit": "\"Minigun M-134\" by Nik Vega (https://sketchfab.com/3d-models/minigun-m-134-2961cd5d09844921b045761108956470), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: mirrored, so that the belt comes from the left (its one word painted over), belt shortened and led into an ammunition box made here, muzzles closed inside, split into parts, scaled to real size, smaller pictures.",
+ "always": ["Body", "Barrels", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Steel",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "olive",
+   "name": "Olive green",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "m134Steel",
+     "color": "m134Olive",
+     "mask": "m134Olive"
+    }
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Magazine",
+   "id": "box",
+   "name": "200 round box",
+   "parts": ["Magazine"],
+   "isDefault": true
+  }
+ ]
+}

@@ -40,11 +40,14 @@ namespace HuntGuns
             return m != null && m.name != null && m.name.IndexOf("suppressor", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
+        // a crossbow makes no flash and no light either
+        static bool Hushed { get { return firing != null && (Quiet(firing) || firing.Gun.Info.silent && !NetSession.IsMultiplayer); } }
+
         public static void BeforeFire(SemiAutoShotgun __instance) { firing = Cards.Of(__instance.EquippedSlot); }
 
         public static void AfterFire(SemiAutoShotgun __instance)
         {
-            if (firing != null && Quiet(firing))
+            if (Hushed)
             {
                 Light l = muzzleLight != null ? muzzleLight.GetValue(__instance) as Light : null;
                 if (l != null) l.enabled = false;
@@ -52,10 +55,11 @@ namespace HuntGuns
             firing = null;
         }
 
-        public static void BeforeKick(ref float strength) { strength *= Kick; }
+        // the gun's own jump: a big gun may hit the shoulder hard without coming through the eye
+        public static void BeforeKick(ref float strength) { strength *= firing != null && firing.Gun.Info.kickBack > 0f && !NetSession.IsMultiplayer ? firing.Gun.Info.kickBack : Kick; }
         public static void BeforeRecoil(ref float pitchKick, ref float yawKick) { float k = Kick; pitchKick *= k; yawKick *= k; }
         public static void BeforeJolt(ref float strength) { strength *= Kick; }
-        public static bool BeforeFlash() { return firing == null || !Quiet(firing); }
+        public static bool BeforeFlash() { return !Hushed; }
 
         // a 1911's trigger slides straight back
         public static void AfterTrigger(GunRig __instance, float pull)

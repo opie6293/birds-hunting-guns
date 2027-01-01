@@ -1,0 +1,533 @@
+{
+ "id": "sawedoff",
+ "kind": "gun",
+ "title": "Sawed-off double barrel",
+ "credit": "\"Sawed-off (Low Poly)\" by Berk Gedik (https://sketchfab.com/3d-models/sawed-off-low-poly-05c564f20178457783189dfe8bed6801), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "Changed: scaled to 0.5 m, split into parts, the two cartridges left out (the game puts its own in), breech face, barrel lug and a small bead added, barrels recoloured from brass to dark steel, frame and wood darker.",
+ "muzzle": "+z",
+ "up": "+y",
+ "length": 0.5,
+ "bore": {
+  "islands": [
+   9,
+   10
+  ]
+ },
+ "trigger": {
+  "islands": [
+   18
+  ]
+ },
+ "drop": [
+  {
+   "islands": [
+    21,
+    22
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Barrel",
+   "islands": [
+    0,
+    1,
+    11,
+    23
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Forend",
+   "islands": [
+    3
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Lever",
+   "islands": [
+    12,
+    20
+   ],
+   "pivot": [
+    0,
+    0.0135,
+    0.045
+   ]
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    18
+   ],
+   "pivot": [
+    0,
+    -0.036,
+    -0.006
+   ]
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "sawedoffBarrel": {
+   "islands": [
+    0,
+    1,
+    11,
+    23
+   ]
+  },
+  "sawedoffWood": {
+   "islands": [
+    2,
+    3
+   ]
+  },
+  "sawedoffFrame": {
+   "islands": [
+    "4-10",
+    "12-20"
+   ]
+  }
+ },
+ "materials": {
+  "sawedoffBarrel": {
+   "colour": [
+    0.4,
+    0.44,
+    0.6
+   ],
+   "bright": 1.0
+  },
+  "sawedoffWood": {
+   "bright": 0.8
+  },
+  "sawedoffFrame": {
+   "colour": [
+    0.85,
+    0.88,
+    1.0
+   ],
+   "bright": 0.36,
+   "smoothScale": 0.8
+  }
+ },
+ "add": [
+  {
+   "part": "Body",
+   "lathe": [
+    [
+     0.0478,
+     0.01415
+    ],
+    [
+     0.0482,
+     0.0147
+    ],
+    [
+     0.0496,
+     0.0147
+    ],
+    [
+     0.0497,
+     0.014
+    ]
+   ],
+   "sides": 24,
+   "at": [
+    [
+     -0.0164,
+     0.004,
+     0
+    ],
+    [
+     0.0164,
+     0.004,
+     0
+    ]
+   ],
+   "colour": [
+    0.33,
+    0.28,
+    0.17
+   ],
+   "metal": 1,
+   "smooth": 0.5
+  },
+  {
+   "part": "Body",
+   "box": [
+    0.007,
+    0.0261,
+    0.0035
+   ],
+   "at": [
+    0.0,
+    0.00205,
+    0.04775
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Body",
+   "box": [
+    0.041,
+    0.015,
+    0.0035
+   ],
+   "at": [
+    0.0,
+    -0.0035,
+    0.04775
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Body",
+   "lathe": [
+    [
+     0.0497,
+     0.0142
+    ],
+    [
+     0.0497,
+     0
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    [
+     -0.0164,
+     0.004,
+     0
+    ],
+    [
+     0.0164,
+     0.004,
+     0
+    ]
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.5
+  },
+  {
+   "part": "Body",
+   "lathe": [
+    [
+     0.0499,
+     0.0013
+    ],
+    [
+     0.0499,
+     0
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    [
+     -0.0164,
+     0.004,
+     0
+    ],
+    [
+     0.0164,
+     0.004,
+     0
+    ]
+   ],
+   "colour": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "metal": 0,
+   "smooth": 0.2
+  },
+  {
+   "part": "Body",
+   "box": [
+    0.041,
+    0.0173,
+    0.073
+   ],
+   "at": [
+    0.0,
+    -0.01935,
+    0.085
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Body",
+   "box": [
+    0.023,
+    0.007,
+    0.067
+   ],
+   "at": [
+    0.0,
+    -0.0315,
+    0.085
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Body",
+   "box": [
+    0.011,
+    0.0035,
+    0.046
+   ],
+   "at": [
+    0.0,
+    -0.01225,
+    0.081
+   ],
+   "colour": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "metal": 0,
+   "smooth": 0.1
+  },
+  {
+   "part": "Barrel",
+   "box": [
+    0.009,
+    0.0125,
+    0.024
+   ],
+   "at": [
+    0.0,
+    -0.01575,
+    0.074
+   ],
+   "colour": [
+    0.17,
+    0.175,
+    0.19
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Barrel",
+   "box": [
+    0.009,
+    0.0106,
+    0.002
+   ],
+   "at": [
+    0.0,
+    0.0093,
+    0.0515
+   ],
+   "colour": [
+    0.17,
+    0.175,
+    0.19
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Barrel",
+   "box": [
+    0.006,
+    0.01,
+    0.0025
+   ],
+   "at": [
+    0.0,
+    -0.001,
+    0.05125
+   ],
+   "colour": [
+    0.17,
+    0.175,
+    0.19
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Barrel",
+   "box": [
+    0.011,
+    0.0168,
+    0.002
+   ],
+   "at": [
+    0.0,
+    0.0064,
+    0.3225
+   ],
+   "colour": [
+    0.17,
+    0.175,
+    0.19
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Barrel",
+   "lathe": [
+    [
+     0.0493,
+     0.0098
+    ],
+    [
+     0.0493,
+     0.0144
+    ]
+   ],
+   "sides": 16,
+   "at": [
+    [
+     -0.0164,
+     0.004,
+     0
+    ],
+    [
+     0.0164,
+     0.004,
+     0
+    ]
+   ],
+   "colour": [
+    0.17,
+    0.175,
+    0.19
+   ],
+   "metal": 1,
+   "smooth": 0.5
+  },
+  {
+   "part": "Barrel",
+   "lathe": [
+    [
+     0.316,
+     0
+    ],
+    [
+     0.3164,
+     0.0011
+    ],
+    [
+     0.3172,
+     0.0016
+    ],
+    [
+     0.318,
+     0.0016
+    ],
+    [
+     0.3188,
+     0.0011
+    ],
+    [
+     0.3192,
+     0
+    ]
+   ],
+   "sides": 12,
+   "at": [
+    0,
+    0.0168,
+    0
+   ],
+   "colour": [
+    0.55,
+    0.42,
+    0.2
+   ],
+   "metal": 1,
+   "smooth": 0.5
+  },
+  {
+   "part": "Forend",
+   "box": [
+    0.041,
+    0.0183,
+    0.002
+   ],
+   "at": [
+    0.0,
+    -0.01985,
+    0.1272
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  },
+  {
+   "part": "Forend",
+   "box": [
+    0.025,
+    0.0055,
+    0.002
+   ],
+   "at": [
+    0.0,
+    -0.03175,
+    0.1272
+   ],
+   "colour": [
+    0.27,
+    0.27,
+    0.28
+   ],
+   "metal": 1,
+   "smooth": 0.45
+  }
+ ],
+ "maxTexture": 2048,
+ "triangles": 35000,
+ "expect": {
+  "length": 0.5
+ }
+}

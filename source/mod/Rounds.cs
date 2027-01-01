@@ -7,13 +7,14 @@ using UnityEngine;
 
 namespace HuntGuns
 {
-    // Guns that take magazines throw brass cases and are described in rounds, not shotgun shells.
+    // Guns with cartridges throw brass cases and are described in rounds, not shotgun shells.
     static class Rounds
     {
         static readonly Dictionary<string, Mesh> cases = new Dictionary<string, Mesh>();
         static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
         static Material brass;
-        static MagazineRig described;            // the gun whose page is being drawn, when it takes magazines
+        static GunInfo described;                // our gun whose page is being drawn, when it does not take shells one by one
+        static int drawn, every = 1, thrown;     // rounds on that page: of two hundred only some are drawn
         static FieldInfo stageShells, stageFlying, stageShown, stageShellModel, shellBody, modelRig;
 
         public static void Install(Harmony h)
@@ -29,23 +30,45 @@ namespace HuntGuns
         }
 
         // the size of its brass, or null when it fires shotgun shells
-        static float[] Brass(GunRig rig) { return Brass(rig != null ? rig.GetComponent<MagazineRig>() : null); }
-        static float[] Brass(MagazineRig m) { return m != null && m.cartridge != null && m.cartridge.Length == 6 && brass != null ? m.cartridge : null; }
+        static float[] Brass(GunRig rig)
+        {
+            MagazineRig m = rig != null ? rig.GetComponent<MagazineRig>() : null;
+            if (m != null) return Brass(m.cartridge);
+            ActionRig a = rig != null ? rig.GetComponent<ActionRig>() : null;
+            return a != null && a.Info != null ? Brass(a.Info.cartridge) : null;
+        }
+        static float[] Brass(float[] c) { return c != null && c.Length == 6 && brass != null ? c : null; }
         static string Key(float[] c) { return c[0] + "/" + c[1] + "/" + c[2] + "/" + c[3] + "/" + c[4] + "/" + c[5]; }
 
         // brass made from the game's own gun material, so it is lit like everything else
         public static void UseMaterial(Material original)
         {
             if (brass != null || original == null) return;
-            brass = new Material(original);
-            brass.name = "HuntGuns Brass";
-            brass.SetTexture("_BaseMap", Dot(new Color(0.80f, 0.60f, 0.27f, 1f), false));
-            Texture2D mask = Dot(new Color(1f, 1f, 0f, 0.72f), true);
-            brass.SetTexture("_MetallicGlossMap", mask);
-            brass.SetTexture("_OcclusionMap", mask);
-            brass.SetTexture("_BumpMap", Dot(new Color(1f, 0.5f, 1f, 0.5f), true));
-            brass.SetColor("_BaseColor", Color.white);
-            brass.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            plain = original;
+            brass = Paint("brass", new Color(0.80f, 0.60f, 0.27f, 1f), 1f, 0.72f);
+        }
+
+        static Material plain;
+        static readonly Dictionary<string, Material> paints = new Dictionary<string, Material>();
+        public static Material BrassMaterial { get { return brass; } }
+
+        // one plain colour on that material; null before the guns are made
+        public static Material Paint(string name, Color colour, float metal, float smooth)
+        {
+            Material m;
+            if (paints.TryGetValue(name, out m) && m != null) return m;
+            if (plain == null) return brass;
+            m = new Material(plain);
+            m.name = "HuntGuns " + name;
+            m.SetTexture("_BaseMap", Dot(colour, false));
+            Texture2D mask = Dot(new Color(metal, 1f, 0f, smooth), true);
+            m.SetTexture("_MetallicGlossMap", mask);
+            m.SetTexture("_OcclusionMap", mask);
+            m.SetTexture("_BumpMap", Dot(new Color(1f, 0.5f, 1f, 0.5f), true));
+            m.SetColor("_BaseColor", Color.white);
+            GunModel.UseMaps(m);
+            m.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            return paints[name] = m;
         }
 
         static Texture2D Dot(Color c, bool linear)
@@ -113,18 +136,38 @@ namespace HuntGuns
         {
             GunRig rig = __instance.RigIn(__instance.EquippedSlot);
             if (Brass(rig) == null || __instance.ShellPrefab == null) return true;
-            __result = Eject(__instance, rig, delay);
+            GunVisual v = rig.GetComponent<GunVisual>();
+            int some = v != null && v.Gun != null ? v.Gun.Info.brassEvery : 0;
+            __result = some > 1 && ++thrown % some != 0 ? Nothing() : Eject(__instance, rig, delay);
             return false;
+        }
+
+        static IEnumerator Nothing() { yield break; }
+
+        // an empty case out of a revolver's cylinder
+        public static void Drop(SemiAutoShotgun gun, GunRig rig, Transform from, int i)
+        {
+            float[] size = Brass(rig);
+            if (size == null || gun.ShellPrefab == null || from == null) return;
+            float turn = i * Mathf.PI / 3f;
+            Rigidbody b = Made(gun, size, from.position - from.forward * 0.03f + (from.right * Mathf.Cos(turn) + from.up * Mathf.Sin(turn)) * 0.012f, from.rotation);
+            b.linearVelocity = -from.forward * UnityEngine.Random.Range(0.7f, 1.1f) + Vector3.down * 0.4f + UnityEngine.Random.insideUnitSphere * 0.25f;
+            b.angularVelocity = UnityEngine.Random.insideUnitSphere * 14f;
+        }
+
+        static Rigidbody Made(SemiAutoShotgun gun, float[] size, Vector3 at, Quaternion turn)
+        {
+            Rigidbody b = UnityEngine.Object.Instantiate(gun.ShellPrefab, at, turn);
+            Dress(b.gameObject, size);
+            CapsuleCollider c = b.GetComponent<CapsuleCollider>();
+            if (c != null) { c.radius *= size[0] / 10.2f; c.height *= size[4] / 64f; c.center = Vector3.zero; }
+            return b;
         }
 
         static IEnumerator Eject(SemiAutoShotgun gun, GunRig rig, float delay)
         {
             if (delay > 0f) yield return new WaitForSeconds(delay);
-            Rigidbody b = UnityEngine.Object.Instantiate(gun.ShellPrefab, rig.ejectionPort.position, rig.ejectionPort.rotation);
-            float[] size = Brass(rig);
-            Dress(b.gameObject, size);
-            CapsuleCollider c = b.GetComponent<CapsuleCollider>();
-            if (c != null) { c.radius *= size[0] / 10.2f; c.height *= size[4] / 64f; c.center = Vector3.zero; }
+            Rigidbody b = Made(gun, Brass(rig), rig.ejectionPort.position, rig.ejectionPort.rotation);
             Transform eye = Camera.main != null ? Camera.main.transform : rig.transform;
             GunVisual v = rig.GetComponent<GunVisual>();
             Vector3 way = PackGun.V(v != null && v.Gun != null ? v.Gun.Info.brassThrow : null, new Vector3(3.1f, 1.6f, 0.4f));
@@ -149,20 +192,61 @@ namespace HuntGuns
             catch (Exception e) { Plugin.Once("shop shell", e); }
         }
 
-        public static void BeforeFacts(GunRig rig) { described = rig != null ? rig.GetComponent<MagazineRig>() : null; }
-        public static void AfterFacts() { described = null; }
+        public static void BeforeFacts(GunRig rig)
+        {
+            GunVisual v = rig != null ? rig.GetComponent<GunVisual>() : null;
+            described = v != null && v.Gun != null && (v.Gun.Info.magazine || !string.IsNullOrEmpty(v.Gun.Info.action) || Ammo.Takes(v.Gun.Info)) ? v.Gun.Info : null;
+            drawn = 0;
+            every = rig != null && rig.capacity > 50 ? Mathf.CeilToInt(rig.capacity / 50f) : 1;
+        }
+        public static void AfterFacts() { described = null; every = 1; }
 
         public static bool BeforeText(string english, ref string __result)
         {
             if (described == null) return true;
-            if (english == "Shells") { __result = "Magazine"; return false; }
-            if (english == "Loads one shell at a time") { __result = "Swaps the whole magazine"; return false; }
+            if (english == "Shells")
+            {
+                string own = described.magazine ? "Magazine" : Ammo.Takes(described) ? Ammo.PluralOf(described) : null;
+                if (own == null) return true;
+                __result = own;
+                return false;
+            }
+            if (english == "Loads one shell at a time" || english == "Both shells go in at once")
+            {
+                string how = HowItLoads(described);
+                if (how == null) return true;
+                __result = how;
+                return false;
+            }
             return true;
+        }
+
+        static string HowItLoads(GunInfo i)
+        {
+            if (i.magazine) return i.noCharging ? "Takes a whole box of ammo at once" : "Swaps the whole magazine";
+            switch (i.action)
+            {
+                case "lever": return "Loads one round at a time";
+                case "bolt": return i.work != null && i.work.clip > 1 ? "Loads five at once with a clip" : "Loads one round at a time";
+                case "revolver": return "All six go in at once";
+                case "crossbow": return "One bolt at a time";
+                case "muzzle": return "Powder, shot and ramrod: slow";
+                default: return Ammo.Takes(i) ? "One at a time" : null;
+            }
         }
 
         public static bool BeforeDrawShell(Rect __0, float __1)
         {
-            float[] size = Brass(described);
+            if (every > 1 && drawn++ % every != 0) return false;
+            if (described == null) return true;
+            float[] size = Brass(described.cartridge);
+            Texture2D icon = size == null ? Ammo.PictureOf(described) : null;
+            if (icon != null)
+            {
+                float s = __0.height * __1;
+                if (Event.current.type == EventType.Repaint && __1 > 0.01f) GUI.DrawTexture(new Rect(__0.x, __0.yMax - s, s, s), icon, ScaleMode.ScaleToFit, true);
+                return false;
+            }
             if (size == null) return true;
             if (Event.current.type == EventType.Repaint && __1 > 0.01f)
             {

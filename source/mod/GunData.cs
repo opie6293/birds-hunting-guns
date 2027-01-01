@@ -23,6 +23,8 @@ namespace HuntGuns
         public float[] muzzle, muzzleMount, rearSight, frontSight, reticle, reticleSize, foreEndGrip, foregripShift, rightHand, rightHandTurn, leftHandOff, leftHandForward, leftHandPalm;
         public float[] rightIndex, rightIndexPulled, rightFingers, rightThumb, leftIndex, leftFingers, leftThumb;    // see Hands
         public float length, eyeRelief;
+        public float zoom, squash;               // "Sight": a scope. zoom: share of the normal view that is left when aiming; squash: how short the tube is drawn then
+        public bool cross;                       // cross hairs in place of the red dot
         public int capacity;
         public float[] hipShift;                 // "Sight": carries the gun lower or further out, so that a big scope does not hide the view
         public float[] magazineHand, magazineHandForward, magazineHandPalm;    // "Magazine": where the left hand takes this one
@@ -32,7 +34,38 @@ namespace HuntGuns
 
     // Pictures (names without _color, _mask, _normal, in the option's own folder) that take the place of a material's; what is left out stays.
     [Serializable]
-    public class SwapData { public string material, color, mask, normal; }
+    public class SwapData
+    {
+        public string material, color, mask, normal;      // material "*": all of them
+        public float[] tint;                     // red, green, blue: what the colours are multiplied by; needs no picture
+    }
+
+    // gun.json "work": the handle, cylinder, string or ramrod that "action" names. Rig space, metres, degrees, seconds.
+    // Hands as for the magazine: where the wrist is, where the fingers point, where the palm faces.
+    [Serializable]
+    public class ActionInfo
+    {
+        public float[] pivot;                    // what the lever, the bolt, the crane or the barrels turn about
+        public float turn;                       // lever: down and forward (negative); bolt handle: up; crane: out to the left
+        public float share = 0.35f;              // bolt: how much of the stroke is turning, the rest is going back (actionTravel)
+        public float reach = 0.1f, open = 0.2f, dwell = 0.03f, close = 0.2f, back = 0.1f;      // hand to the handle, out, rest, home, hand back
+        public float[] hand, handForward, handPalm;        // right hand on the handle while it is closed, or on the string
+        public float follow = 0.5f;              // how far the wrist turns along with the handle
+        public float[] lean, leanTurn;           // how the gun moves and tips while the handle is worked, so that it can be seen; a third of it when aiming
+        public float[] hammer;                   // cocked, down: degrees about X from how the part was exported
+        public float[] load, loadForward, loadPalm;        // left hand where the round goes in
+        public float[] second, secondForward, secondPalm;  // left hand on the ejector, the string or the ramrod
+        public float[] round, push;              // middle of the round (clip, speedloader, charge) there, and the way it goes in
+        public int clip;                         // this many go in together when the gun is empty
+        public int chambers = 6;
+        public float[] ring;                     // revolver: radius of the circle of chambers, z of the cylinder's rear face
+        public float spinUp = 0.7f, spinDown = 1.8f, spinSpeed = 1200f;    // barrels: seconds, degrees a second
+        public float[] stringRest, stringDrawn, stringLeft, stringRight;   // crossbow: middle of the string before and after, tips of the limbs
+        public float stringWidth = 0.003f;
+        public float[] limb;                     // drawn, released: degrees about Y from how the left limb was exported; the right one mirrors it
+        public float rodLength = 0.33f;
+        public int strokes = 3;
+    }
 
     // gun.json: how one gun sits in the hands and plays. Positions in rig space (+X right, +Y up, +Z muzzle, bore at y 0.004, trigger at z 0), metres.
     [Serializable]
@@ -58,6 +91,23 @@ namespace HuntGuns
         // brass: rim radius, where the shoulder starts, where the neck starts, neck radius, case length, length with bullet (mm). None = shotgun hulls.
         public float[] cartridge;
         public float[] brassThrow;               // which way it flies: right, up, forward, m/s
+        public int brassEvery;                   // throws only every so many cases (a minigun would bury the ground)
+        // what the game's three actions cannot do, see Actions: "lever", "bolt", "revolver", "spin", "crossbow" or "muzzle"; without it the gun works like its base gun
+        public string action;
+        public ActionInfo work;
+        // guns that break open like the game's double barrels: barrels (parts Barrel*, Barrels*, Forend*) drop about the hinge, parts Lever* are the top lever
+        public float[] breakHinge;
+        public float breakDegrees, leverTurn;    // 0 = as on the base gun
+        public float[][] chambers;               // where the cartridges sit while it is shut
+        public float shellScale;                 // size of the shells in the hand and in the chambers, 0 = as on the base gun
+        public float pelletScale = 1f;           // more or fewer pellets than the shell has
+        public float kickBack;                   // how far the gun itself jumps, 0 = as far as "kick" says
+        public float weight = 1f;                // walking and running speed with the gun in the hands
+        public int smoke;                        // extra puffs at the muzzle: black powder
+        public bool silent;                      // no bang, no flash, no smoke, and birds take no notice
+        // whole-magazine reload, continued
+        public float magazineTime = 1f;          // how much longer than a rifle's it takes
+        public bool noCharging;                  // nothing to pull or release afterwards
     }
 
     // One gun with everything that can be put on it.
@@ -153,6 +203,18 @@ namespace HuntGuns
             return m;
         }
 
+        // every part with this role in the files the gun uses
+        public List<GunPart> PartsOf(string role, out GunModel from)
+        {
+            from = null;
+            foreach (GunModel m in models.Values)
+            {
+                List<GunPart> found = m.Parts.FindAll(delegate(GunPart p) { return Role(p.Name, role); });
+                if (found.Count > 0) { from = m; return found; }
+            }
+            return new List<GunPart>();
+        }
+
         // The option in a slot now, or the version of it that goes with another chosen part.
         public PartData Part(string slot)
         {
@@ -169,7 +231,19 @@ namespace HuntGuns
         SwapData SwapOf(string material)
         {
             PartData f = Part("Finish");
-            return f == null || f.swaps == null ? null : Array.Find(f.swaps, delegate(SwapData s) { return s.material == material; });
+            return f == null || f.swaps == null ? null : Array.Find(f.swaps, delegate(SwapData s) { return s.material == material || s.material == "*"; });
+        }
+
+        readonly Dictionary<string, Material> tinted = new Dictionary<string, Material>();
+        Material Tinted(Material plain, float[] c)
+        {
+            string key = plain.GetInstanceID() + "/" + c[0] + "/" + c[1] + "/" + c[2];
+            Material m;
+            if (tinted.TryGetValue(key, out m) && m != null) return m;
+            m = new Material(plain);
+            m.SetColor("_BaseColor", new Color(c[0], c[1], c[2], 1f));
+            m.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            return tinted[key] = m;
         }
 
         // What a piece wears with the finish chosen now.
@@ -180,7 +254,8 @@ namespace HuntGuns
             {
                 int id = p.Part.MaterialIds[i];
                 SwapData s = SwapOf(p.Model.MaterialName(id));
-                own[i] = s == null ? p.Model.MaterialFor(id, original) : p.Model.Swapped(id, original, s, Model(Part("Finish").path));
+                own[i] = s == null || s.color == null && s.mask == null && s.normal == null ? p.Model.MaterialFor(id, original) : p.Model.Swapped(id, original, s, Model(Part("Finish").path));
+                if (s != null && Has(s.tint)) own[i] = Tinted(own[i], s.tint);
             }
             return own;
         }
@@ -240,6 +315,9 @@ namespace HuntGuns
             p.Model = Model(path); p.Part = p.Model.Find(part); p.Shift = shift; p.Key = path + "|" + part; p.Slot = slot;
             return p;
         }
+
+        // "Bolt", "Bolt_gold", but not "BoltCover"
+        public static bool Role(string name, string role) { return name == role || name.StartsWith(role + "_", StringComparison.Ordinal); }
 
         public static bool Has(float[] a) { return a != null && a.Length == 3; }
         public static Vector3 V(float[] a) { return new Vector3(a[0], a[1], a[2]); }

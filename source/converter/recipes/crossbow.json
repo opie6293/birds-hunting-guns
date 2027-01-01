@@ -1,0 +1,124 @@
+{
+ "id": "crossbow",
+ "kind": "gun",
+ "title": "Crossbow",
+ "credit": "\"Crossbow\" by Charlie Tinley (https://sketchfab.com/3d-models/crossbow-34cba117b05e4fed992f5700de9bb627), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "No size given in the file: 900 mm with the stirrup. Changed: its string left out (the mod draws it, so that it can move), two of the four spare bolts left out to make room for the hand, iron darker, wood with a material of its own.",
+ "muzzle": "+x",
+ "up": "+y",
+ "length": 0.9,
+ "bore": {
+  "islands": [
+   10
+  ]
+ },
+ "trigger": -0.0275,
+ "drop": [
+  {
+   "islands": [
+    7,
+    11,
+    12,
+    17,
+    18,
+    21,
+    22
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "LimbLeft",
+   "islands": [
+    1
+   ],
+   "pivot": [
+    -0.021,
+    -0.003,
+    0.267
+   ]
+  },
+  {
+   "name": "LimbRight",
+   "islands": [
+    2
+   ],
+   "pivot": [
+    0.021,
+    -0.003,
+    0.267
+   ]
+  },
+  {
+   "name": "Arrow",
+   "islands": [
+    10
+   ],
+   "pivot": [
+    0,
+    0.004,
+    0.167
+   ]
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    6
+   ],
+   "pivot": [
+    0,
+    -0.0525,
+    0.0555
+   ],
+   "note": "the long lever"
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "crossbowWood": {
+   "islands": [
+    0,
+    3
+   ]
+  },
+  "crossbowBolt": {
+   "islands": [
+    10,
+    13,
+    14
+   ]
+  }
+ },
+ "materials": {
+  "initialShadingGroup": {
+   "name": "crossbowIron",
+   "bright": 0.4,
+   "colour": [
+    1,
+    0.98,
+    0.93
+   ],
+   "smoothScale": 0.9
+  },
+  "crossbowWood": {
+   "bright": 0.55,
+   "colour": [
+    0.82,
+    1,
+    1
+   ]
+  },
+  "crossbowBolt": {
+   "size": 1024,
+   "bright": 0.55,
+   "colour": [
+    0.97,
+    0.98,
+    0.94
+   ]
+  }
+ },
+ "expect": {
+  "length": 0.9
+ }
+}

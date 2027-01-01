@@ -1,0 +1,81 @@
+{
+ "id": "m67",
+ "kind": "prop",
+ "title": "M67 frag grenade",
+ "credit": "\"M67 Grenade\" by budedalah (https://sketchfab.com/3d-models/m67-grenade-4b284e1dd8c142a094ef813de9af3b65), CC BY 4.0",
+ "notes": "90 mm high, 66 mm across. The file holds two grenades: kept is the green one with the yellow writing (islands 7 to 13), the tan one is dropped. The origin is the middle of the ball, so that it rolls and lies right; the lever is on the -x side, where the palm is. Changed: the green paint is lighter than in the file, where it is nearly black in the game. Pin = cotter pin, ring and the wire clip on the lever.",
+ "muzzle": "+z",
+ "up": "+y",
+ "turn": [
+  0,
+  -32,
+  0
+ ],
+ "height": {
+  "islands": [
+   "7-13"
+  ],
+  "metres": 0.09
+ },
+ "origin": {
+  "islands": [
+   11
+  ]
+ },
+ "drop": [
+  {
+   "islands": [
+    "0-6"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Pin",
+   "islands": [
+    9,
+    12,
+    13
+   ],
+   "pivot": "middle",
+   "triangles": 1100
+  },
+  {
+   "name": "Lever",
+   "islands": [
+    8
+   ],
+   "pivot": [
+    0.0145,
+    0.0585,
+    0
+   ],
+   "triangles": 820
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "m67Paint": {
+   "islands": [
+    8,
+    11
+   ]
+  }
+ },
+ "materials": {
+  "M67_Grenade_Modern": "m67Metal",
+  "m67Paint": {
+   "bright": 2.2
+  }
+ },
+ "maxTexture": 1024,
+ "maskTexture": 512,
+ "triangles": 3400,
+ "icon": {
+  "yaw": 25,
+  "pitch": 12
+ },
+ "expect": {
+  "height": 0.09
+ }
+}

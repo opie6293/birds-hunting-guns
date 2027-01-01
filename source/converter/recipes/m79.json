@@ -1,0 +1,141 @@
+{
+ "id": "m79",
+ "kind": "gun",
+ "title": "M79 grenade launcher",
+ "credit": "\"M79 Grenade Launcher\" by denis1.eremin (https://sketchfab.com/3d-models/m79-grenade-launcher-f1309916894a45e3ae6eb24f17f728d4), CC BY 4.0",
+ "notes": "Changed: split into parts; the ladder sight, which stands up in the download, is folded forward onto the barrel as on a gun that is carried, and its fixed sight for short range stands on the sight's base. A little darker than in the file, to go with the other guns.",
+ "muzzle": "+x",
+ "up": "+y",
+ "length": 0.731,
+ "bore": {
+  "islands": [
+   56
+  ]
+ },
+ "trigger": {
+  "islands": [
+   47
+  ]
+ },
+ "parts": [
+  {
+   "name": "Barrel",
+   "islands": [
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    29,
+    32,
+    43,
+    56
+   ],
+   "pivot": [
+    0,
+    -0.033,
+    0.143
+   ],
+   "note": "with the fore-end, its swivel, the locking rib and the sight's base; pivot = the hinge pin"
+  },
+  {
+   "name": "Barrel_sight_leaf",
+   "islands": [
+    3,
+    15,
+    16,
+    26,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    55
+   ],
+   "pivot": [
+    0,
+    0.035,
+    0.203
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "shift": [
+    0,
+    -0.015,
+    0
+   ],
+   "note": "the ladder, folded forward"
+  },
+  {
+   "name": "Barrel_sight_notch",
+   "islands": [
+    40
+   ],
+   "pivot": [
+    0,
+    0.035,
+    0.203
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "shift": [
+    -0.00075,
+    -0.0075,
+    -0.0135
+   ],
+   "note": "the fixed sight that comes up when the ladder is down"
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    47
+   ],
+   "pivot": [
+    0,
+    -0.037,
+    -0.006
+   ]
+  },
+  {
+   "name": "Lever",
+   "islands": [
+    0,
+    1
+   ],
+   "pivot": [
+    0,
+    0.025,
+    0
+   ],
+   "note": "opens the gun; turns to the side"
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "baked": {
+   "name": "m79Gun",
+   "bright": 0.75,
+   "smoothScale": 0.9
+  }
+ },
+ "maxTexture": 2048,
+ "expect": {
+  "length": 0.731
+ }
+}

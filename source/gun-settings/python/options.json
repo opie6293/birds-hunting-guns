@@ -1,0 +1,42 @@
+{
+ "gun": "python",
+ "file": "python.gun",
+ "credit": "\"357 Python Revolver (Rigged/Game Ready)\" by Erai (https://sketchfab.com/3d-models/357-python-revolver-riggedgame-ready-3b81c991e9c84236a5c03895f9ca0aa3), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: loose cases and the rounds in the chambers left out (the mod draws its own), chambers closed inside, speedloader turned straight, wood with a material of its own, steel darker, split into parts, scaled to real size, smaller pictures.",
+ "always": ["Body", "Crane", "Cylinder", "Hammer", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Royal blue",
+   "parts": [],
+   "swaps": [{"material": "pythonSteel", "tint": [1.9, 1.85, 1.75]}],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "nickel",
+   "name": "Nickel",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "pythonSteel",
+     "tint": [4.6, 4.5, 4.2]
+    }
+   ],
+   "isDefault": false
+  },
+  {
+   "slot": "Finish",
+   "id": "bronze",
+   "name": "Bronze",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "pythonSteel",
+     "tint": [4.4, 2.9, 1.5]
+    }
+   ],
+   "isDefault": false
+  }
+ ]
+}

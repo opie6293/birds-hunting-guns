@@ -1,0 +1,26 @@
+{
+ "id": "ufo",
+ "kind": "prop",
+ "title": "UFO",
+ "credit": "\"Low-Poly Sci-Fi UFO FREE DOWNLOAD\" by AutisFon (https://sketchfab.com/3d-models/low-poly-sci-fi-ufo-free-download-9366d2350c45443cadf4e1593b0f8aa4), -1.5788",
+ "notes": "8 m across; the game scales it to 7. Changed: its four pictures held three plain colours and are one small palette now, less shine.",
+ "muzzle": "+z",
+ "up": "+y",
+ "width": 8.0,
+ "origin": "middle",
+ "drop": [],
+ "parts": [],
+ "rest": "Body",
+ "materials": {
+  "*": {
+   "plain": true,
+   "metal": 0,
+   "smooth": 0.4
+  }
+ },
+ "maxTexture": 256,
+ "triangles": 15000,
+ "expect": {
+  "width": 8.0
+ }
+}

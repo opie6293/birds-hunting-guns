@@ -1,0 +1,67 @@
+{
+ "id": "m24",
+ "kind": "prop",
+ "title": "M24 stick grenade",
+ "credit": "\"Hand grenade M-24\" by Artem Goyko (https://sketchfab.com/3d-models/hand-grenade-m-24-2c9aacf2471240118a92d2402675c3ab), CC BY 4.0",
+ "notes": "365 mm long, head up, origin in the middle. Changed: everything a little lighter; an eagle on the end of the cap was painted over in the colour and the normal picture. The writing on the head is the plain instruction to put in the detonator before use, the stamp on the handle a maker's code. Cap = the screw cap at the end of the handle.",
+ "muzzle": "+y",
+ "up": "-z",
+ "turn": [
+  0,
+  90,
+  0
+ ],
+ "height": 0.365,
+ "origin": "middle",
+ "drop": [],
+ "parts": [
+  {
+   "name": "Cap",
+   "islands": [
+    0
+   ],
+   "pivot": "middle"
+  }
+ ],
+ "rest": "Body",
+ "materials": {
+  "material": {
+   "name": "m24Head",
+   "bright": 1.6
+  },
+  "material_1": {
+   "name": "m24Collar",
+   "bright": 1.6
+  },
+  "material_2": {
+   "name": "m24Wood",
+   "bright": 1.6
+  },
+  "material_3": {
+   "name": "m24Cap",
+   "bright": 1.6,
+   "paint": [
+    {
+     "at": [
+      0.137,
+      0.484
+     ],
+     "radius": 0.125,
+     "pictures": [
+      "base",
+      "normal"
+     ]
+    }
+   ]
+  }
+ },
+ "maxTexture": 512,
+ "maskTexture": 256,
+ "icon": {
+  "yaw": 25,
+  "pitch": 12
+ },
+ "expect": {
+  "height": 0.365
+ }
+}

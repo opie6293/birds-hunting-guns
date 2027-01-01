@@ -1,0 +1,24 @@
+{
+ "id": "gnome",
+ "kind": "prop",
+ "title": "Garden gnome",
+ "credit": "\"Garden Gnome\" by SleepyPineapple (https://sketchfab.com/3d-models/garden-gnome-a6cecca0308e43878a034c5f45b098a9), -1.5788",
+ "notes": "350 mm high. Face towards +z.",
+ "muzzle": "+z",
+ "up": "+y",
+ "height": 0.35,
+ "origin": "ground",
+ "drop": [],
+ "parts": [],
+ "rest": "Body",
+ "materials": {
+  "*": {
+   "smoothScale": 0.6
+  }
+ },
+ "maxTexture": 256,
+ "triangles": 8000,
+ "expect": {
+  "height": 0.35
+ }
+}

@@ -30,6 +30,8 @@ namespace HuntGuns
         public float[] cartridge;                // throws brass cases instead of shotgun hulls; see GunInfo
         public Vector3 hinge, outBy;
         public float tip;
+        public bool noCharging;                  // ready as soon as the magazine is in
+        public float slower = 1f;                // a belt box takes longer than a rifle's magazine
         Vector3 heldAt;
         Quaternion heldTurn;
 
@@ -64,7 +66,7 @@ namespace HuntGuns
             Home();
         }
 
-        static Transform Anchor(GunRig rig, Transform parent, string name, Vector3 at, Vector3 forward, Vector3 palm)
+        internal static Transform Anchor(GunRig rig, Transform parent, string name, Vector3 at, Vector3 forward, Vector3 palm)
         {
             Transform t = new GameObject(name).transform;
             t.SetPositionAndRotation(rig.transform.TransformPoint(at), rig.transform.rotation * Quaternion.LookRotation(forward, palm));
@@ -111,8 +113,8 @@ namespace HuntGuns
     {
         const float Reach = 0.20f, Pull = 0.24f, ToPouch = 0.24f, Swap = 0.10f, Bring = 0.27f, Seat = 0.22f, ToHandle = 0.20f, Rack = 0.11f;
 
-        static MethodInfo moveHand, jolt, takeOut, play, slotGet;
-        static FieldInfo loadStroke, reloadField, chamberEmpty, lookField, viewField, pouchField, handField, rigField;
+        internal static MethodInfo moveHand, jolt, takeOut, play, slotGet;      // Actions reloads with the same means
+        internal static FieldInfo loadStroke, reloadField, chamberEmpty, lookField, viewField, pouchField, handField, rigField;
 
         public static void Install(Harmony h)
         {
@@ -159,14 +161,14 @@ namespace HuntGuns
             GunRig rig = __instance.RigIn((int)slotGet.Invoke(__instance, null));
             MagazineRig mag = rig != null ? rig.GetComponent<MagazineRig>() : null;
             if (mag == null || mag.magazine == null) return true;
-            __result = Guarded(__instance, SwapMagazine(__instance, rig, mag, type, change));
+            __result = Guarded(__instance, SwapMagazine(__instance, rig, mag, type, change), true);
             return false;
         }
 
         // an error must never leave the player unable to shoot or aim
-        static IEnumerator Guarded(SemiAutoShotgun gun, IEnumerator first)
+        internal static IEnumerator Guarded(SemiAutoShotgun gun, IEnumerator first, bool reload)
         {
-            yield return null;                   // so that the game knows the reload has begun
+            if (reload) yield return null;       // so that the game knows the reload has begun
             Stack<IEnumerator> steps = new Stack<IEnumerator>();
             steps.Push(first);
             while (steps.Count > 0)
@@ -182,7 +184,7 @@ namespace HuntGuns
                 catch (Exception e)
                 {
                     Plugin.Once("magazine reload", e);
-                    gun.Interrupt();
+                    if (gun != null) gun.Interrupt();
                     yield break;
                 }
                 yield return step;
@@ -199,7 +201,7 @@ namespace HuntGuns
             HunterProfile owner = HuntEconomy.Instance.Player;
             mag.Home();
             look.AimBlocked = true;
-            view.ReloadSpeed = HuntEconomy.Instance.ReloadSpeedOf(owner);
+            view.ReloadSpeed = HuntEconomy.Instance.ReloadSpeedOf(owner) / (NetSession.IsMultiplayer ? 1f : mag.slower);
             float speed = Mathf.Max(0.1f, view.ReloadSpeed);
             // online, never faster than loading the same rounds one by one
             if (NetSession.IsMultiplayer)
@@ -240,7 +242,8 @@ namespace HuntGuns
 
             if (empty[slot] && (owner.GunShells > 0 || owner.Pouch(type) > 0))
             {
-                if (mag.boltStaysOpen) { Sounds.Hands(gun, "bolt_forward", 0.16f / speed + 0.05f); yield return view.PressBoltRelease(); }
+                if (mag.noCharging) { }
+                else if (mag.boltStaysOpen) { Sounds.Hands(gun, "bolt_forward", 0.16f / speed + 0.05f); yield return view.PressBoltRelease(); }
                 else
                 {
                     yield return Hand(view, mag.onCharge, ToHandle / speed, 0.03f);
@@ -262,17 +265,17 @@ namespace HuntGuns
             reloadField.SetValue(gun, null);
         }
 
-        static void Fill(SemiAutoShotgun gun, HunterProfile owner, ShellType type)
+        internal static void Fill(SemiAutoShotgun gun, HunterProfile owner, ShellType type)
         {
             while (owner.GunShells < gun.Capacity && owner.Pouch(type) > 0 && owner.LoadShell(type)) { }
         }
 
         public static float Seconds(MagazineRig mag)
         {
-            return 0.28f + Reach + Pull + ToPouch + Swap + Bring + Seat + 0.06f + (mag.boltStaysOpen ? 0.26f : ToHandle + Rack + 0.08f) + 0.40f;
+            return (0.28f + Reach + Pull + ToPouch + Swap + Bring + Seat + 0.06f + (mag.noCharging ? 0f : mag.boltStaysOpen ? 0.26f : ToHandle + Rack + 0.08f) + 0.40f) * (NetSession.IsMultiplayer ? 1f : mag.slower);
         }
 
-        static IEnumerator Hand(ViewmodelAnimator view, Transform to, float seconds, float arc)
+        internal static IEnumerator Hand(ViewmodelAnimator view, Transform to, float seconds, float arc)
         {
             return (IEnumerator)moveHand.Invoke(view, new object[] { to, seconds, arc });
         }

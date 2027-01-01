@@ -1,0 +1,26 @@
+{
+ "id": "dynamite_crate",
+ "kind": "prop",
+ "title": "Dynamite crate",
+ "credit": "\"western wooden dynamite crate\" by RomanBotham (https://sketchfab.com/3d-models/western-wooden-dynamite-crate-e5a422ff478e486f898fe951230844b6), CC BY 4.0",
+ "notes": "A closed crate, 0.6 m each way, origin on the ground, the side with the writing towards +z. It has no lid and no sticks of its own.",
+ "muzzle": "+z",
+ "up": "+y",
+ "width": 0.6,
+ "origin": "ground",
+ "drop": [],
+ "parts": [],
+ "rest": "Body",
+ "materials": {
+  "*": "crateWood"
+ },
+ "maxTexture": 1024,
+ "maskTexture": 512,
+ "icon": {
+  "yaw": 30,
+  "pitch": 18
+ },
+ "expect": {
+  "width": 0.6
+ }
+}

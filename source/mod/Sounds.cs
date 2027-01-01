@@ -32,7 +32,8 @@ namespace HuntGuns
         // ---- what the rest of the mod calls
 
         // A sound of the gun in the player's hands. hitIn: seconds from now until its main knock should be heard; below 0 = start it now.
-        // mag_release, mag_out, mag_in, bolt_back, bolt_forward, lock_open, dry
+        // mag_release, mag_out, mag_in, bolt_back, bolt_forward, lock_open, dry; for the guns in Actions: lever_open, lever_close, rbolt_open, rbolt_close,
+        // round_in, clip_in, cylinder_open, cylinder_eject, cylinder_load, cylinder_close, hammer, string_draw, string_shot, arrow_in, pour, shot_in, rod_out, ram
         public static void Hands(SemiAutoShotgun gun, string what, float hitIn = -1f)
         {
             try
@@ -46,6 +47,25 @@ namespace HuntGuns
                 if (s != null && c != null) s.PlayOneShot(c, volume);
             }
             catch (Exception e) { Plugin.Once("sound " + what, e); }
+        }
+
+        static AudioSource hum;
+
+        // The motor of a minigun: one loop, higher and louder the faster the barrels turn. No gun, or speed 0: silence.
+        public static void Hum(SemiAutoShotgun gun, GunInfo info, float speed)
+        {
+            try
+            {
+                if (gun == null || info == null || speed <= 0f) { if (hum != null) hum.Stop(); return; }
+                AudioSource from = gunSource != null ? gunSource.GetValue(gun) as AudioSource : null;
+                Take t = from != null ? Pick("spin_loop_" + Weight(KindOf(info))) : null;
+                if (t == null) return;
+                if (hum == null) { hum = Like(from); hum.loop = true; }
+                if (hum.clip == null || !hum.isPlaying) { hum.clip = t.Clip; hum.Play(); }
+                hum.pitch = 0.35f + 0.65f * speed;
+                hum.volume = from.volume * 0.25f * Level() * speed * (handling != null ? Mathf.Clamp(handling.Value, 0f, 2f) : 1f);
+            }
+            catch (Exception e) { Plugin.Once("sound of the motor", e); }
         }
 
         // Anywhere in the world, through the game's own voices (distance, echo filter behind the player). The full name, as in "bolt_back_rifle".
@@ -153,8 +173,9 @@ namespace HuntGuns
             {
                 if (clip == null || HuntAudio.Instance == null) return true;
                 GunVisual v = Cards.Of(__instance.EquippedSlot);
-                if (v == null || !v.Gun.Info.magazine) return true;
+                if (v == null || !v.Gun.Info.magazine && string.IsNullOrEmpty(v.Gun.Info.action)) return true;
                 if (takingOut) return false;                                          // the magazine is heard, not each round
+                if (clip == HuntAudio.Instance.PumpRack) return Pick((v.Gun.Info.action == "bolt" ? "rbolt_open_" : "lever_open_") + Weight(KindOf(v.Gun.Info))) == null;     // heard in Actions
                 if (clip == HuntAudio.Instance.DryFire) return !Own(__instance, v.Gun.Info, "dry", 1f, -1f);
                 if (clip == HuntAudio.Instance.BoltRelease) return !Own(__instance, v.Gun.Info, "bolt_forward", volume, 0.05f);
             }
@@ -190,17 +211,38 @@ namespace HuntGuns
         }
 
         // the shop page works the action of the gun it shows: back at 0..0.14 s, forward at 0.42..0.48 s
-        public static void BeforeHear(GunStage __instance, float t, float at, ref AudioClip clip)
+        public static void BeforeHear(GunStage __instance, int which, float t, float at, ref AudioClip clip)
         {
             try
             {
                 GunRig rig = modelRig.GetValue(stageShown.GetValue(__instance)) as GunRig;
                 GunInfo g = null;
                 if (rig != null) foreach (PackGun p in GunCatalog.Packs) if (p.Info.name == rig.gunName) g = p.Info;
-                if (g == null || !g.magazine) return;
+                if (g == null || !g.magazine && string.IsNullOrEmpty(g.action)) return;
                 if (t < cycleAt) cyclePlayed = false;
                 cycleAt = t;
                 string weight = Weight(KindOf(g));
+                if (!g.magazine)
+                {
+                    string first, second;
+                    switch (g.action)
+                    {
+                        case "lever": first = "lever_open_"; second = "lever_close_"; break;
+                        case "bolt": first = "rbolt_open_"; second = "rbolt_close_"; break;
+                        case "revolver": first = "cylinder_open_"; second = "cylinder_close_"; break;
+                        case "crossbow": first = "string_shot_"; second = "arrow_in_"; break;
+                        default: first = second = "hammer_"; break;
+                    }
+                    // a pump is one sound in the game, here it is two
+                    if (which == 0 && (g.action == "lever" || g.action == "bolt") && !cyclePlayed && t >= 0.26f)
+                    {
+                        cyclePlayed = true;
+                        if (t < 0.5f) Play(second + weight, (Vector3)stageEar.GetValue(__instance), 0.5f, Tone(g));
+                    }
+                    Take own = t >= at ? Pick((which == 0 ? first : second) + weight) : null;
+                    if (own != null) clip = own.Clip;
+                    return;
+                }
                 if (!cyclePlayed && t >= 0.04f)
                 {
                     cyclePlayed = true;
@@ -228,6 +270,13 @@ namespace HuntGuns
                 case "glock": return 1.07f;
                 case "m1911": return 0.96f;
                 case "deagle": return 0.84f;
+                case "henry": return 1.03f;
+                case "kar98k": return 0.98f;
+                case "barrett": return 0.76f;
+                case "ppsh": return 1.10f;
+                case "m134": return 0.97f;
+                case "python": return 0.90f;
+                case "blunderbuss": return 0.92f;
                 default: return 1f;
             }
         }
@@ -243,6 +292,16 @@ namespace HuntGuns
                 case "bolt_back": return 0.70f;
                 case "lock_open": return 0.55f;
                 case "dry": return 0.45f;
+                case "lever_open": case "rbolt_open": return 0.75f;
+                case "lever_close": case "rbolt_close": return 0.85f;
+                case "round_in": case "arrow_in": return 0.50f;
+                case "clip_in": case "cylinder_load": case "cylinder_close": return 0.70f;
+                case "cylinder_open": case "cylinder_eject": return 0.50f;
+                case "hammer": return 0.32f;
+                case "string_draw": case "rod_out": return 0.45f;
+                case "string_shot": return 1.10f;
+                case "pour": case "shot_in": return 0.35f;
+                case "ram": return 0.55f;
                 default: return 1f;
             }
         }
@@ -258,7 +317,10 @@ namespace HuntGuns
                 case "mag_out": volume = 0.22f; return a.ShellInsert;
                 case "mag_in": volume = 0.30f; return a.ShellInsert;
                 case "bolt_forward": return a.BoltRelease;
-                case "dry": volume = 0.8f; return a.DryFire;
+                case "dry": case "string_shot": volume = 0.8f; return a.DryFire;
+                case "round_in": case "clip_in": case "cylinder_load": case "arrow_in": case "shot_in": volume = 0.30f; return a.ShellInsert;
+                case "cylinder_open": volume = 0.6f; return a.BreakOpen;
+                case "cylinder_close": volume = 0.6f; return a.BreakClose;
                 default: return null;
             }
         }
@@ -289,27 +351,30 @@ namespace HuntGuns
             {
                 copied = from;
                 voices = new AudioSource[starts.Length];
-                for (int i = 0; i < voices.Length; i++)
-                {
-                    AudioSource s = voices[i] = from.gameObject.AddComponent<AudioSource>();
-                    s.playOnAwake = false;
-                    s.outputAudioMixerGroup = from.outputAudioMixerGroup;
-                    s.priority = from.priority;
-                    s.spatialBlend = from.spatialBlend;
-                    s.spread = from.spread;
-                    s.rolloffMode = from.rolloffMode;
-                    s.minDistance = from.minDistance;
-                    s.maxDistance = from.maxDistance;
-                    s.dopplerLevel = from.dopplerLevel;
-                    s.reverbZoneMix = from.reverbZoneMix;
-                    s.bypassEffects = from.bypassEffects;
-                    s.bypassListenerEffects = from.bypassListenerEffects;
-                    s.bypassReverbZones = from.bypassReverbZones;
-                    s.ignoreListenerPause = from.ignoreListenerPause;
-                }
+                for (int i = 0; i < voices.Length; i++) voices[i] = Like(from);
             }
             next = (next + 1) % voices.Length;
             return voices[next];
+        }
+
+        static AudioSource Like(AudioSource from)
+        {
+            AudioSource s = from.gameObject.AddComponent<AudioSource>();
+            s.playOnAwake = false;
+            s.outputAudioMixerGroup = from.outputAudioMixerGroup;
+            s.priority = from.priority;
+            s.spatialBlend = from.spatialBlend;
+            s.spread = from.spread;
+            s.rolloffMode = from.rolloffMode;
+            s.minDistance = from.minDistance;
+            s.maxDistance = from.maxDistance;
+            s.dopplerLevel = from.dopplerLevel;
+            s.reverbZoneMix = from.reverbZoneMix;
+            s.bypassEffects = from.bypassEffects;
+            s.bypassListenerEffects = from.bypassListenerEffects;
+            s.bypassReverbZones = from.bypassReverbZones;
+            s.ignoreListenerPause = from.ignoreListenerPause;
+            return s;
         }
 
         // Our bolt is made as loud as the game's, and everything else follows it.

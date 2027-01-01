@@ -1,0 +1,118 @@
+{
+ "id": "blunderbuss",
+ "kind": "gun",
+ "title": "Blunderbuss",
+ "credit": "\"Blunderbuss\" by Dak Attack (https://sketchfab.com/3d-models/blunderbuss-dabef1eda0e845efbbe3216cc07376f9), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "Changed: scaled to 0.78 m, split into parts, pictures made smaller, wood and plain fittings given materials of their own, brass darker and less polished.",
+ "muzzle": "+z",
+ "up": "+y",
+ "length": 0.78,
+ "bore": {
+  "islands": [
+   28
+  ]
+ },
+ "trigger": {
+  "islands": [
+   20
+  ]
+ },
+ "drop": [],
+ "parts": [
+  {
+   "name": "Hammer",
+   "islands": [
+    6,
+    9,
+    19,
+    21
+   ],
+   "pivot": [
+    0.0205,
+    -0.0125,
+    0.0175
+   ],
+   "note": "pivot = its screw; exported just short of the frizzen"
+  },
+  {
+   "name": "Frizzen",
+   "islands": [
+    7
+   ],
+   "pivot": [
+    0.022,
+    -0.008,
+    0.063
+   ]
+  },
+  {
+   "name": "Ramrod",
+   "islands": [
+    2,
+    3
+   ],
+   "pivot": [
+    0,
+    -0.0255,
+    0.4185
+   ],
+   "note": "pivot = its front end"
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    20
+   ],
+   "pivot": [
+    0,
+    -0.03,
+    -0.001
+   ]
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "blunderbussWood": {
+   "islands": [
+    4
+   ]
+  },
+  "blunderbussFittings": {
+   "islands": [
+    20,
+    22,
+    24,
+    27
+   ]
+  }
+ },
+ "materials": {
+  "DefaultMaterial": {
+   "name": "blunderbussMetal",
+   "colour": [
+    0.95,
+    0.95,
+    1.0
+   ],
+   "bright": 0.42,
+   "smoothScale": 0.82
+  },
+  "blunderbussFittings": {
+   "colour": [
+    1.0,
+    0.86,
+    0.62
+   ],
+   "bright": 0.34,
+   "smoothScale": 0.8
+  },
+  "blunderbussWood": {
+   "bright": 0.9
+  }
+ },
+ "maxTexture": 2048,
+ "triangles": 35000,
+ "expect": {
+  "length": 0.78
+ }
+}

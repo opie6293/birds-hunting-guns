@@ -16,7 +16,9 @@ namespace HuntGuns
         MeshRenderer like;                       // the base gun's body: material, layer and shadow settings
         bool dressed;
         public Material Material { get { return like != null ? like.sharedMaterial : null; } }
-        Vector3 actionRest;
+        Vector3 actionRest, leverRest;
+        ActionRig work;                          // only on guns with an "action" of their own
+        static readonly System.Reflection.FieldInfo rested = AccessTools.Field(typeof(GunRig), "rested");
         readonly Dictionary<string, GameObject> nodes = new Dictionary<string, GameObject>();
 
         public static GunVisual Make(GunRig original, PackGun gun)
@@ -49,6 +51,8 @@ namespace HuntGuns
             GunVisual g = go.AddComponent<GunVisual>();
             Rounds.UseMaterial(body.sharedMaterial);
             g.Gun = gun; g.Rig = rig; g.Base = original; g.visual = visual; g.like = body;
+            g.Hinge();
+            g.work = ActionRig.Add(rig, visual, gun.Info);
             g.actionRest = rig.actionPart.localPosition;
             g.magazine = new GameObject("Magazine Holder").transform;
             g.magazine.SetParent(visual, false);
@@ -66,9 +70,40 @@ namespace HuntGuns
                 fit.ChargeAt = PackGun.V(i.chargeHand, new Vector3(0.046f, -0.070f, 0.128f));
                 fit.ChargeForward = PackGun.V(i.chargeHandForward, new Vector3(0.40f, 0.85f, 0.15f)); fit.ChargePalm = PackGun.V(i.chargeHandPalm, new Vector3(-0.85f, 0.40f, -0.30f));
                 fit.BoltStaysOpenWhenEmpty = i.boltStaysOpen;
-                MagazineRig.Add(rig, g.magazine, fit).cartridge = i.cartridge;
+                MagazineRig m = MagazineRig.Add(rig, g.magazine, fit);
+                m.cartridge = i.cartridge;
+                m.noCharging = i.noCharging;
+                m.slower = Mathf.Max(0.5f, i.magazineTime);
             }
             return g;
+        }
+
+        // The base gun's barrels turn about the new gun's own hinge. A gun that does not break open stays shut when the base gun would open.
+        bool Breaks { get { return Rig.action == GunRig.Action.Break && string.IsNullOrEmpty(Gun.Info.action); } }
+
+        void Hinge()
+        {
+            GunInfo i = Gun.Info;
+            if (Rig.action != GunRig.Action.Break)
+            {
+                // the left hand does not go along with a lever or a bolt as it does with a pump
+                if (!string.IsNullOrEmpty(i.action) && Rig.foreEndGrip != null && Rig.foreEndGrip.IsChildOf(Rig.actionPart)) Rig.foreEndGrip.SetParent(visual, true);
+                return;
+            }
+            if (!Breaks)
+            {
+                Rig.openEuler = Rig.leverEuler = Vector3.zero;
+                Rig.chambers = new Transform[0];
+            }
+            else
+            {
+                if (PackGun.Has(i.breakHinge)) Rig.actionPart.localPosition = PackGun.V(i.breakHinge);
+                if (i.breakDegrees > 0f) Rig.openEuler = new Vector3(i.breakDegrees, 0f, 0f);
+                if (i.leverTurn != 0f) Rig.leverEuler = new Vector3(0f, i.leverTurn, 0f);
+            }
+            if (i.shellScale > 0f) Rig.shellScale = i.shellScale;
+            if (rested != null) rested.SetValue(Rig, false);       // else it goes back to where the base gun had its hinge
+            Rig.SetAction(0f);
         }
 
         // Real numbers when playing alone; online every gun plays like the game's own gun it is built on.
@@ -102,6 +137,9 @@ namespace HuntGuns
             Put(Rig.frontSight, sight != null && PackGun.Has(sight.frontSight) ? sight.frontSight : i.frontSight);
             Put(Rig.ejectionPort, i.ejectionPort);
             Put(Rig.loadingPort, i.loadingPort);
+            // one place for two cartridges when the base gun has two and this one has one: online it takes two
+            if (Breaks && i.chambers != null && i.chambers.Length > 0)
+                for (int k = 0; k < Rig.chambers.Length; k++) Put(Rig.chambers[k], i.chambers[Mathf.Min(k, i.chambers.Length - 1)]);
             // the right hand: some stocks and grips are held elsewhere
             PartData held = Gun.Part("Stock");
             if (held == null || !PackGun.Has(held.rightHand)) held = Gun.Part("Grip");
@@ -109,6 +147,7 @@ namespace HuntGuns
             Put(Rig.rightHandTarget, elsewhere ? held.rightHand : i.rightHand);
             float[] turn = elsewhere && PackGun.Has(held.rightHandTurn) ? held.rightHandTurn : i.rightHandTurn;
             if (PackGun.Has(turn)) Rig.rightHandTarget.rotation = Rig.transform.rotation * Quaternion.Euler(PackGun.V(turn));
+            if (work != null) work.Grip();
             // the left hand: below the handguard, or on the grip under it
             float[] at = fore != null && PackGun.Has(fore.foreEndGrip) ? fore.foreEndGrip : hand != null && PackGun.Has(hand.foreEndGrip) ? hand.foreEndGrip : i.foreEndGrip;
             Vector3 lower = fore != null && PackGun.Has(fore.foreEndGrip) && hand != null && PackGun.Has(hand.foregripShift) && hand.path != fore.path ? PackGun.V(hand.foregripShift) : Vector3.zero;
@@ -156,11 +195,12 @@ namespace HuntGuns
                 if (!nodes.TryGetValue(p.Key, out go) || go == null) nodes[p.Key] = go = Node(p);
                 go.GetComponent<MeshRenderer>().sharedMaterials = Gun.MaterialsOf(p, like.sharedMaterial);     // the finish may have changed
                 Transform on = go.transform.parent;
-                Vector3 origin = on == Rig.actionPart ? actionRest : on == Rig.trigger ? p.Part.Pivot : Vector3.zero;
+                Vector3 origin = on == Rig.actionPart ? actionRest : on == Rig.trigger ? p.Part.Pivot : on == Rig.lever && on != null ? leverRest : work != null ? work.RestOf(on) : Vector3.zero;
                 go.transform.localPosition = p.Part.Pivot + p.Shift - origin;
                 if (!go.activeSelf) go.SetActive(true);
             }
             foreach (KeyValuePair<string, GameObject> n in nodes) if (n.Value != null && !keys.Contains(n.Key) && n.Value.activeSelf) n.Value.SetActive(false);
+            if (work != null) work.Dressed(like.gameObject.layer);
             Reticle.On(this, visual);
             Icons.Refresh(this);
         }
@@ -170,8 +210,11 @@ namespace HuntGuns
             string name = p.Part.Name;
             GameObject go = new GameObject(Gun.Info.id + " " + name);
             go.layer = like.gameObject.layer;
-            Transform parent = visual;
+            Transform parent = visual, own = work != null && p.Slot != "Magazine" ? work.ParentOf(p.Part) : null;
             if (p.Slot == "Magazine") parent = magazine;
+            else if (own != null) parent = own;
+            else if (Breaks && (p.Slot == "Barrel" || p.Slot == "Muzzle" || Role(name, "Barrels") || Role(name, "Barrel") || Role(name, "Forend"))) parent = Rig.actionPart;
+            else if (Breaks && Role(name, "Lever") && Rig.lever != null) { parent = Rig.lever; Rig.lever.localPosition = leverRest = p.Part.Pivot; }
             else if (p.WithBolt || Role(name, "Bolt") || Role(name, "Pump")) parent = Rig.actionPart;
             else if (Role(name, "Trigger") && Rig.trigger != null)
             {
@@ -190,8 +233,36 @@ namespace HuntGuns
             return go;
         }
 
-        // "Bolt", "Bolt_gold", but not "BoltCover"
-        static bool Role(string name, string role) { return name == role || name.StartsWith(role + "_", StringComparison.Ordinal); }
+        // The eye at a scope: 0 away from it, 1 at it. See Scope.
+        float through;
+        public void Through(float near, float squash)
+        {
+            if (!dressed || near < 0.001f && through == 0f) return;
+            if (near < 0.001f) near = 0f;
+            through = near;
+            float scale = Mathf.Lerp(1f, squash, Mathf.SmoothStep(0f, 1f, near)), rear = 100f;
+            List<PackGun.Piece> shown = Gun.Shown();
+            foreach (PackGun.Piece p in shown) if (p.Slot == "Sight") rear = Mathf.Min(rear, p.Part.Low.z + p.Shift.z);
+            foreach (PackGun.Piece p in shown)
+            {
+                GameObject go;
+                if (!nodes.TryGetValue(p.Key, out go) || go == null) continue;
+                if (p.Slot == "Sight")
+                {
+                    Vector3 at = p.Part.Pivot + p.Shift;
+                    go.transform.localScale = new Vector3(1f, 1f, scale);
+                    go.transform.localPosition = new Vector3(at.x, at.y, rear - scale * (rear - at.z));
+                }
+                else
+                {
+                    MeshRenderer r = go.GetComponent<MeshRenderer>();
+                    bool see = near < 0.9f;
+                    if (r.enabled != see) r.enabled = see;
+                }
+            }
+        }
+
+        static bool Role(string name, string role) { return PackGun.Role(name, role); }
 
         public float Length
         {
@@ -212,6 +283,9 @@ namespace HuntGuns
         public Transform rig, dot;
         public Vector3 centre;
         public Vector2 half;
+        public float size = 0.0040f;             // of the dot, for an eye one metre away
+        static Material hair;
+        static Mesh hairs;
 
         public static void On(GunVisual g, Transform visual)
         {
@@ -237,6 +311,10 @@ namespace HuntGuns
             r.rig = g.Rig.transform;
             r.centre = PackGun.V(at);
             r.half = sight != null && sight.reticleSize != null && sight.reticleSize.Length >= 2 ? new Vector2(sight.reticleSize[0], sight.reticleSize[1]) : new Vector2(0.011f, 0.010f);
+            bool cross = sight != null && sight.cross;
+            r.dot.GetComponent<MeshFilter>().sharedMesh = cross ? Hairs() : Disc();
+            r.dot.GetComponent<MeshRenderer>().sharedMaterial = cross ? Hair() : Glow();
+            r.size = cross ? 1f : 0.0040f;
         }
 
         // placed just before the picture is drawn, when the gun and the eye have both finished moving
@@ -257,10 +335,53 @@ namespace HuntGuns
                     on = true;
                     float far = centre.z - eye.z;
                     dot.localPosition = new Vector3(eye.x, eye.y, centre.z);
-                    dot.localScale = Vector3.one * far * 0.0040f;
+                    dot.localScale = Vector3.one * far * size;
                 }
             }
             if (dot.gameObject.activeSelf != on) dot.gameObject.SetActive(on);
+        }
+
+        static Material Hair()
+        {
+            if (hair != null) return hair;
+            hair = new Material(Glow());
+            hair.color = new Color(0.01f, 0.01f, 0.012f, 1f);
+            if (hair.HasProperty("_BaseColor")) hair.SetColor("_BaseColor", new Color(0.01f, 0.01f, 0.012f, 1f));
+            hair.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            return hair;
+        }
+
+        // Cross hairs: thin in the middle, thick further out. Lengths are for an eye one metre away; the tube cuts them off.
+        static Mesh Hairs()
+        {
+            if (hairs != null) return hairs;
+            const float thin = 0.0007f, thick = 0.0022f, turn = 0.055f, end = 0.24f, gap = 0.0032f;
+            List<Vector3> v = new List<Vector3>();
+            List<int> t = new List<int>();
+            for (int i = 0; i < 4; i++)
+            {
+                Quaternion q = Quaternion.Euler(0f, 0f, 90f * i);
+                Bar(v, t, q, gap, turn, thin);
+                Bar(v, t, q, turn, end, thick);
+            }
+            Bar(v, t, Quaternion.identity, -thin, thin, thin);       // a point in the middle
+            hairs = new Mesh();
+            hairs.name = "HuntGuns Cross Hairs";
+            hairs.SetVertices(v); hairs.SetTriangles(t, 0);
+            Color[] white = new Color[v.Count];
+            for (int i = 0; i < white.Length; i++) white[i] = Color.white;
+            hairs.colors = white;
+            hairs.RecalculateNormals();
+            hairs.RecalculateBounds();
+            hairs.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            return hairs;
+        }
+
+        static void Bar(List<Vector3> v, List<int> t, Quaternion q, float from, float to, float half)
+        {
+            int n = v.Count;
+            v.Add(q * new Vector3(from, -half, 0f)); v.Add(q * new Vector3(from, half, 0f)); v.Add(q * new Vector3(to, half, 0f)); v.Add(q * new Vector3(to, -half, 0f));
+            t.AddRange(new int[] { n, n + 1, n + 2, n, n + 2, n + 3, n, n + 2, n + 1, n, n + 3, n + 2 });
         }
 
         static Material Glow()

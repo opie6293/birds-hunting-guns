@@ -1,0 +1,203 @@
+{
+ "id": "python",
+ "kind": "gun",
+ "title": ".357 Colt Python",
+ "credit": "\"357 Python Revolver (Rigged/Game Ready)\" by Erai (https://sketchfab.com/3d-models/357-python-revolver-riggedgame-ready-3b81c991e9c84236a5c03895f9ca0aa3), CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+ "notes": "292 mm with the 6 in barrel. Changed: loose cases and the rounds in the chambers left out (the mod draws its own), chambers closed inside, speedloader turned straight, wood with a material of its own, steel darker.",
+ "muzzle": "+z",
+ "up": "+y",
+ "straighten": {
+  "islands": [
+   13
+  ]
+ },
+ "turn": [
+  0,
+  0.55,
+  0
+ ],
+ "length": {
+  "pieces": [
+   0
+  ],
+  "metres": 0.292
+ },
+ "bore": [
+  0.02971,
+  0.04912
+ ],
+ "trigger": {
+  "islands": [
+   9
+  ]
+ },
+ "drop": [
+  {
+   "islands": [
+    "13-24"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Cylinder",
+   "islands": [
+    1,
+    11
+   ],
+   "pivot": [
+    -0.0005,
+    -0.0065,
+    0.0157
+   ],
+   "note": "turns about its own axis"
+  },
+  {
+   "name": "Crane",
+   "islands": [
+    4,
+    12
+   ],
+   "pivot": [
+    -0.0018,
+    -0.032,
+    0.0437
+   ],
+   "note": "the left half of the arm and the ejector rod, about the hinge below"
+  },
+  {
+   "name": "Hammer",
+   "islands": [
+    6
+   ],
+   "pivot": [
+    0.0009,
+    -0.01,
+    -0.02
+   ]
+  },
+  {
+   "name": "Trigger",
+   "islands": [
+    9
+   ],
+   "pivot": [
+    0.0004,
+    -0.0335,
+    -0.0005
+   ]
+  },
+  {
+   "name": "Speedloader",
+   "islands": [
+    "25-31"
+   ],
+   "pivot": [
+    -0.05905,
+    -0.08804,
+    -0.0496
+   ],
+   "turn": [
+    1.521,
+    1.605,
+    15.713
+   ],
+   "note": "pivot on its axis where the rims stand, one round on top"
+  }
+ ],
+ "rest": "Body",
+ "ownMaterial": {
+  "pythonGrip": {
+   "islands": [
+    5
+   ]
+  }
+ },
+ "materials": {
+  "Revolver": {
+   "name": "pythonSteel",
+   "bright": 0.17,
+   "colour": [
+    0.82,
+    0.9,
+    1
+   ],
+   "smoothScale": 0.9
+  },
+  "Bullets*": {
+   "name": "pythonRounds",
+   "size": 512
+  },
+  "SpeedLoader": {
+   "name": "pythonLoader",
+   "size": 512
+  }
+ },
+ "expect": {
+  "length": 0.292,
+  "height": 0.14
+ },
+ "add": [
+  {
+   "part": "Cylinder",
+   "lathe": [
+    [
+     -0.0005,
+     0
+    ],
+    [
+     -0.0005,
+     0.0056
+    ],
+    [
+     0.0005,
+     0.0056
+    ],
+    [
+     0.0005,
+     0
+    ]
+   ],
+   "sides": 14,
+   "at": [
+    [
+     -0.0005,
+     0.0065,
+     0.0245
+    ],
+    [
+     0.0107,
+     -0.0002,
+     0.0245
+    ],
+    [
+     0.0106,
+     -0.0133,
+     0.0245
+    ],
+    [
+     -0.0009,
+     -0.0196,
+     0.0245
+    ],
+    [
+     -0.0117,
+     -0.0127,
+     0.0245
+    ],
+    [
+     -0.0119,
+     0.0002,
+     0.0245
+    ]
+   ],
+   "colour": [
+    0.03,
+    0.03,
+    0.035
+   ],
+   "metal": 0,
+   "smooth": 0.15
+  }
+ ]
+}

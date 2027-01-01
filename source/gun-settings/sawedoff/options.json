@@ -1,0 +1,36 @@
+{
+ "gun": "sawedoff",
+ "file": "sawedoff.gun",
+ "credit": "\"Sawed-off (Low Poly)\" by Berk Gedik (https://sketchfab.com/3d-models/sawed-off-low-poly-05c564f20178457783189dfe8bed6801), CC BY 4.0, changed",
+ "always": ["Body", "Barrel", "Forend", "Lever", "Trigger"],
+ "options": [
+  {
+   "slot": "Finish",
+   "id": "factory",
+   "name": "Old brass",
+   "parts": [],
+   "isDefault": true
+  },
+  {
+   "slot": "Finish",
+   "id": "dark",
+   "name": "Blackened",
+   "parts": [],
+   "swaps": [
+    {
+     "material": "sawedoffFrame",
+     "tint": [0.42, 0.44, 0.5]
+    },
+    {
+     "material": "sawedoffBarrel",
+     "tint": [0.65, 0.65, 0.68]
+    },
+    {
+     "material": "sawedoffWood",
+     "tint": [0.7, 0.68, 0.66]
+    }
+   ],
+   "isDefault": false
+  }
+ ]
+}
